@@ -87,7 +87,7 @@ const faqSchema = {
   <div class="floating-stats-bar">
     <div class="stats-card-white">
       <div class="sc-item">
-        <div class="sc-num">100 %</div>
+        <div class="sc-num" data-count="100" data-suffix=" %">100 %</div>
         <div class="sc-label">Espace Féminin</div>
       </div>
       <div class="sc-item">
@@ -227,7 +227,7 @@ const faqSchema = {
               ) : (
                 <span class="pp-title">{p.name}</span>
               )}
-              {p.price && <span class="pp-price">{p.price}</span>}
+              {p.price && <span class="pp-price" data-count-auto="true">{p.price}</span>}
             </div>
             <div class="pp-footer">
               <a href={p.href || '#reserver-pole'} class="pp-btn">

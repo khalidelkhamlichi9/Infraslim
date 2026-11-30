@@ -7,19 +7,24 @@ const articles = await getArticles();
 const waBase = `https://wa.me/${(settings.whatsapp || '212615109898').replace(/\D/g, '')}`;
 
 // Map categories to filter data attributes
-const catMap = {
+const catMap: Record<string, string> = {
   'Sport Infrarouge': 'sport',
+  'Sport': 'sport',
   'Amincissement': 'minceur',
-  'Soins Visage': 'visage',
-  'Bien-être': 'hammam',
-  'Laser Diode': 'hammam',
   'Drainage': 'minceur',
+  'Soins Visage': 'visage',
+  'Visage': 'visage',
+  'Bien-être': 'bien-etre',
+  'Laser Diode': 'bien-etre',
 };
 
 const articlesWithCat = articles.map(article => ({
   ...article,
   dataCat: catMap[article.category] || 'minceur',
 }));
+
+const featuredArticle = articlesWithCat[0];
+const gridArticles = articlesWithCat.slice(1);
 ---
 
 <Layout title="Blog minceur et beauté à Rabat | INFRASLIM" description="Conseils minceur, sport, soins du visage et bien-être, par le centre INFRASLIM à Agdal, Rabat. Articles écrits par notre équipe." currentPath="/blog">
@@ -46,25 +51,43 @@ const articlesWithCat = articles.map(article => ({
   <section class="blog-section">
     <div class="blog-container">
       
-      <!-- Boutons de filtre -->
-      <div class="blog-filters">
+      <!-- Boutons de filtre (ordre officiel 05-blog) -->
+      <div class="blog-filters reveal-on-scroll reveal-fade-up">
         <button class="filter-btn active" data-cat="all">Tous</button>
-        <button class="filter-btn" data-cat="sport">Sport</button>
         <button class="filter-btn" data-cat="minceur">Amincissement</button>
+        <button class="filter-btn" data-cat="sport">Sport</button>
         <button class="filter-btn" data-cat="visage">Visage</button>
-        <button class="filter-btn" data-cat="hammam">Bien-être</button>
+        <button class="filter-btn" data-cat="bien-etre">Bien-être</button>
       </div>
+
+      <!-- Article à la une (Grande Carte) -->
+      {featuredArticle && (
+        <article class="featured-article-card card-fly-up delay-s1" data-cat={featuredArticle.dataCat}>
+          <a href={`/blog/${featuredArticle.slug}`} class="featured-article-link">
+            <div class="featured-article-img" style={`background-image:url('${featuredArticle.image}')`}>
+              <span class="featured-badge">À LA UNE</span>
+              <span class="blog-card-cat">{featuredArticle.category}</span>
+            </div>
+            <div class="featured-article-body">
+              <div class="blog-meta">{featuredArticle.date} · {featuredArticle.readTime} de lecture</div>
+              <h2 class="featured-article-title">{featuredArticle.title}</h2>
+              <p class="featured-article-excerpt">{featuredArticle.excerpt}</p>
+              <span class="blog-read-btn">Lire l'article à la une →</span>
+            </div>
+          </a>
+        </article>
+      )}
 
       <!-- Grille des articles avec liens -->
       <div class="blog-grid" id="blogGrid">
-        {articlesWithCat.map((article) => (
+        {gridArticles.map((article) => (
           <article class="blog-card" data-cat={article.dataCat}>
             <a href={`/blog/${article.slug}`} class="blog-card-link">
               <div class="blog-card-img" style={`background-image:url('${article.image}')`}>
                 <span class="blog-card-cat">{article.category}</span>
               </div>
               <div class="blog-card-body">
-                <div class="blog-meta">{article.readTime} de lecture · {article.date}</div>
+                <div class="blog-meta">{article.date} · {article.readTime} de lecture</div>
                 <h2 class="blog-card-title">{article.title}</h2>
                 <p class="blog-card-excerpt">{article.excerpt}</p>
                 <span class="blog-read-btn">Lire l'article →</span>
@@ -72,6 +95,42 @@ const articlesWithCat = articles.map(article => ({
             </a>
           </article>
         ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       POURQUOI CE BLOG + DIAGNOSTIC INBODY OFFERT
+  ============================================================ -->
+  <section class="why-blog-section">
+    <div class="blog-container">
+      <div class="why-blog-grid">
+        <div class="why-blog-text card-fly-left delay-s1">
+          <span class="why-eyebrow">— NOTRE APPROCHE</span>
+          <h2 class="why-blog-title split-text-reveal">Pourquoi ce blog</h2>
+          <p>
+            Parce qu'une cliente qui comprend ce qu'elle achète revient. La plupart des questions qu'on nous pose en cabine ont une réponse simple, et ces réponses méritent d'être écrites.
+          </p>
+          <p>
+            Vous y trouverez des explications sur nos soins, des repères concrets sur le nombre de séances, et des conseils applicables chez vous.
+          </p>
+        </div>
+
+        <div class="inbody-blog-cta card-fly-right delay-s2">
+          <span class="inbody-badge">DIAGNOSTIC INBODY OFFERT</span>
+          <h3 class="inbody-cta-title">Un conseil vaut mieux qu'un article.</h3>
+          <p>
+            Chaque corps est différent. Venez faire votre diagnostic InBody, il est offert et vous repartez avec des chiffres, pas des généralités.
+          </p>
+          <a
+            href={`${waBase}?text=${encodeURIComponent('Bonjour INFRASLIM, je souhaite réserver mon diagnostic InBody offert.')}`}
+            target="_blank"
+            rel="noopener"
+            class="inbody-cta-btn"
+          >
+            Réserver mon diagnostic InBody offert →
+          </a>
+        </div>
       </div>
     </div>
   </section>
@@ -85,9 +144,14 @@ const articlesWithCat = articles.map(article => ({
       document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       const cat = btn.getAttribute('data-cat');
-      document.querySelectorAll('.blog-card').forEach(card => {
+      document.querySelectorAll('.blog-card, .featured-article-card').forEach(card => {
         const c = card as HTMLElement;
-        c.style.display = (cat === 'all' || card.getAttribute('data-cat') === cat) ? 'flex' : 'none';
+        const match = (cat === 'all' || card.getAttribute('data-cat') === cat);
+        if (card.classList.contains('featured-article-card')) {
+          c.style.display = match ? 'block' : 'none';
+        } else {
+          c.style.display = match ? 'flex' : 'none';
+        }
       });
     });
   });
@@ -274,4 +338,162 @@ const articlesWithCat = articles.map(article => ({
     transition: gap 0.2s;
   }
   .blog-card:hover .blog-read-btn { gap: 0.75rem; }
+
+  /* Article à la une */
+  .featured-article-card {
+    background: #FFFFFF;
+    border: 1px solid rgba(175, 132, 172, 0.28);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 3rem;
+    box-shadow: 0 12px 36px rgba(74, 40, 75, 0.08);
+    transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+  }
+  .featured-article-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--red);
+    box-shadow: 0 20px 48px rgba(74, 40, 75, 0.14);
+  }
+  .featured-article-link {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    text-decoration: none;
+    color: inherit;
+  }
+  .featured-article-img {
+    min-height: 360px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+  }
+  .featured-badge {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: #4A284B;
+    color: #FFFFFF;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    padding: 0.32rem 0.9rem;
+    border-radius: 50px;
+  }
+  .featured-article-body {
+    padding: 2.75rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: #FBF8FB;
+  }
+  .featured-article-title {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+    font-weight: 600;
+    color: #2D2D2D;
+    line-height: 1.25;
+    margin-bottom: 1rem;
+  }
+  .featured-article-excerpt {
+    font-size: 0.95rem;
+    color: #6B636B;
+    line-height: 1.75;
+    margin-bottom: 1.75rem;
+  }
+
+  /* Pourquoi ce blog + InBody CTA */
+  .why-blog-section {
+    padding: 5rem 2rem;
+    background: #FBF8FB;
+    border-top: 1px solid rgba(175, 132, 172, 0.2);
+  }
+  .why-blog-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+  .why-eyebrow {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    color: var(--red);
+    margin-bottom: 0.85rem;
+  }
+  .why-blog-title {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    font-weight: 500;
+    color: #2D2D2D;
+    margin-bottom: 1.25rem;
+  }
+  .why-blog-text p {
+    font-size: 0.96rem;
+    color: #554D55;
+    line-height: 1.8;
+    margin-bottom: 1rem;
+  }
+  .inbody-blog-cta {
+    background: linear-gradient(135deg, #4A284B 0%, #2D142C 100%);
+    color: #FFFFFF;
+    padding: 2.75rem;
+    border-radius: 16px;
+    box-shadow: 0 18px 45px rgba(74, 40, 75, 0.22);
+  }
+  .inbody-badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #F5EEF5;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    padding: 0.35rem 0.9rem;
+    border-radius: 50px;
+    margin-bottom: 1.1rem;
+  }
+  .inbody-cta-title {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 1.65rem;
+    font-weight: 600;
+    margin-bottom: 0.9rem;
+    color: #FFFFFF;
+  }
+  .inbody-blog-cta p {
+    font-size: 0.92rem;
+    color: rgba(255, 255, 255, 0.88);
+    line-height: 1.7;
+    margin-bottom: 1.75rem;
+  }
+  .inbody-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--red);
+    color: #FFFFFF;
+    text-decoration: none;
+    padding: 0.85rem 1.75rem;
+    border-radius: 50px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 600;
+    transition: background 0.25s ease, transform 0.25s ease;
+  }
+  .inbody-cta-btn:hover {
+    background: var(--red-dark);
+    transform: translateY(-2px);
+  }
+
+  @media (max-width: 900px) {
+    .featured-article-link,
+    .why-blog-grid {
+      grid-template-columns: 1fr;
+    }
+    .featured-article-img {
+      min-height: 240px;
+    }
+    .featured-article-body {
+      padding: 1.75rem;
+    }
+  }
 </style>

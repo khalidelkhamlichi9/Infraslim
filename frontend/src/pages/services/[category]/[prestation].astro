@@ -62,11 +62,11 @@ const faqSchema = {
   <div class="floating-stats-bar">
     <div class="stats-card-white">
       <div class="sc-item">
-        <div class="sc-num">{data.priceSingle}</div>
+        <div class="sc-num" data-count-auto="true">{data.priceSingle}</div>
         <div class="sc-label">À la séance</div>
       </div>
       <div class="sc-item">
-        <div class="sc-num">100 %</div>
+        <div class="sc-num" data-count="100" data-suffix=" %">100 %</div>
         <div class="sc-label">Centre Féminin</div>
       </div>
       <div class="sc-item">
@@ -177,7 +177,7 @@ const faqSchema = {
           <h2 class="section-title" style="font-size: 2rem;">Tarifs de la prestation</h2>
           <div class="p-row">
             <span>À la séance</span>
-            <strong>{data.priceSingle}</strong>
+            <strong data-count-auto="true">{data.priceSingle}</strong>
           </div>
           {data.pricePack && (
             <div class="p-row">

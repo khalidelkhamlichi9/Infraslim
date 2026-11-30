@@ -15,7 +15,39 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
        1. HERO ULTRA-LUXURY SLIDER (3 SLIDES ÉDITORIALES)
   =================================================== -->
   <section id="accueil" class="hero-hrbana">
-    <div class="hero-slider-track">
+    <!-- Cadre architectural haute-couture & halos atmosphériques subtils -->
+    <div class="hero-editorial-frame" aria-hidden="true">
+      <span class="hef-corner tl"></span>
+      <span class="hef-corner tr"></span>
+      <span class="hef-corner bl"></span>
+      <span class="hef-corner br"></span>
+    </div>
+    <div class="hero-ambient-glow" aria-hidden="true"></div>
+
+    <!-- Sceau éditorial rotatif discret (desktop) -->
+    <div class="hero-luxury-seal" aria-hidden="true">
+      <svg viewBox="0 0 120 120" class="seal-svg">
+        <defs>
+          <path id="heroSealPath" d="M 60, 60 m -44, 0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0" />
+        </defs>
+        <text>
+          <textPath href="#heroSealPath" startOffset="0%">
+            CENTRE 100 % FEMMES · AGDAL RABAT · INFRASLIM ·
+          </textPath>
+        </text>
+      </svg>
+      <div class="seal-center-num" id="heroSlideCounter">01</div>
+    </div>
+
+    <!-- Flèches de navigation manuelle gauche / droite -->
+    <button type="button" class="hero-side-arrow prev" id="heroPrev" aria-label="Slide précédente">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <button type="button" class="hero-side-arrow next" id="heroNext" aria-label="Slide suivante">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18l6-6-6-6"/></svg>
+    </button>
+
+    <div class="hero-slider-track" id="heroSliderTrack">
       <!-- Slide 1 : Sport Nouvelle Génération -->
       <div class="h-slide active" data-index="0">
         <div class="h-slide-img" style="background-image: url('https://infraslim.ma/wp-content/uploads/2024/10/WhatsApp-Image-2024-09-12-at-12.02.48-1.jpeg');"></div>
@@ -45,12 +77,12 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
 
             <div class="hero-floating-perks">
               <div class="hfp-item">
-                <span class="hfp-num">1 300 kcal</span>
+                <span class="hfp-num" data-count="1300" data-suffix=" kcal" data-duration="1800">1 300 kcal</span>
                 <span class="hfp-lbl">Brûlées en 30 min</span>
               </div>
               <div class="hfp-sep"></div>
               <div class="hfp-item">
-                <span class="hfp-num">100 %</span>
+                <span class="hfp-num" data-count="100" data-suffix=" %">100 %</span>
                 <span class="hfp-lbl">Réservé aux femmes</span>
               </div>
               <div class="hfp-sep"></div>
@@ -139,12 +171,12 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
 
             <div class="hero-floating-perks">
               <div class="hfp-item">
-                <span class="hfp-num">150 DH</span>
+                <span class="hfp-num" data-count="150" data-suffix=" DH">150 DH</span>
                 <span class="hfp-lbl">Hammam Infraslim</span>
               </div>
               <div class="hfp-sep"></div>
               <div class="hfp-item">
-                <span class="hfp-num">250 DH</span>
+                <span class="hfp-num" data-count="250" data-suffix=" DH">250 DH</span>
                 <span class="hfp-lbl">Hammam Royal</span>
               </div>
               <div class="hfp-sep"></div>
@@ -158,7 +190,7 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
       </div>
     </div>
 
-    <!-- Navigation du slider avec barres de progression temporelles -->
+    <!-- Navigation du slider avec barres de progression temporelles + contrôles manuels -->
     <div class="hero-bottom-bar">
       <div class="h-slider-progress-group">
         <div class="h-prog-item active" data-target="0">
@@ -178,9 +210,22 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
         </div>
       </div>
 
-      <div class="h-floating-badge-glass">
-        <span class="h-fb-dot"></span>
-        <span>100% Femmes · Agdal Rabat</span>
+      <!-- Indicateurs compacts mobiles + drag hint -->
+      <div class="h-mobile-dots" id="heroMobileDots" aria-label="Navigation slides">
+        <button type="button" class="hm-dot active" data-target="0" aria-label="Slide 1"></button>
+        <button type="button" class="hm-dot" data-target="1" aria-label="Slide 2"></button>
+        <button type="button" class="hm-dot" data-target="2" aria-label="Slide 3"></button>
+      </div>
+
+      <div class="hero-right-controls">
+        <span class="h-swipe-hint">Glisser ou cliquer</span>
+        <div class="h-floating-badge-glass">
+          <span class="h-fb-dot"></span>
+          <span>100% Femmes · Agdal Rabat</span>
+        </div>
+        <a href="#le-centre" class="hero-scroll-cue" aria-label="Descendre vers Le Centre">
+          <span class="hsc-line"></span>
+        </a>
       </div>
     </div>
   </section>
@@ -219,7 +264,7 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
           </div>
           <div class="r-txt">
-            <strong>100 % Femmes</strong>
+            <strong><span data-count="100" data-suffix=" %" data-duration="1800">100 %</span> Femmes</strong>
             <span>Espace intime & réservé</span>
           </div>
         </div>
@@ -270,7 +315,7 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
           <div class="cm-photo-stack">
             <!-- Badge 100% FEMMES Rectangulaire Rouge en haut à gauche -->
             <div class="cm-badge-red glow-pulse-luxury">
-              <span class="cm-b-num">100 %</span>
+              <span class="cm-b-num" data-count="100" data-suffix=" %" data-duration="2200">100 %</span>
               <span class="cm-b-txt">FEMMES</span>
             </div>
 
@@ -1037,7 +1082,7 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
           <div class="comp-vs">VS</div>
           <div class="comp-col comp-infraslim">
             <span class="comp-label">INFRASLIM Agdal (30 min)</span>
-            <span class="comp-val">Jusqu'à 1 300 kcal</span>
+            <span class="comp-val" data-count="1300" data-prefix="Jusqu'à " data-suffix=" kcal" data-duration="1900">Jusqu'à 1 300 kcal</span>
             <span class="comp-note">Infrarouge · 0 douleur dos/genoux</span>
           </div>
         </div>
@@ -1074,7 +1119,7 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
           <div class="dial-ring-pulse"></div>
           <div class="dial-inner-circle">
             <span class="dial-sub">DÉPENSE MAXIMUM</span>
-            <span class="dial-number">1 300</span>
+            <span class="dial-number" data-count="1300" data-duration="2100">1 300</span>
             <span class="dial-unit">CALORIES</span>
             <span class="dial-time">EN 30 MINUTES CHRONO</span>
           </div>
@@ -1098,7 +1143,7 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
             <span class="ipc-star">✦</span>
             <span>100% Praticiennes Femmes · Agdal Rabat</span>
           </div>
-          <div class="ipc-seal-gold">100% OFFERT</div>
+          <div class="ipc-seal-gold" data-count="100" data-suffix="% OFFERT">100% OFFERT</div>
         </div>
 
         <div class="ipc-body">
@@ -1184,8 +1229,8 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
             <div class="tsc-badge">Pack 10 Séances</div>
             <h3>Sport Infrarouge</h3>
             <p class="tsc-sub">InfraBike, tapis roulant ou Infra Roller</p>
-            <div class="tsc-price">1 500 DH</div>
-            <div class="tsc-unit">Soit <strong>150 DH</strong> la séance</div>
+            <div class="tsc-price" data-count="1500" data-suffix=" DH">1 500 DH</div>
+            <div class="tsc-unit">Soit <strong data-count="150" data-suffix=" DH">150 DH</strong> la séance</div>
             <ul class="tsc-list">
               <li>✓ 10 séances de 30 minutes</li>
               <li>✓ Valable toute l'année</li>
@@ -1199,8 +1244,8 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
             <div class="tsc-badge gold">Le Plus Plébiscité</div>
             <h3>VelaShape Minceur</h3>
             <p class="tsc-sub">Radiofréquence, vacuum & infrarouge</p>
-            <div class="tsc-price">2 000 DH</div>
-            <div class="tsc-unit">Soit <strong>200 DH</strong> la séance</div>
+            <div class="tsc-price" data-count="2000" data-suffix=" DH">2 000 DH</div>
+            <div class="tsc-unit">Soit <strong data-count="200" data-suffix=" DH">200 DH</strong> la séance</div>
             <ul class="tsc-list">
               <li>✓ 10 séances sur zone ciblée</li>
               <li>✓ Valable toute l'année</li>
@@ -1214,8 +1259,8 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
             <div class="tsc-badge">Pack Massages</div>
             <h3>Massages Minceur</h3>
             <p class="tsc-sub">Amincissant, tonifiant ou relaxant</p>
-            <div class="tsc-price">2 500 DH</div>
-            <div class="tsc-unit">Soit <strong>250 DH</strong> la séance</div>
+            <div class="tsc-price" data-count="2500" data-suffix=" DH">2 500 DH</div>
+            <div class="tsc-unit">Soit <strong data-count="250" data-suffix=" DH">250 DH</strong> la séance</div>
             <ul class="tsc-list">
               <li>✓ 10 séances manuelles</li>
               <li>✓ Valable toute l'année</li>
@@ -1229,8 +1274,8 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
             <div class="tsc-badge">Haute Précision</div>
             <h3>Madéro ou Drainage</h3>
             <p class="tsc-sub">Madérothérapie ou Drainage lymphatique</p>
-            <div class="tsc-price">5 000 DH</div>
-            <div class="tsc-unit">Soit <strong>500 DH</strong> la séance d'1h</div>
+            <div class="tsc-price" data-count="5000" data-suffix=" DH">5 000 DH</div>
+            <div class="tsc-unit">Soit <strong data-count="500" data-suffix=" DH">500 DH</strong> la séance d'1h</div>
             <ul class="tsc-list">
               <li>✓ 10 séances d'une heure</li>
               <li>✓ 100 % manuel par praticienne</li>
@@ -1645,18 +1690,140 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
     max-height: 900px;
     overflow: hidden;
     background: #1F0D20;
+    user-select: none;
+    touch-action: pan-y;
   }
   .hero-slider-track {
     position: relative;
     width: 100%;
     height: 100%;
+    cursor: grab;
+    transition: transform 0.25s ease-out;
   }
+  .hero-slider-track.is-dragging {
+    cursor: grabbing;
+    transition: none;
+  }
+  /* Cadre architectural fin haute-couture */
+  .hero-editorial-frame {
+    position: absolute;
+    inset: 22px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    pointer-events: none;
+    z-index: 4;
+  }
+  .hef-corner {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-color: rgba(222, 201, 221, 0.55);
+    border-style: solid;
+    border-width: 0;
+  }
+  .hef-corner.tl { top: -1px; left: -1px; border-top-width: 1.5px; border-left-width: 1.5px; }
+  .hef-corner.tr { top: -1px; right: -1px; border-top-width: 1.5px; border-right-width: 1.5px; }
+  .hef-corner.bl { bottom: -1px; left: -1px; border-bottom-width: 1.5px; border-left-width: 1.5px; }
+  .hef-corner.br { bottom: -1px; right: -1px; border-bottom-width: 1.5px; border-right-width: 1.5px; }
+
+  .hero-ambient-glow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+    background:
+      radial-gradient(circle at 82% 28%, rgba(175, 132, 172, 0.22) 0%, transparent 45%),
+      radial-gradient(circle at 18% 78%, rgba(187, 32, 38, 0.16) 0%, transparent 42%);
+    animation: heroAmbientShift 12s ease-in-out infinite alternate;
+  }
+  @keyframes heroAmbientShift {
+    0% { opacity: 0.75; transform: scale(1); }
+    100% { opacity: 1; transform: scale(1.04); }
+  }
+
+  /* Sceau éditorial rotatif luxe */
+  .hero-luxury-seal {
+    position: absolute;
+    top: 3.2rem;
+    right: 4rem;
+    width: 112px;
+    height: 112px;
+    z-index: 9;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .seal-svg {
+    width: 100%;
+    height: 100%;
+    animation: sealSpin 22s linear infinite;
+  }
+  .seal-svg text {
+    fill: rgba(255, 255, 255, 0.72);
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 9.2px;
+    font-weight: 600;
+    letter-spacing: 2.35px;
+    text-transform: uppercase;
+  }
+  .seal-center-num {
+    position: absolute;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(222, 201, 221, 0.4);
+    background: rgba(31, 13, 32, 0.45);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #FFFFFF;
+    letter-spacing: 0.08em;
+  }
+  @keyframes sealSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  /* Flèches de navigation manuelle sur les côtés */
+  .hero-side-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 12;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .hero-side-arrow.prev { left: 1.75rem; }
+  .hero-side-arrow.next { right: 1.75rem; }
+  .hero-side-arrow svg { width: 20px; height: 20px; }
+  .hero-side-arrow:hover {
+    background: var(--red);
+    border-color: var(--red);
+    transform: translateY(-50%) scale(1.08);
+    box-shadow: 0 10px 28px rgba(187, 32, 38, 0.45);
+  }
+
   .h-slide {
     position: absolute;
     inset: 0;
     opacity: 0;
     visibility: hidden;
-    transition: opacity 1s cubic-bezier(0.25, 1, 0.5, 1), visibility 1s;
+    transition: opacity 0.95s cubic-bezier(0.25, 1, 0.5, 1), visibility 0.95s;
     display: flex;
     align-items: center;
   }
@@ -1665,15 +1832,32 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
     visibility: visible;
     z-index: 2;
   }
+  /* Chorégraphie d'entrée en cascade du contenu de chaque slide */
+  .h-slide .h-eyebrow-pill,
+  .h-slide .h-title,
+  .h-slide .h-description,
+  .h-slide .h-cta-group,
+  .h-slide .hero-floating-perks {
+    opacity: 0;
+    transform: translateY(26px);
+    filter: blur(4px);
+    transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1), filter 0.75s ease;
+  }
+  .h-slide.active .h-eyebrow-pill { opacity: 1; transform: translateY(0); filter: blur(0); transition-delay: 0.08s; }
+  .h-slide.active .h-title { opacity: 1; transform: translateY(0); filter: blur(0); transition-delay: 0.2s; }
+  .h-slide.active .h-description { opacity: 1; transform: translateY(0); filter: blur(0); transition-delay: 0.34s; }
+  .h-slide.active .h-cta-group { opacity: 1; transform: translateY(0); filter: blur(0); transition-delay: 0.46s; }
+  .h-slide.active .hero-floating-perks { opacity: 1; transform: translateY(0); filter: blur(0); transition-delay: 0.58s; }
+
   .h-slide-img {
     position: absolute;
     inset: 0;
     background-size: cover;
     background-position: center 25%;
-    transform: scale(1.08);
-    transition: transform 8s ease-out;
+    transform: scale(1.1);
+    transition: transform 9s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .h-slide.active .h-slide-img { transform: scale(1); }
+  .h-slide.active .h-slide-img { transform: scale(1.01); }
   .h-slide-overlay {
     position: absolute;
     inset: 0;
@@ -1685,7 +1869,10 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
     width: 100%;
     max-width: 1240px;
     margin: 0 auto;
-    padding: 0 2rem;
+    padding: 0 5.2rem;
+  }
+  @media (max-width: 768px) {
+    .h-slide-container { padding: 0 1.5rem; }
   }
   .h-slide-inner {
     max-width: 820px;
@@ -1749,6 +1936,8 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
     display: inline-flex;
     align-items: center;
     gap: 0.75rem;
+    position: relative;
+    overflow: hidden;
     background: var(--red);
     color: #FFFFFF !important;
     padding: 1.05rem 2.4rem;
@@ -1762,6 +1951,21 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
     box-shadow: 0 10px 30px rgba(187, 32, 38, 0.4);
     cursor: pointer;
     border: none;
+  }
+  .btn-hrbana-primary::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 65%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+    transform: skewX(-22deg);
+    animation: ctaShimmer 4.5s ease-in-out infinite;
+  }
+  @keyframes ctaShimmer {
+    0%, 60% { left: -120%; }
+    100% { left: 160%; }
   }
   .btn-hrbana-primary:hover {
     background: var(--red-dark);
@@ -1886,6 +2090,81 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
     border-radius: 30px;
   }
   .h-fb-dot { width: 7px; height: 7px; border-radius: 50%; background: #25D366; }
+
+  .hero-right-controls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .h-swipe-hint {
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.6);
+  }
+  .h-mobile-dots {
+    display: none;
+    align-items: center;
+    gap: 0.55rem;
+  }
+  .hm-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    background: transparent;
+    padding: 0;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .hm-dot.active {
+    width: 26px;
+    border-radius: 10px;
+    background: var(--red);
+    border-color: var(--red);
+  }
+  .hero-scroll-cue {
+    width: 28px;
+    height: 44px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.38);
+    display: flex;
+    justify-content: center;
+    padding-top: 7px;
+    transition: border-color 0.25s;
+  }
+  .hero-scroll-cue:hover { border-color: #FFFFFF; }
+  .hsc-line {
+    width: 3px;
+    height: 9px;
+    border-radius: 3px;
+    background: #FFFFFF;
+    animation: scrollCueBob 1.8s ease-in-out infinite;
+  }
+  @keyframes scrollCueBob {
+    0%, 100% { transform: translateY(0); opacity: 1; }
+    50% { transform: translateY(9px); opacity: 0.35; }
+  }
+  @media (max-width: 1120px) {
+    .hero-side-arrow.prev { left: 0.75rem; }
+    .hero-side-arrow.next { right: 0.75rem; }
+    .hero-luxury-seal { right: 2rem; top: 2rem; width: 92px; height: 92px; }
+  }
+  @media (max-width: 768px) {
+    .hero-editorial-frame { inset: 10px; }
+    .hero-luxury-seal, .h-swipe-hint, .hero-scroll-cue { display: none; }
+    .hero-side-arrow {
+      width: 38px;
+      height: 38px;
+      top: auto;
+      bottom: 4.8rem;
+      transform: none;
+    }
+    .hero-side-arrow:hover { transform: scale(1.06); }
+    .hero-side-arrow.prev { left: auto; right: 4.5rem; }
+    .hero-side-arrow.next { right: 1.5rem; }
+    .h-mobile-dots { display: flex; }
+  }
 
   /* 1. MARQUEE LUXE ANIMÉ (COULEUR CLAIRE ÉLÉGANTE HARMONISÉE - PAS NOIRE) */
   .marquee-luxury {
@@ -3519,20 +3798,46 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
 </style>
 
 <script>
-  // 1. HERO SLIDER FLUIDE (AVEC PROGRESSION VISUELLE)
+  // 1. HERO SLIDER INTERACTIF (DRAG / SWIPE MANUEL + FLÈCHES + CLAVIER + PROGRESSION)
   (function() {
+    const hero = document.getElementById('accueil');
+    const track = document.getElementById('heroSliderTrack');
     const slides = document.querySelectorAll('.h-slide');
     const progItems = document.querySelectorAll('.h-prog-item');
+    const mobileDots = document.querySelectorAll('.hm-dot');
+    const prevBtn = document.getElementById('heroPrev');
+    const nextBtn = document.getElementById('heroNext');
+    const counter = document.getElementById('heroSlideCounter');
     if (!slides.length) return;
+
     let current = 0;
     let timer: any;
 
     function goTo(idx: number) {
       slides[current]?.classList.remove('active');
       progItems[current]?.classList.remove('active');
+      mobileDots[current]?.classList.remove('active');
+
       current = (idx + slides.length) % slides.length;
+
+      // Reset propre de la barre de progression CSS pour relancer l'animation à 0%
+      const nextProg = progItems[current] as HTMLElement | undefined;
+      if (nextProg) {
+        const fill = nextProg.querySelector('.h-prog-fill') as HTMLElement | null;
+        if (fill) {
+          fill.style.transition = 'none';
+          fill.style.width = '0%';
+          void fill.offsetWidth;
+          fill.style.transition = '';
+          fill.style.width = '';
+        }
+      }
+
       slides[current]?.classList.add('active');
       progItems[current]?.classList.add('active');
+      mobileDots[current]?.classList.add('active');
+      if (counter) counter.textContent = `0${current + 1}`;
+      if (slides[current]) (window as any).__infraslimReplayCounters?.(slides[current]);
     }
 
     function auto() {
@@ -3545,6 +3850,92 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
         goTo(parseInt(item.getAttribute('data-target') || '0', 10));
         auto();
       });
+    });
+
+    mobileDots.forEach(dot => {
+      dot.addEventListener('click', () => {
+        goTo(parseInt(dot.getAttribute('data-target') || '0', 10));
+        auto();
+      });
+    });
+
+    prevBtn?.addEventListener('click', () => {
+      goTo(current - 1);
+      auto();
+    });
+
+    nextBtn?.addEventListener('click', () => {
+      goTo(current + 1);
+      auto();
+    });
+
+    // Support glisser / drag manuel (souris + tactile)
+    if (track) {
+      let startX = 0;
+      let startY = 0;
+      let deltaX = 0;
+      let dragging = false;
+
+      const onStart = (x: number, y: number, target: EventTarget | null) => {
+        const el = target as HTMLElement | null;
+        if (el && el.closest('a, button, .h-prog-item, .hm-dot')) return;
+        dragging = true;
+        startX = x;
+        startY = y;
+        deltaX = 0;
+        track.classList.add('is-dragging');
+      };
+
+      const onMove = (x: number, y: number) => {
+        if (!dragging) return;
+        deltaX = x - startX;
+        const deltaY = Math.abs(y - startY);
+        if (Math.abs(deltaX) > deltaY && Math.abs(deltaX) > 6) {
+          const damped = Math.max(-65, Math.min(65, deltaX * 0.25));
+          track.style.transform = `translateX(${damped}px)`;
+        }
+      };
+
+      const onEnd = () => {
+        if (!dragging) return;
+        dragging = false;
+        track.classList.remove('is-dragging');
+        track.style.transform = '';
+        if (Math.abs(deltaX) > 45) {
+          if (deltaX < 0) goTo(current + 1);
+          else goTo(current - 1);
+          auto();
+        }
+        deltaX = 0;
+      };
+
+      track.addEventListener('mousedown', (e) => onStart(e.clientX, e.clientY, e.target));
+      window.addEventListener('mousemove', (e) => onMove(e.clientX, e.clientY));
+      window.addEventListener('mouseup', onEnd);
+
+      track.addEventListener('touchstart', (e) => {
+        const t = e.touches[0];
+        if (t) onStart(t.clientX, t.clientY, e.target);
+      }, { passive: true });
+      track.addEventListener('touchmove', (e) => {
+        const t = e.touches[0];
+        if (t) onMove(t.clientX, t.clientY);
+      }, { passive: true });
+      track.addEventListener('touchend', onEnd);
+    }
+
+    // Flèches clavier gauche / droite
+    window.addEventListener('keydown', (e) => {
+      if (!hero) return;
+      const rect = hero.getBoundingClientRect();
+      if (rect.bottom < 0 || rect.top > window.innerHeight) return;
+      if (e.key === 'ArrowRight') {
+        goTo(current + 1);
+        auto();
+      } else if (e.key === 'ArrowLeft') {
+        goTo(current - 1);
+        auto();
+      }
     });
 
     auto();

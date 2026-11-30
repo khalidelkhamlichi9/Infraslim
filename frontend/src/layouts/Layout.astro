@@ -204,6 +204,111 @@ const {
             observer.observe(el);
           }
         });
+        // 9. MOTEUR GLOBAL DE COMPTEURS ANIMÉS ([data-count] & [data-count-auto])
+        function formatNumberFr(num: number, raw: boolean): string {
+          if (raw) return String(num);
+          return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+        }
+
+        function prepareAutoCounters(root: ParentNode) {
+          root.querySelectorAll('[data-count-auto]').forEach(node => {
+            const el = node as HTMLElement;
+            if (el.dataset.count) return;
+            const txt = (el.textContent || '').trim();
+            const m = txt.match(/^([^\d]*?)(\d+(?:\s+\d+)*)(.*)$/);
+            if (!m) return;
+            const num = parseInt(m[2].replace(/\s+/g, ''), 10);
+            if (isNaN(num)) return;
+            if (m[1]) el.dataset.prefix = m[1];
+            el.dataset.count = String(num);
+            if (m[3]) el.dataset.suffix = m[3];
+          });
+        }
+
+        function animateCounter(el: HTMLElement, forceReplay = false) {
+          if (el.dataset.countAnimated === '1' && !forceReplay) return;
+          const target = parseInt(el.dataset.count || '', 10);
+          if (isNaN(target)) return;
+          el.dataset.countAnimated = '1';
+
+          const from = parseInt(el.dataset.from || '0', 10) || 0;
+          const duration = parseInt(el.dataset.duration || '1900', 10) || 1900;
+          const prefix = el.dataset.prefix || '';
+          const suffix = el.dataset.suffix || '';
+          const raw = el.dataset.raw === 'true';
+
+          // Si l'élément est dans un bloc animé en fondu/translation, attendre 260ms qu'il devienne bien lisible
+          const animParent = el.closest('.reveal-on-scroll, .card-fly-left, .card-fly-right, .card-fly-up');
+          const startDelay = (!forceReplay && animParent) ? 260 : 0;
+
+          el.textContent = `${prefix}${formatNumberFr(from, raw)}${suffix}`;
+
+          setTimeout(() => {
+            const startTime = performance.now();
+            function step(now: number) {
+              const elapsed = now - startTime;
+              const t = Math.min(elapsed / duration, 1);
+              // easeOutCubic : progression bien lisible du début à la fin
+              const eased = 1 - Math.pow(1 - t, 3);
+              const current = Math.round(from + (target - from) * eased);
+              el.textContent = `${prefix}${formatNumberFr(current, raw)}${suffix}`;
+              if (t < 1) {
+                requestAnimationFrame(step);
+              } else {
+                el.textContent = `${prefix}${formatNumberFr(target, raw)}${suffix}`;
+              }
+            }
+            requestAnimationFrame(step);
+          }, startDelay);
+        }
+
+        prepareAutoCounters(document);
+
+        (window as any).__infraslimReplayCounters = function(root: ParentNode) {
+          prepareAutoCounters(root);
+          root.querySelectorAll('[data-count]').forEach(node => {
+            animateCounter(node as HTMLElement, true);
+          });
+        };
+
+        const counterElements = document.querySelectorAll('[data-count]');
+        if (counterElements.length) {
+          const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                const el = entry.target as HTMLElement;
+                const hiddenSlide = el.closest('.h-slide:not(.active)');
+                if (!hiddenSlide) {
+                  animateCounter(el);
+                  counterObserver.unobserve(el);
+                }
+              }
+            });
+          }, {
+            threshold: 0.2,
+            rootMargin: '0px 0px -35px 0px'
+          });
+
+          counterElements.forEach(node => {
+            const el = node as HTMLElement;
+            const hiddenSlide = el.closest('.h-slide:not(.active)');
+            if (hiddenSlide) return;
+
+            const from = parseInt(el.dataset.from || '0', 10) || 0;
+            const prefix = el.dataset.prefix || '';
+            const suffix = el.dataset.suffix || '';
+            const raw = el.dataset.raw === 'true';
+
+            const rect = el.getBoundingClientRect();
+            if (rect.top < window.innerHeight * 0.92 && rect.bottom > 0) {
+              animateCounter(el);
+            } else {
+              // Afficher la valeur de départ (0) avant que l'utilisateur n'arrive sur la section
+              el.textContent = `${prefix}${formatNumberFr(from, raw)}${suffix}`;
+              counterObserver.observe(el);
+            }
+          });
+        }
       }
 
       if (document.readyState === 'loading') {
