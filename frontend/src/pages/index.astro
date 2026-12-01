@@ -497,71 +497,56 @@ const waBase = 'https://wa.me/212615109898';
        6. 1 300 CALORIES BRÛLÉES EN 30 MINUTES
        (CONTENU ORIGINAL HOME + DESIGN BACKGROUND LE CENTRE)
   =================================================== -->
-  <section class="section-calories-fullwidth tech-strip">
+  <section class="tech-strip">
     <div class="tech-bg-wrap">
       <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=1600&q=80" alt="Sport Infrarouge INFRASLIM" class="tech-bg-img" />
       <div class="tech-gradient-overlay"></div>
     </div>
-    <div class="calories-inner-wrapper">
-      <div class="ccb-content reveal-on-scroll reveal-fade-left">
-        <span class="ccb-surtitre">SPORT INFRAROUGE ET VACUUM À RABAT</span>
-        <h2 class="ccb-title split-text-reveal">1 300 calories brûlées <em>en 30 minutes</em></h2>
-        <p class="ccb-lead">
-          Nos équipements associent chaleur infrarouge et pression négative. Une demi-heure chez nous fait travailler le corps bien plus qu'une heure de cardio classique.
-        </p>
+    <div class="tech-strip-inner tech-strip-home reveal-on-scroll reveal-fade-up">
+      <span class="ccb-surtitre">SPORT INFRAROUGE ET VACUUM À RABAT</span>
+      <h2>1 300 calories brûlées en 30 minutes</h2>
+      <p class="ccb-lead">
+        Nos équipements associent chaleur infrarouge et pression négative. Une demi-heure chez nous fait travailler le corps bien plus qu'une heure de cardio classique.
+      </p>
 
-        <!-- Comparatif Cardio Classique vs INFRASLIM -->
-        <div class="calories-comparison-bar">
-          <div class="comp-col comp-old">
-            <span class="comp-label">Salle classique (60 min)</span>
-            <span class="comp-val">300 - 400 kcal</span>
-            <span class="comp-note">Impact articulaire · Fatigue</span>
-          </div>
-          <div class="comp-vs">VS</div>
-          <div class="comp-col comp-infraslim">
-            <span class="comp-label">INFRASLIM Agdal (30 min)</span>
-            <span class="comp-val" data-count="1300" data-prefix="Jusqu'à " data-suffix=" kcal" data-duration="1900">Jusqu'à 1 300 kcal</span>
-            <span class="comp-note">Infrarouge · 0 douleur dos/genoux</span>
-          </div>
+      <!-- Comparatif Cardio Classique vs INFRASLIM -->
+      <div class="calories-comparison-bar">
+        <div class="comp-col comp-old">
+          <span class="comp-label">Salle classique (60 min)</span>
+          <span class="comp-val">300 - 400 kcal</span>
+          <span class="comp-note">Impact articulaire · Fatigue</span>
         </div>
-
-        <div class="ccb-pillars-grid">
-          <div class="ccb-pillar">
-            <span class="cp-bullet">01</span>
-            <div>
-              <strong>Chaleur infrarouge</strong>
-              <p>Elle fait travailler le corps en profondeur et élève la dépense pendant toute la séance.</p>
-            </div>
-          </div>
-
-          <div class="ccb-pillar">
-            <span class="cp-bullet">02</span>
-            <div>
-              <strong>Pression négative</strong>
-              <p>Le vacuum stimule la circulation là où la graisse s'installe et résiste le plus.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="ccb-action-row">
-          <a href="/services/sport-nouvelle-generation" class="btn-ccb-white">Découvrir le sport infrarouge →</a>
-          <a href={`${waBase}?text=${encodeURIComponent('Bonjour INFRASLIM, je souhaite essayer le sport infrarouge 1300 calories.')}`} target="_blank" rel="noopener" class="btn-ccb-ghost">
-            Réserver une séance d'essai
-          </a>
+        <div class="comp-vs">VS</div>
+        <div class="comp-col comp-infraslim">
+          <span class="comp-label">INFRASLIM Agdal (30 min)</span>
+          <span class="comp-val" data-count="1300" data-prefix="Jusqu'à " data-suffix=" kcal" data-duration="1900">Jusqu'à 1 300 kcal</span>
+          <span class="comp-note">Infrarouge · 0 douleur dos/genoux</span>
         </div>
       </div>
 
-      <div class="ccb-dial-visual reveal-on-scroll reveal-scale-up">
-        <div class="dial-container">
-          <div class="dial-glow-halo"></div>
-          <div class="dial-ring-pulse"></div>
-          <div class="dial-inner-circle">
-            <span class="dial-sub">DÉPENSE MAXIMUM</span>
-            <span class="dial-number" data-count="1300" data-duration="2100">1 300</span>
-            <span class="dial-unit">CALORIES</span>
-            <span class="dial-time">EN 30 MINUTES CHRONO</span>
+      <div class="ccb-pillars-grid">
+        <div class="ccb-pillar">
+          <span class="cp-bullet">01</span>
+          <div>
+            <strong>Chaleur infrarouge</strong>
+            <p>Elle fait travailler le corps en profondeur et élève la dépense pendant toute la séance.</p>
           </div>
         </div>
+
+        <div class="ccb-pillar">
+          <span class="cp-bullet">02</span>
+          <div>
+            <strong>Pression négative</strong>
+            <p>Le vacuum stimule la circulation là où la graisse s'installe et résiste le plus.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="ccb-action-row">
+        <a href="/services/sport-nouvelle-generation" class="btn-tech-outline">Découvrir le sport infrarouge →</a>
+        <a href={`${waBase}?text=${encodeURIComponent('Bonjour INFRASLIM, je souhaite essayer le sport infrarouge 1300 calories.')}`} target="_blank" rel="noopener" class="btn-ccb-white">
+          Réserver une séance d'essai
+        </a>
       </div>
     </div>
   </section>
@@ -2213,11 +2198,11 @@ const waBase = 'https://wa.me/212615109898';
     overflow: hidden;
   }
   .tech-bg-wrap { position: absolute; inset: 0; z-index: 1; }
-  .tech-bg-img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.75); }
+  .tech-bg-img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.7); }
   .tech-gradient-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(135deg, rgba(175, 132, 172, 0.9) 0%, rgba(187, 32, 38, 0.88) 100%);
+    background: linear-gradient(135deg, rgba(74, 40, 75, 0.92) 0%, rgba(187, 32, 38, 0.88) 100%);
   }
   .tech-strip-inner { max-width: 900px; margin: 0 auto; position: relative; z-index: 2; text-align: center; }
   .tech-strip h2 { font-family: 'Josefin Sans', sans-serif; font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 700; margin-bottom: 1.25rem; color: #FFFFFF; }
@@ -2517,45 +2502,26 @@ const waBase = 'https://wa.me/212615109898';
   .sf-button-link:hover svg { transform: translateX(4px); }
 
   /* 6. 1 300 CALORIES SECTION */
-  .section-calories-fullwidth {
-    position: relative;
-    overflow: hidden;
-    width: 100%;
-    padding: 4.5rem 2rem;
-    color: #FFFFFF;
-  }
-  .calories-inner-wrapper {
-    position: relative;
-    z-index: 2;
-    max-width: 1240px;
+  .tech-strip-home {
+    max-width: 960px;
     margin: 0 auto;
-    display: grid;
-    grid-template-columns: 1.25fr 0.75fr;
-    gap: 5rem;
-    align-items: center;
+    text-align: center;
   }
   .ccb-surtitre {
     font-size: 0.74rem;
     letter-spacing: 0.25em;
     text-transform: uppercase;
-    color: #FFAEC9;
+    color: rgba(255, 255, 255, 0.9);
     font-weight: 700;
     display: block;
     margin-bottom: 0.85rem;
   }
-  .ccb-title {
-    font-family: 'Josefin Sans', sans-serif;
-    font-size: clamp(2.4rem, 4.4vw, 3.6rem);
-    color: #FFFFFF;
-    margin-bottom: 1.25rem;
-    line-height: 1.2;
-  }
-  .ccb-title em { font-style: italic; color: #FFAEC9; }
   .ccb-lead {
-    font-size: 1.12rem;
+    font-size: 1rem;
     color: rgba(255, 255, 255, 0.94);
-    line-height: 1.85;
-    margin-bottom: 2.4rem;
+    line-height: 1.8;
+    max-width: 780px;
+    margin: 0 auto 2rem;
   }
 
   .calories-comparison-bar {
@@ -2563,88 +2529,76 @@ const waBase = 'https://wa.me/212615109898';
     grid-template-columns: 1fr auto 1fr;
     gap: 1.2rem;
     align-items: center;
-    background: rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.1);
     backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.2);
     border-radius: 16px;
-    padding: 1.4rem;
-    margin-bottom: 2.6rem;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 2rem;
   }
   .comp-col { text-align: center; }
-  .comp-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(255,255,255,0.7); display: block; }
-  .comp-val { font-family: 'Josefin Sans', sans-serif; font-size: 1.45rem; font-weight: 700; color: #FFFFFF; display: block; margin: 0.25rem 0; }
-  .comp-note { font-size: 0.74rem; color: rgba(255,255,255,0.65); display: block; }
-  .comp-infraslim .comp-val { color: #FFAEC9; }
-  .comp-vs { font-family: 'Josefin Sans', sans-serif; font-weight: 700; color: rgba(255,255,255,0.4); font-size: 1rem; }
+  .comp-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(255,255,255,0.78); display: block; }
+  .comp-val { font-family: 'Josefin Sans', sans-serif; font-size: 1.55rem; font-weight: 700; color: #FFFFFF; display: block; margin: 0.25rem 0; }
+  .comp-note { font-size: 0.74rem; color: rgba(255,255,255,0.72); display: block; }
+  .comp-infraslim .comp-val { color: #FFFFFF; }
+  .comp-vs { font-family: 'Josefin Sans', sans-serif; font-weight: 700; color: rgba(255,255,255,0.5); font-size: 1rem; }
 
   .ccb-pillars-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 2rem;
-    margin-bottom: 3rem;
+    gap: 1.5rem;
+    margin-bottom: 2.4rem;
+    text-align: left;
   }
   .ccb-pillar {
     display: flex;
-    gap: 1.1rem;
+    gap: 1rem;
     align-items: flex-start;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 14px;
+    padding: 1.15rem 1.25rem;
   }
   .cp-bullet {
     font-family: 'Josefin Sans', sans-serif;
-    font-size: 1.35rem;
+    font-size: 1.15rem;
     font-weight: 700;
-    color: var(--red);
-    background: rgba(255, 255, 255, 0.12);
-    width: 44px; height: 44px;
+    color: #FFFFFF;
+    background: rgba(255, 255, 255, 0.16);
+    width: 40px; height: 40px;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
   }
-  .ccb-pillar strong { display: block; font-size: 1.02rem; color: #FFFFFF; margin-bottom: 0.35rem; }
-  .ccb-pillar p { font-size: 0.88rem; color: rgba(255, 255, 255, 0.82); line-height: 1.55; margin: 0; }
+  .ccb-pillar strong { display: block; font-size: 1rem; color: #FFFFFF; margin-bottom: 0.25rem; }
+  .ccb-pillar p { font-size: 0.86rem; color: rgba(255, 255, 255, 0.88); line-height: 1.5; margin: 0; }
   .ccb-action-row {
     display: flex;
-    gap: 1.5rem;
+    gap: 1.25rem;
+    justify-content: center;
     align-items: center;
     flex-wrap: wrap;
   }
   .btn-ccb-white {
     display: inline-block;
     background: #FFFFFF;
-    color: var(--mauve-deep) !important;
-    padding: 1.05rem 2.5rem;
-    border-radius: 50px;
-    font-size: 0.85rem;
+    color: var(--red) !important;
+    padding: 0.95rem 2.2rem;
+    border-radius: 30px;
+    font-size: 0.8rem;
     font-weight: 700;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
     text-decoration: none;
     transition: all 0.3s;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
   }
   .btn-ccb-white:hover {
     background: var(--red);
     color: #FFFFFF !important;
     transform: translateY(-2px);
-  }
-  .btn-ccb-ghost {
-    display: inline-block;
-    background: #AF84AC;
-    color: #FFFFFF !important;
-    padding: 1.05rem 2.2rem;
-    border-radius: 50px;
-    font-size: 0.85rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    text-decoration: none;
-    box-shadow: 0 8px 22px rgba(175, 132, 172, 0.35);
-    transition: all 0.3s ease;
-  }
-  .btn-ccb-ghost:hover {
-    background: #966a93;
-    transform: translateY(-2px);
-    box-shadow: 0 12px 28px rgba(175, 132, 172, 0.5);
   }
 
   /* Dial thermographique */
@@ -3603,8 +3557,8 @@ const waBase = 'https://wa.me/212615109898';
     .hero-side-arrow.next { right: 0.5rem !important; }
     .h-cta-group { flex-direction: column; align-items: stretch; max-width: 300px; margin: 0 auto 1.25rem; gap: 0.8rem; }
     .btn-hrbana-primary, .btn-hrbana-glass { width: 100%; justify-content: center; text-align: center; box-sizing: border-box; padding: 0.95rem 1.4rem; font-size: 0.82rem; }
-    .ccb-actions { display: flex; flex-direction: column; align-items: stretch; max-width: 300px; margin-inline: auto; gap: 0.8rem; }
-    .ccb-actions > a { width: 100%; justify-content: center; text-align: center; box-sizing: border-box; }
+    .ccb-action-row { flex-direction: column; align-items: stretch; max-width: 300px; margin-inline: auto; gap: 0.8rem; }
+    .ccb-action-row > a { width: 100%; justify-content: center; text-align: center; box-sizing: border-box; padding: 0.95rem 1.4rem; }
     .inbody-card-content { padding: 2rem 1.25rem; }
     .btn-inbody-rdv { width: 100%; text-align: center; box-sizing: border-box; padding: 0.95rem 1.4rem; }
     .slider-controls-row { gap: 0.85rem; }

@@ -4,6 +4,93 @@ interface Props {
 }
 
 const { currentPath = "" } = Astro.props;
+
+const megaUniverses = [
+  {
+    id: "sport",
+    num: "01",
+    eyebrow: "01 · Effort & Infrarouge",
+    title: "Sport Nouvelle Génération",
+    tagline: "Brûlez jusqu'à 1 300 calories en 30 minutes grâce à l'infrarouge et au vacuum.",
+    href: "/services/sport-nouvelle-generation",
+    img: "https://infraslim.ma/wp-content/uploads/2024/10/WhatsApp-Image-2024-09-12-at-12.02.48-1.jpeg",
+    countLabel: "4 soins",
+    items: [
+      { label: "InfraBike", price: "300 DH", href: "/services/sport-nouvelle-generation/infrabike" },
+      { label: "Tapis Roulant Infrarouge", price: "300 DH", href: "/services/sport-nouvelle-generation/tapis-roulant-infrarouge" },
+      { label: "Infra Roller", price: "300 DH", href: "/services/sport-nouvelle-generation/infra-roller" },
+      { label: "Renforcement Musculaire", price: "300 DH", href: "/services/sport-nouvelle-generation/renforcement-musculaire" },
+    ],
+  },
+  {
+    id: "minceur",
+    num: "02",
+    eyebrow: "02 · Remodelage & Drainage",
+    title: "Soins Amincissants",
+    tagline: "Ciblez les zones rebelles, lissez la cellulite et libérez la rétention d'eau.",
+    href: "/services/soins-amincissants",
+    img: "https://infraslim.ma/wp-content/uploads/2024/10/879A0428.jpg",
+    countLabel: "7 soins",
+    items: [
+      { label: "VelaShape", price: "300 DH", href: "/services/soins-amincissants/velashape" },
+      { label: "Madérothérapie", price: "600 DH", href: "/services/soins-amincissants/maderotherapie" },
+      { label: "Drainage Lymphatique", price: "600 DH", href: "/services/soins-amincissants/drainage-lymphatique" },
+      { label: "Pressothérapie", price: "300 DH", href: "/services/soins-amincissants/pressotherapie" },
+      { label: "Sauna Dôme", price: "300 DH", href: "/services/soins-amincissants/sauna-dome" },
+      { label: "Couverture Chauffante", price: "300 DH", href: "/services/soins-amincissants/couverture-chauffante" },
+      { label: "Massages Minceur", price: "300 DH", href: "/services/soins-amincissants/massages-minceur" },
+    ],
+  },
+  {
+    id: "visage",
+    num: "03",
+    eyebrow: "03 · Pureté & Anti-Âge",
+    title: "Soins du Visage",
+    tagline: "Protocoles médico-esthétiques et massages liftants pour réveiller votre éclat.",
+    href: "/services/soins-visage",
+    img: "https://infraslim.ma/wp-content/uploads/2024/10/WhatsApp-Image-2024-09-26-at-14.13.21-2-1.jpeg",
+    countLabel: "8 soins",
+    items: [
+      { label: "Hydrafacial", price: "400 DH", href: "/services/soins-visage/hydrafacial" },
+      { label: "Carbon Peel", price: "400 DH", href: "/services/soins-visage/carbon-peel" },
+      { label: "Massage Kobido", price: "400 DH", href: "/services/soins-visage/kobido" },
+      { label: "Microneedling", price: "450 DH", href: "/services/soins-visage/microneedling" },
+      { label: "Soin Visage Classique", price: "400 DH", href: "/services/soins-visage/soin-visage-classique" },
+      { label: "Soin Anti-Âge", price: "800 DH", href: "/services/soins-visage/soin-anti-age" },
+      { label: "Soin Anti-Taches", price: "800 DH", href: "/services/soins-visage/soin-anti-taches" },
+      { label: "Soin Anti-Acné", price: "800 DH", href: "/services/soins-visage/soin-anti-acne" },
+    ],
+  },
+  {
+    id: "laser",
+    num: "04",
+    eyebrow: "04 · Netteté & Confort",
+    title: "Épilation & Laser",
+    tagline: "Épilation définitive au laser diode réfrigéré, détatouage et cire douce 100 % femmes.",
+    href: "/services/epilation-laser",
+    img: "https://images.unsplash.com/photo-1560750588-73207b1ef5b8?auto=format&fit=crop&w=800&q=80",
+    countLabel: "3 soins",
+    items: [
+      { label: "Épilation Laser Diode", price: "200 DH", href: "/services/epilation-laser/epilation-laser-diode" },
+      { label: "Détatouage au Laser", price: "400 DH", href: "/services/epilation-laser/detatouage-laser" },
+      { label: "Épilation à la Cire", price: "50-100 DH", href: "/services/epilation-laser/epilation-cire" },
+    ],
+  },
+  {
+    id: "hammam",
+    num: "05",
+    eyebrow: "05 · Rituels Ancestraux",
+    title: "Hammam Traditionnel",
+    tagline: "Vapeur chaude, savon noir beldi, gommage au kessa et ghassoul en toute intimité.",
+    href: "/hammam",
+    img: "https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=800&q=80",
+    countLabel: "2 rituels",
+    items: [
+      { label: "Hammam Infraslim", price: "150 DH", href: "/services/hammam/hammam-infraslim" },
+      { label: "Hammam Royal", price: "250 DH", href: "/services/hammam/hammam-royal" },
+    ],
+  },
+];
 ---
 
 <header class="header" id="header">
@@ -28,94 +115,50 @@ const { currentPath = "" } = Astro.props;
 
         <div class="mega-menu" aria-label="Méga menu des services INFRASLIM">
           <div class="mega-menu-inner">
-            <div class="mega-grid">
-              <!-- 1. Sport -->
-              <div class="mega-col">
-                <a href="/services/sport-nouvelle-generation" class="mega-card-head">
-                  <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=400&q=80" alt="Sport Infrarouge" />
-                  <div>
-                    <span class="mc-num">01 · Effort</span>
-                    <strong>Sport Nouvelle Génération</strong>
-                  </div>
-                </a>
-                <ul class="mega-sublist">
-                  <li><a href="/services/sport-nouvelle-generation/infrabike">InfraBike</a></li>
-                  <li><a href="/services/sport-nouvelle-generation/tapis-roulant-infrarouge">Tapis Roulant Infrarouge</a></li>
-                  <li><a href="/services/sport-nouvelle-generation/infra-roller">Infra Roller</a></li>
-                  <li><a href="/services/sport-nouvelle-generation/renforcement-musculaire">Renforcement Musculaire</a></li>
-                </ul>
+            <div class="mega-showcase">
+              <!-- Colonne gauche : Sélecteur interactif des 5 univers -->
+              <div class="mega-rail" role="tablist" aria-label="Catégories de soins">
+                <div class="mega-rail-label">Nos 5 Univers de Soins</div>
+                {megaUniverses.map((u, idx) => (
+                  <a
+                    href={u.href}
+                    class={`mega-rail-item ${idx === 0 ? "active" : ""}`}
+                    data-mega-target={u.id}
+                  >
+                    <span class="mri-num">{u.num}</span>
+                    <span class="mri-info">
+                      <strong>{u.title}</strong>
+                      <small>{u.countLabel}</small>
+                    </span>
+                    <span class="mri-arrow">→</span>
+                  </a>
+                ))}
               </div>
 
-              <!-- 2. Amincissants -->
-              <div class="mega-col mega-col-2x">
-                <a href="/services/soins-amincissants" class="mega-card-head">
-                  <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=400&q=80" alt="Soins Amincissants" />
-                  <div>
-                    <span class="mc-num">02 · Minceur</span>
-                    <strong>Soins Amincissants</strong>
-                  </div>
-                </a>
-                <ul class="mega-sublist mega-sublist-2col">
-                  <li><a href="/services/soins-amincissants/velashape">VelaShape</a></li>
-                  <li><a href="/services/soins-amincissants/maderotherapie">Madérothérapie</a></li>
-                  <li><a href="/services/soins-amincissants/drainage-lymphatique">Drainage Lymphatique</a></li>
-                  <li><a href="/services/soins-amincissants/pressotherapie">Pressothérapie</a></li>
-                  <li><a href="/services/soins-amincissants/sauna-dome">Sauna Dôme</a></li>
-                  <li><a href="/services/soins-amincissants/couverture-chauffante">Couverture Chauffante</a></li>
-                  <li><a href="/services/soins-amincissants/massages-minceur">Massages Minceur</a></li>
-                </ul>
-              </div>
+              <!-- Colonne droite : Aperçu riche + Grille des prestations -->
+              <div class="mega-stage">
+                {megaUniverses.map((u, idx) => (
+                  <div class={`mega-panel ${idx === 0 ? "active" : ""}`} data-mega-panel={u.id}>
+                    <div class="mega-panel-banner">
+                      <img src={u.img} alt={u.title} />
+                      <div class="mpb-text">
+                        <span class="mpb-eyebrow">{u.eyebrow}</span>
+                        <h3>{u.title}</h3>
+                        <p>{u.tagline}</p>
+                      </div>
+                      <a href={u.href} class="mpb-cta">Explorer le pôle →</a>
+                    </div>
 
-              <!-- 3. Visage -->
-              <div class="mega-col mega-col-2x">
-                <a href="/services/soins-visage" class="mega-card-head">
-                  <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=400&q=80" alt="Soins du Visage" />
-                  <div>
-                    <span class="mc-num">03 · Éclat</span>
-                    <strong>Soins du Visage</strong>
+                    <div class="mega-services-grid">
+                      {u.items.map((item) => (
+                        <a href={item.href} class="mega-service-chip">
+                          <span class="msc-name">{item.label}</span>
+                          <span class="msc-go">→</span>
+                        </a>
+                      ))}
+                    </div>
                   </div>
-                </a>
-                <ul class="mega-sublist mega-sublist-2col">
-                  <li><a href="/services/soins-visage/hydrafacial">Hydrafacial</a></li>
-                  <li><a href="/services/soins-visage/carbon-peel">Carbon Peel</a></li>
-                  <li><a href="/services/soins-visage/kobido">Massage Kobido</a></li>
-                  <li><a href="/services/soins-visage/microneedling">Microneedling</a></li>
-                  <li><a href="/services/soins-visage/soin-visage-classique">Soin Visage Classique</a></li>
-                  <li><a href="/services/soins-visage/soin-anti-age">Soin Anti-Âge</a></li>
-                  <li><a href="/services/soins-visage/soin-anti-taches">Soin Anti-Taches</a></li>
-                  <li><a href="/services/soins-visage/soin-anti-acne">Soin Anti-Acné</a></li>
-                </ul>
-              </div>
-
-              <!-- 4. Laser -->
-              <div class="mega-col">
-                <a href="/services/epilation-laser" class="mega-card-head">
-                  <img src="https://images.unsplash.com/photo-1560750588-73207b1ef5b8?auto=format&fit=crop&w=400&q=80" alt="Épilation et Laser" />
-                  <div>
-                    <span class="mc-num">04 · Laser</span>
-                    <strong>Épilation &amp; Laser</strong>
-                  </div>
-                </a>
-                <ul class="mega-sublist">
-                  <li><a href="/services/epilation-laser/epilation-laser-diode">Épilation Laser Diode</a></li>
-                  <li><a href="/services/epilation-laser/detatouage-laser">Détatouage au Laser</a></li>
-                  <li><a href="/services/epilation-laser/epilation-cire">Épilation à la Cire</a></li>
-                </ul>
-              </div>
-
-              <!-- 5. Hammam -->
-              <div class="mega-col">
-                <a href="/hammam" class="mega-card-head">
-                  <img src="https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=400&q=80" alt="Hammam Traditionnel" />
-                  <div>
-                    <span class="mc-num">05 · Rituels</span>
-                    <strong>Hammam Traditionnel</strong>
-                  </div>
-                </a>
-                <ul class="mega-sublist">
-                  <li><a href="/services/hammam/hammam-infraslim">Hammam Infraslim (150 DH)</a></li>
-                  <li><a href="/services/hammam/hammam-royal">Hammam Royal (250 DH)</a></li>
-                </ul>
+                ))}
               </div>
             </div>
           </div>
@@ -287,7 +330,7 @@ const { currentPath = "" } = Astro.props;
   }
 
   /* =====================================================
-     MEGA MENU LUXE SERVICES
+     MEGA MENU LUXE SHOWCASE (2-PANE INTERACTIF)
   ===================================================== */
   .nav-item-mega {
     position: static;
@@ -301,27 +344,27 @@ const { currentPath = "" } = Astro.props;
     box-sizing: border-box;
     white-space: normal;
     background: rgba(255, 255, 255, 0.98);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border-top: 2px solid #331535;
-    border-bottom: 3px solid #BB2026;
-    box-shadow: 0 25px 60px rgba(51, 21, 53, 0.16);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border-top: 1px solid rgba(175, 132, 172, 0.28);
+    border-bottom: 3px solid #AF84AC;
+    box-shadow: 0 28px 65px rgba(74, 40, 75, 0.16);
     opacity: 0;
     visibility: hidden;
-    transform: translateY(8px);
+    transform: translateY(10px);
     transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1),
                 transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
                 visibility 0.28s;
     z-index: 998;
-    padding: 2rem 2.5rem;
+    padding: 1.75rem 2rem;
   }
   .mega-menu::before {
     content: '';
     position: absolute;
-    top: -12px;
+    top: -14px;
     left: 0;
     right: 0;
-    height: 12px;
+    height: 14px;
   }
   .nav-item-mega:hover .mega-menu,
   .nav-item-mega:focus-within .mega-menu {
@@ -330,99 +373,289 @@ const { currentPath = "" } = Astro.props;
     transform: translateY(0);
   }
   .mega-menu-inner {
-    max-width: 1360px;
+    max-width: 1240px;
     width: 100%;
     margin: 0 auto;
   }
-  .mega-grid {
+  .mega-showcase {
     display: grid;
-    grid-template-columns: 1.15fr 1.55fr 1.45fr 1.05fr 1.05fr;
-    gap: 0.9rem;
+    grid-template-columns: 295px 1fr;
+    gap: 1.5rem;
+    align-items: stretch;
   }
-  .mega-col {
-    min-width: 0;
-    box-sizing: border-box;
+  .mega-rail {
     background: #FAF7FA;
-    border: 1px solid rgba(175, 132, 172, 0.18);
-    border-radius: 12px;
-    padding: 1.1rem 1rem;
-    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    border: 1px solid rgba(175, 132, 172, 0.22);
+    border-radius: 16px;
+    padding: 0.9rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
   }
-  .mega-col:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 28px rgba(51, 21, 53, 0.1);
-    border-color: rgba(187, 32, 38, 0.4);
-    background: #FFFFFF;
+  .mega-rail-label {
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #AF84AC;
+    padding: 0.35rem 0.7rem 0.5rem;
   }
-  .mega-card-head {
+  .mega-rail-item {
     display: flex;
     align-items: center;
     gap: 0.75rem;
+    padding: 0.72rem 0.85rem;
+    border-radius: 12px;
+    border-left: 3px solid transparent;
     text-decoration: none;
-    margin-bottom: 0.9rem;
-    padding-bottom: 0.8rem;
-    border-bottom: 1px solid rgba(175, 132, 172, 0.18);
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
   }
-  .mega-card-head img {
-    width: 48px;
-    height: 48px;
-    border-radius: 8px;
+  .mega-rail-item:hover,
+  .mega-rail-item.active {
+    background: #FFFFFF;
+    border-left-color: #BB2026;
+    box-shadow: 0 6px 18px rgba(74, 40, 75, 0.08);
+    transform: translateX(3px);
+  }
+  .mri-num {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: rgba(175, 132, 172, 0.16);
+    color: #4A284B;
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  .mega-rail-item.active .mri-num,
+  .mega-rail-item:hover .mri-num {
+    background: #BB2026;
+    color: #FFFFFF;
+  }
+  .mri-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .mri-info strong {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: #2D2D2D;
+    line-height: 1.2;
+  }
+  .mega-rail-item.active .mri-info strong {
+    color: #BB2026;
+  }
+  .mri-info small {
+    font-size: 0.7rem;
+    color: #7D747D;
+    margin-top: 0.1rem;
+  }
+  .mri-arrow {
+    font-size: 0.9rem;
+    color: #AF84AC;
+    opacity: 0;
+    transform: translateX(-4px);
+    transition: opacity 0.2s ease, transform 0.2s ease, color 0.2s ease;
+  }
+  .mega-rail-item.active .mri-arrow,
+  .mega-rail-item:hover .mri-arrow {
+    opacity: 1;
+    transform: translateX(0);
+    color: #BB2026;
+  }
+
+  .mega-stage {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: #FFFFFF;
+    border: 1px solid rgba(175, 132, 172, 0.22);
+    border-radius: 16px;
+    padding: 1.25rem 1.4rem;
+    box-shadow: 0 10px 30px rgba(74, 40, 75, 0.05);
+  }
+  .mega-panel {
+    display: none;
+    animation: megaPanelFade 0.24s ease;
+  }
+  .mega-panel.active {
+    display: block;
+  }
+  @keyframes megaPanelFade {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .mega-panel-banner {
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+    padding: 0.9rem 1.1rem;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #FAF7FA 0%, #F4ECF4 100%);
+    border: 1px solid rgba(175, 132, 172, 0.25);
+    margin-bottom: 1.1rem;
+  }
+  .mega-panel-banner img {
+    width: 112px;
+    height: 76px;
+    border-radius: 10px;
     object-fit: cover;
     flex-shrink: 0;
-    transition: transform 0.35s ease;
+    box-shadow: 0 4px 14px rgba(74, 40, 75, 0.14);
   }
-  .mega-col:hover .mega-card-head img {
-    transform: scale(1.08);
-  }
-  .mega-card-head > div {
+  .mpb-text {
+    flex: 1;
     min-width: 0;
   }
-  .mc-num {
+  .mpb-eyebrow {
     display: block;
-    font-size: 0.65rem;
+    font-size: 0.66rem;
+    font-weight: 700;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: #BB2026;
-    font-weight: 700;
-    margin-bottom: 0.15rem;
+    margin-bottom: 0.2rem;
   }
-  .mega-card-head strong {
-    display: block;
+  .mpb-text h3 {
     font-family: 'Josefin Sans', sans-serif;
-    font-size: 0.92rem;
+    font-size: 1.28rem;
     font-weight: 700;
     color: #2D2D2D;
-    line-height: 1.25;
-    white-space: normal;
+    margin: 0 0 0.2rem;
+    line-height: 1.2;
   }
-  .mega-sublist {
-    list-style: none;
+  .mpb-text p {
     margin: 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 0.48rem;
+    font-size: 0.8rem;
+    color: #6B636B;
+    line-height: 1.45;
   }
-  .mega-sublist-2col {
+  .mpb-cta {
+    flex-shrink: 0;
+    background: #AF84AC;
+    color: #FFFFFF !important;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.65rem 1.2rem;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+  }
+  .mpb-cta:hover {
+    background: #BB2026;
+    transform: translateY(-2px);
+  }
+
+  .mega-services-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.45rem 1rem;
-    align-items: start;
-    align-content: start;
+    gap: 0.65rem;
   }
-  .mega-sublist a {
-    font-size: 0.78rem;
-    line-height: 1.35;
-    color: #555555;
+  .mega-service-chip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.72rem 1rem;
+    border-radius: 10px;
+    background: #FAF7FA;
+    border: 1px solid rgba(175, 132, 172, 0.2);
     text-decoration: none;
-    display: block;
-    padding: 0.2rem 0;
-    white-space: normal;
-    transition: color 0.2s, transform 0.2s;
+    transition: all 0.2s ease;
   }
-  .mega-sublist a:hover {
+  .mega-service-chip:hover {
+    background: #FFFFFF;
+    border-color: #BB2026;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(187, 32, 38, 0.08);
+  }
+  .msc-name {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #2D2D2D;
+    line-height: 1.3;
+  }
+  .mega-service-chip:hover .msc-name {
     color: #BB2026;
-    transform: translateX(4px);
+  }
+  .msc-right {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex-shrink: 0;
+  }
+  .msc-price {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #6A3B6B;
+    background: rgba(175, 132, 172, 0.16);
+    padding: 0.22rem 0.6rem;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+  .msc-go {
+    font-size: 0.85rem;
+    color: #BB2026;
+    opacity: 0.65;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+  .mega-service-chip:hover .msc-go {
+    opacity: 1;
+    transform: translateX(3px);
+  }
+
+  .mega-bottom-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1.1rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid rgba(175, 132, 172, 0.2);
+  }
+  .mbb-note {
+    font-size: 0.76rem;
+    color: #6B636B;
+    font-weight: 500;
+  }
+  .mbb-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .mbb-link {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #4A284B;
+    text-decoration: none;
+  }
+  .mbb-link:hover {
+    color: #BB2026;
+    text-decoration: underline;
+  }
+  .mbb-pill {
+    background: #BB2026;
+    color: #FFFFFF !important;
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 0.48rem 1rem;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+  }
+  .mbb-pill:hover {
+    background: #8f1a1f;
+    transform: translateY(-1px);
   }
 
   /* mega-footer styles removed per user request */
@@ -497,7 +730,8 @@ const { currentPath = "" } = Astro.props;
     .nav-links { gap: 1.25rem; }
   }
   @media (max-width: 1024px) {
-    .mega-grid { grid-template-columns: repeat(3, 1fr); }
+    .mega-showcase { grid-template-columns: 245px 1fr; gap: 1rem; }
+    .mega-panel-banner img { display: none; }
   }
   @media (max-width: 900px) {
     .nav { display: flex; justify-content: space-between; }
@@ -516,5 +750,19 @@ const { currentPath = "" } = Astro.props;
   hamburger?.addEventListener('click', () => {
     hamburger.classList.toggle('open');
     mobileMenu?.classList.toggle('open');
+  });
+
+  const railItems = document.querySelectorAll('[data-mega-target]');
+  const megaPanels = document.querySelectorAll('[data-mega-panel]');
+  railItems.forEach((btn) => {
+    const activate = () => {
+      const targetId = btn.getAttribute('data-mega-target');
+      railItems.forEach((r) => r.classList.toggle('active', r === btn));
+      megaPanels.forEach((p) => {
+        p.classList.toggle('active', p.getAttribute('data-mega-panel') === targetId);
+      });
+    };
+    btn.addEventListener('mouseenter', activate);
+    btn.addEventListener('focus', activate);
   });
 </script>
