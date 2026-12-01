@@ -1,0 +1,120 @@
+# INFRASLIM — redirections 301 pour la refonte
+# Généré le 22/10/2026
+# À placer AVANT les règles WordPress dans .htaccess (serveur LiteSpeed/Apache)
+# 37 redirections · 78 articles conservent leurs URLs à l'identique
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# Renommage
+RewriteRule ^a-propos-de-nous/?$ /le-centre/ [R=301,L]
+
+# Passage sous /services/
+RewriteRule ^carbon-peel/?$ /services/soins-visage/carbon-peel/ [R=301,L]
+
+# À remplacer par les 4 catégories métier
+RewriteRule ^category/infraslim/?$ /blog/ [R=301,L]
+
+# Catégorie de démo
+RewriteRule ^category/non-surgical/?$ /blog/ [R=301,L]
+
+# 69 articles sans catégorie réelle — taxonomie à reconstruire
+RewriteRule ^category/uncategorized/?$ /blog/ [R=301,L]
+
+# Renommage
+RewriteRule ^contact-location/?$ /contact/ [R=301,L]
+
+# PRESTATION SUPPRIMÉE — intention graisse localisée
+RewriteRule ^cryolipolyse-une-revolution-minceur-non-invasive/?$ /services/soins-amincissants/ [R=301,L]
+
+# Passage sous /services/
+RewriteRule ^epilation-definitive/?$ /services/epilation-laser/epilation-laser-diode/ [R=301,L]
+
+# Page d'accueil en double
+RewriteRule ^home-2/?$ / [R=301,L]
+
+# Passage sous /services/
+RewriteRule ^hydrafacial/?$ /services/soins-visage/hydrafacial/ [R=301,L]
+
+# Slug harmonisé
+RewriteRule ^infrastar-bike/?$ /services/sport-nouvelle-generation/infrabike/ [R=301,L]
+
+# Slug raccourci
+RewriteRule ^kobido-lart-japonais-du-massage-facial/?$ /services/soins-visage/kobido/ [R=301,L]
+
+# PRESTATION SUPPRIMÉE — intention éclat du teint
+RewriteRule ^luminotherapie-pour-le-visage/?$ /services/soins-visage/ [R=301,L]
+
+# Slug raccourci
+RewriteRule ^maderotherapie-le-massage-minceur-et-tonifiant/?$ /services/soins-amincissants/maderotherapie/ [R=301,L]
+
+# Regroupement des massages
+RewriteRule ^massage-amincissant-un-voyage-vers-un-corps-svelte-et-sculpte/?$ /services/soins-amincissants/massages/ [R=301,L]
+
+# Regroupement des massages
+RewriteRule ^massage-tonifiant/?$ /services/soins-amincissants/massages/ [R=301,L]
+
+# Passage sous /services/
+RewriteRule ^microneedling/?$ /services/soins-visage/microneedling/ [R=301,L]
+
+# Hub services unifié
+RewriteRule ^nos-service/?$ /services/ [R=301,L]
+
+# PRESTATION SUPPRIMÉE — aucun équivalent
+RewriteRule ^onglerie/?$ /services/ [R=301,L]
+
+# PRESTATION SUPPRIMÉE — remplacée par le renforcement musculaire
+RewriteRule ^power-plate/?$ /services/sport-nouvelle-generation/ [R=301,L]
+
+# Passage sous /services/
+RewriteRule ^pressotherapie/?$ /services/soins-amincissants/pressotherapie/ [R=301,L]
+
+# PRESTATION SUPPRIMÉE — intention anti-âge
+RewriteRule ^radiofrequence-fractionnee/?$ /services/soins-visage/soin-anti-age/ [R=301,L]
+
+# Pas de réservation en ligne — le contact prend le relais
+RewriteRule ^reservation/?$ /contact/ [R=301,L]
+
+# Slug harmonisé
+RewriteRule ^roller-infra/?$ /services/sport-nouvelle-generation/infra-roller/ [R=301,L]
+
+# Doublon de /nos-service/
+RewriteRule ^service/?$ /services/ [R=301,L]
+
+# Passage sous /services/
+RewriteRule ^services-amincissements/?$ /services/soins-amincissants/ [R=301,L]
+
+# Passage sous /services/
+RewriteRule ^services-beaute/?$ /services/soins-visage/ [R=301,L]
+
+# 🔴 PAGE DE DÉMO VamTam en anglais — à supprimer
+RewriteRule ^services/meal-plans-specialties/?$ /services/ [R=301,L]
+
+# 🔴 PAGE DE DÉMO VamTam en anglais — à supprimer
+RewriteRule ^services/metabolism-testing/?$ /services/ [R=301,L]
+
+# 🔴 PAGE DE DÉMO VamTam en anglais — à supprimer
+RewriteRule ^services/nutrition-counseling/?$ /services/ [R=301,L]
+
+# PRESTATION SUPPRIMÉE — remplacée par les soins ciblés
+RewriteRule ^soins-de-visage-thalgo/?$ /services/soins-visage/ [R=301,L]
+
+# Passage sous /services/
+RewriteRule ^sport-nouvelle-generation/?$ /services/sport-nouvelle-generation/ [R=301,L]
+
+# Tag à faible valeur
+RewriteRule ^tag/fitnessbike/?$ /services/sport-nouvelle-generation/infrabike/ [R=301,L]
+
+# Tag à faible valeur
+RewriteRule ^tag/infrabike/?$ /services/sport-nouvelle-generation/infrabike/ [R=301,L]
+
+# Tag à faible valeur
+RewriteRule ^tag/infrastar/?$ /services/sport-nouvelle-generation/infrabike/ [R=301,L]
+
+# Nom commercial explicite
+RewriteRule ^vacufit/?$ /services/sport-nouvelle-generation/tapis-roulant-infrarouge/ [R=301,L]
+
+# Slug raccourci
+RewriteRule ^vella-shape-remodelage-corporel-et-reduction-de-cellulite/?$ /services/soins-amincissants/velashape/ [R=301,L]
+
+</IfModule>

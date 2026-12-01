@@ -18,8 +18,8 @@ const {
       </svg>
       <span>{address}</span>
     </div>
-    <a href={`tel:${phone.replace(/\s+/g, '')}`} class="tb-phone">
-      <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor">
+    <a href={`tel:${phone.replace(/\s+/g, '')}`} class="tb-phone" aria-label={`Appeler INFRASLIM au ${phone}`}>
+      <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true">
         <path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
       </svg>
       <span>{phone}</span>
@@ -51,6 +51,18 @@ const {
     color: #FFFFFF;
     text-decoration: none;
     font-weight: 500;
+  }
+  .tb-phone {
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    padding: 0.15rem 0.45rem;
+    border-radius: 4px;
+    transition: background-color 0.2s ease, opacity 0.2s ease;
+  }
+  .tb-phone:hover {
+    background-color: rgba(255, 255, 255, 0.16);
+    text-decoration: underline;
   }
   @media (max-width: 768px) {
     .tb-item span { display: none; }

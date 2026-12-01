@@ -122,6 +122,9 @@ const { currentPath = "" } = Astro.props;
         <a href="/blog" class={currentPath.startsWith("/blog") ? "active" : ""}>Blog</a>
       </li>
       <li>
+        <a href="/faq" class={currentPath === "/faq" ? "active" : ""}>FAQ</a>
+      </li>
+      <li>
         <a href="/contact" class={currentPath === "/contact" ? "active" : ""}>Contact</a>
       </li>
     </ul>
@@ -145,6 +148,7 @@ const { currentPath = "" } = Astro.props;
     </div>
     <a href="/tarifs" class="mob-link">Tarifs</a>
     <a href="/blog" class="mob-link">Blog</a>
+    <a href="/faq" class="mob-link">FAQ</a>
     <a href="/contact" class="mob-link">Contact</a>
     <a href="https://wa.me/212615109898?text=Bonjour%20INFRASLIM%2C%20je%20souhaite%20prendre%20rendez-vous." target="_blank" rel="noopener" class="mobile-cta mob-link">WhatsApp</a>
   </div>
@@ -181,20 +185,27 @@ const { currentPath = "" } = Astro.props;
   .nav-logo {
     display: inline-flex;
     align-items: center;
+    justify-content: flex-start;
     height: 64px;
-    width: 220px;
+    width: 215px;
+    overflow: hidden;
     text-decoration: none;
   }
   .nav-logo img {
-    height: 58px;
-    width: auto;
+    height: 225px;
+    width: 225px;
+    max-width: none;
+    max-height: none;
     display: block;
+    object-fit: cover;
+    object-position: center center;
+    transform: translateY(2px);
     transition: transform 0.25s ease;
     mix-blend-mode: multiply;
     background: transparent;
   }
   .nav-logo:hover img {
-    transform: scale(1.02);
+    transform: translateY(2px) scale(1.03);
   }
   .nav-links {
     display: flex;
@@ -431,7 +442,8 @@ const { currentPath = "" } = Astro.props;
     .nav-links, .mega-menu { display: none !important; }
     .hamburger { display: flex; }
     .header { padding: 0 1.5rem; height: 68px; }
-    .nav-logo img { height: 48px; }
+    .nav-logo { height: 54px; width: 175px; }
+    .nav-logo img { height: 185px; width: 185px; }
     .mobile-menu { top: 68px; }
   }
 </style>

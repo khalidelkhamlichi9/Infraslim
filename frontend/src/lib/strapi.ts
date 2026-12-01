@@ -83,7 +83,7 @@ export const FALLBACK_SERVICES: Service[] = [
       'Soulagement des courbatures et régénération musculaire',
       'Amélioration de la tonicité dès la 1ère séance'
     ],
-    pricingOverview: { singleSession: '300 MAD', pack10: '2 400 MAD' }
+    pricingOverview: { singleSession: '300 DH', pack10: '1 500 DH' }
   },
   {
     id: 2,
@@ -101,7 +101,7 @@ export const FALLBACK_SERVICES: Service[] = [
       'Sensation de jambes légères immédiate',
       'Raffermissement cutané durable'
     ],
-    pricingOverview: { singleSession: '400 MAD', pack10: '3 200 MAD' }
+    pricingOverview: { singleSession: '300 DH', pack10: '1 500 – 5 000 DH' }
   },
   {
     id: 3,
@@ -119,7 +119,7 @@ export const FALLBACK_SERVICES: Service[] = [
       'Lissage des ridules et stimulation du collagène',
       'Teint éclatant effet peau de verre'
     ],
-    pricingOverview: { singleSession: '500 MAD', pack10: '4 000 MAD' }
+    pricingOverview: { singleSession: '400 – 800 DH', pack10: 'Sur devis' }
   },
   {
     id: 4,
@@ -155,7 +155,7 @@ export const FALLBACK_SERVICES: Service[] = [
       'Détente musculaire absolue et libération des tensions',
       'Respect strict de l\'intimité et hygiène irréprochable'
     ],
-    pricingOverview: { singleSession: '80 MAD', pack10: '250 MAD (Rituel complet)' }
+    pricingOverview: { singleSession: '150 DH', pack10: '250 DH (Hammam Royal)' }
   }
 ];
 
