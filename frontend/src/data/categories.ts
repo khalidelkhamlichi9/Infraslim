@@ -97,7 +97,7 @@ export const CATEGORIES: CategoryData[] = [
       { name: 'InfraBike', price: '300 DH · Pack 10 : 1 500 DH', href: '/services/sport-nouvelle-generation/infrabike' },
       { name: 'Tapis roulant infrarouge', price: '300 DH · Pack 10 : 1 500 DH', href: '/services/sport-nouvelle-generation/tapis-roulant-infrarouge' },
       { name: 'Infra Roller', price: '300 DH · Pack 10 : 1 500 DH', href: '/services/sport-nouvelle-generation/infra-roller' },
-      { name: 'Renforcement musculaire (avec coach)', price: '300 DH · Pack 10 : 1 500 DH' }
+      { name: 'Renforcement musculaire (avec coach)', price: '300 DH · Pack 10 : 1 500 DH', href: '/services/sport-nouvelle-generation/renforcement-musculaire' }
     ],
     faq: [
       { q: 'Que faut-il apporter ?', a: "Une tenue de sport et une bouteille d'eau. Le reste est sur place." },
@@ -170,9 +170,9 @@ export const CATEGORIES: CategoryData[] = [
       { name: 'Madérothérapie', price: '600 DH · Pack 10 : 5 000 DH', href: '/services/soins-amincissants/maderotherapie' },
       { name: 'Drainage lymphatique', price: '600 DH · Pack 10 : 5 000 DH', href: '/services/soins-amincissants/drainage-lymphatique' },
       { name: 'Pressothérapie', price: '300 DH · Pack 10 : 1 500 DH', href: '/services/soins-amincissants/pressotherapie' },
-      { name: 'Sauna dôme', price: '300 DH · Pack 10 : 1 500 DH' },
-      { name: 'Couverture chauffante', price: '300 DH · Pack 10 : 1 500 DH' },
-      { name: 'Massages minceur (amincissant, tonifiant, relaxant)', price: '300 DH · Pack 10 : 2 500 DH' }
+      { name: 'Sauna dôme', price: '300 DH · Pack 10 : 1 500 DH', href: '/services/soins-amincissants/sauna-dome' },
+      { name: 'Couverture chauffante', price: '300 DH · Pack 10 : 1 500 DH', href: '/services/soins-amincissants/couverture-chauffante' },
+      { name: 'Massages minceur (amincissant, tonifiant, relaxant)', price: '300 DH · Pack 10 : 2 500 DH', href: '/services/soins-amincissants/massages-minceur' }
     ],
     faq: [
       { q: 'Un soin amincissant fait-il maigrir à lui seul ?', a: "Non, et personne de sérieux ne vous le dira. Un soin travaille la circulation, la fermeté ou l'aspect de la peau. La perte de poids vient de l'effort et de l'alimentation. Les deux se complètent." },
@@ -255,8 +255,8 @@ export const CATEGORIES: CategoryData[] = [
       { name: 'Microneedling', price: '450 DH', href: '/services/soins-visage/microneedling' },
       { name: 'Soin anti-âge', price: '800 DH', href: '/services/soins-visage/soin-anti-age' },
       { name: 'Soin anti-acné', price: '800 DH', href: '/services/soins-visage/soin-anti-acne' },
-      { name: 'Soin visage classique', price: '400 DH' },
-      { name: 'Soin anti-taches', price: '800 DH' }
+      { name: 'Soin visage classique', price: '400 DH', href: '/services/soins-visage/soin-visage-classique' },
+      { name: 'Soin anti-taches', price: '800 DH', href: '/services/soins-visage/soin-anti-taches' }
     ],
     faq: [
       { q: 'Les soins conviennent-ils aux peaux sensibles ?', a: "Oui, à condition d'adapter le protocole. C'est l'objet de l'échange avant le soin." },
@@ -322,7 +322,7 @@ export const CATEGORIES: CategoryData[] = [
     prestationsList: [
       { name: 'Épilation laser diode', price: '200 DH / zone · 2 000 DH corps complet', href: '/services/epilation-laser/epilation-laser-diode' },
       { name: 'Détatouage au laser', price: '400 DH / zone', href: '/services/epilation-laser/detatouage-laser' },
-      { name: 'Épilation à la cire (toutes zones)', price: 'de 50 à 100 DH' }
+      { name: 'Épilation à la cire (toutes zones)', price: 'de 50 à 100 DH', href: '/services/epilation-laser/epilation-cire' }
     ],
     faq: [
       { q: 'Est-ce douloureux ?', a: "On décrit généralement une sensation de picotement ou d'élastique qui claque. L'appareil est équipé d'un système de refroidissement et l'intensité se règle pendant la séance." },
@@ -382,8 +382,8 @@ export const CATEGORIES: CategoryData[] = [
       }
     ],
     prestationsList: [
-      { name: 'Hammam Infraslim (savon noir, gommage kessa, rinçage)', price: '150 DH' },
-      { name: 'Hammam Royal (version complète)', price: '250 DH' }
+      { name: 'Hammam Infraslim (savon noir, gommage kessa, rinçage)', price: '150 DH', href: '/services/hammam/hammam-infraslim' },
+      { name: 'Hammam Royal (version complète)', price: '250 DH', href: '/services/hammam/hammam-royal' }
     ],
     faq: [
       { q: 'Faut-il apporter quelque chose ?', a: "Non, tout est fourni. Prévoyez simplement de quoi vous changer." },

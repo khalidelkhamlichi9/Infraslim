@@ -1045,6 +1045,282 @@ export const PRESTATIONS: PrestationData[] = [
       { label: 'Voir tous les tarifs', href: '/tarifs' }
     ],
     ctaText: 'Un premier rendez-vous permet d\'estimer le nombre de séances.'
+  },
+
+  // =========================================================================
+  // COMPLÉMENTS PAR PÔLE (POUR QUE CHAQUE SERVICE AIT SA PAGE DÉDIÉE)
+  // =========================================================================
+  {
+    category: 'sport-nouvelle-generation',
+    categoryName: 'Sport Nouvelle Génération',
+    slug: 'renforcement-musculaire',
+    metaTitle: 'Renforcement musculaire pour femmes à Rabat | INFRASLIM',
+    metaDescription: 'Séances de renforcement musculaire avec machines et coach féminin à Agdal, Rabat. 300 DH la séance, 1 500 DH les 10 séances.',
+    eyebrow: 'SPORT NOUVELLE GÉNÉRATION · COACHING FÉMININ',
+    h1: 'Renforcement musculaire avec coach à Rabat',
+    leadIntro: "Un espace équipé de machines guidées, exclusivement réservé aux femmes, avec une coach qui vous accompagne. Gagner du muscle fait monter la dépense énergétique au repos et complète idéalement les séances de cardio infrarouge.",
+    heroImage: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=1400&q=85',
+    priceSingle: '300 DH',
+    pricePack: '1 500 DH les 10 séances (150 DH / séance)',
+    priceNote: 'Les packs sont valables toute l\'année.',
+    sections: [
+      {
+        h2: 'Pourquoi associer renforcement et cardio infrarouge ?',
+        paragraphs: [
+          "Le cardio brûle pendant la séance. Le renforcement musculaire tonifie la silhouette, protège les articulations et augmente votre dépense au repos.",
+          "L'intensité est adaptée à votre niveau, que vous débutiez ou que vous repreniez après une pause."
+        ]
+      }
+    ],
+    faq: [
+      { q: 'Faut-il déjà avoir fait du sport ?', a: "Non, notre coach règle les charges et vous guide sur chaque mouvement." },
+      { q: 'Le pack 10 séances est-il valable toute l\'année ?', a: "Oui, sans date limite." }
+    ],
+    related: [
+      { label: 'Sport Nouvelle Génération', href: '/services/sport-nouvelle-generation' },
+      { label: 'InfraBike', href: '/services/sport-nouvelle-generation/infrabike' },
+      { label: 'Voir tous les tarifs', href: '/tarifs' }
+    ],
+    ctaText: 'Votre diagnostic InBody est offert.'
+  },
+  {
+    category: 'soins-amincissants',
+    categoryName: 'Soins Amincissants',
+    slug: 'sauna-dome',
+    metaTitle: 'Sauna dôme infrarouge à Rabat | INFRASLIM',
+    metaDescription: 'Séances de sauna dôme infrarouge à Agdal, Rabat : détox, détente et élimination. 300 DH la séance, 1 500 DH les 10 séances.',
+    eyebrow: 'SOINS AMINCISSANTS · CHALEUR INFRAROUGE',
+    h1: 'Sauna dôme infrarouge à Rabat',
+    leadIntro: "Une chaleur infrarouge enveloppante en cabine individuelle, pour la détente profonde, la sudation et l'élimination, en complément de vos séances de sport ou de remodelage.",
+    heroImage: 'https://infraslim.ma/wp-content/uploads/2024/10/879A0428.jpg',
+    priceSingle: '300 DH',
+    pricePack: '1 500 DH les 10 séances (150 DH / séance)',
+    priceNote: 'Les packs sont valables toute l\'année.',
+    sections: [
+      {
+        h2: 'Les bienfaits du sauna dôme',
+        paragraphs: [
+          "Allongée confortablement, votre tête reste à l'air libre tandis que la chaleur infrarouge enveloppe le corps.",
+          "La séance favorise la détente musculaire, la sudation et la sensation de légèreté."
+        ]
+      }
+    ],
+    faq: [
+      { q: 'Faut-il apporter une tenue ?', a: "Non, tout est fourni sur place." }
+    ],
+    related: [
+      { label: 'Soins Amincissants', href: '/services/soins-amincissants' },
+      { label: 'Pressothérapie', href: '/services/soins-amincissants/pressotherapie' },
+      { label: 'Voir tous les tarifs', href: '/tarifs' }
+    ],
+    ctaText: 'Votre diagnostic InBody est offert.'
+  },
+  {
+    category: 'soins-amincissants',
+    categoryName: 'Soins Amincissants',
+    slug: 'couverture-chauffante',
+    metaTitle: 'Couverture chauffante amincissante à Rabat | INFRASLIM',
+    metaDescription: 'Soin enveloppant en couverture chauffante à Agdal, Rabat. 300 DH la séance, 1 500 DH les 10 séances.',
+    eyebrow: 'SOINS AMINCISSANTS · SOIN ENVELOPPANT',
+    h1: 'Couverture chauffante à Rabat',
+    leadIntro: "Un soin enveloppant par chaleur douce et progressive, souvent pris en complément d'une séance de sport infrarouge pour prolonger la sudation et détendre les tissus.",
+    heroImage: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=1400&q=85',
+    priceSingle: '300 DH',
+    pricePack: '1 500 DH les 10 séances (150 DH / séance)',
+    priceNote: 'Les packs sont valables toute l\'année.',
+    sections: [
+      {
+        h2: 'Un complément idéal après l\'effort',
+        paragraphs: [
+          "La chaleur enveloppante favorise l'élimination et procure une détente immédiate sans aucun effort."
+        ]
+      }
+    ],
+    faq: [
+      { q: 'Peut-on combiner avec l\'InfraBike ?', a: "Oui, c'est une combinaison très appréciée après l'effort." }
+    ],
+    related: [
+      { label: 'Soins Amincissants', href: '/services/soins-amincissants' },
+      { label: 'Sauna dôme', href: '/services/soins-amincissants/sauna-dome' },
+      { label: 'Voir tous les tarifs', href: '/tarifs' }
+    ],
+    ctaText: 'Votre diagnostic InBody est offert.'
+  },
+  {
+    category: 'soins-amincissants',
+    categoryName: 'Soins Amincissants',
+    slug: 'massages-minceur',
+    metaTitle: 'Massages minceur, tonifiant et relaxant à Rabat | INFRASLIM',
+    metaDescription: 'Massages amincissant, tonifiant ou relaxant à Agdal, Rabat. 300 DH la séance, 2 500 DH les 10 séances.',
+    eyebrow: 'SOINS AMINCISSANTS · MASSAGES EN CABINE',
+    h1: 'Massages minceur, tonifiant et relaxant à Rabat',
+    leadIntro: "Amincissant, tonifiant ou relaxant, selon votre besoin du moment. Réalisés en cabine privée par nos praticiennes dans un cadre 100 % féminin à Agdal.",
+    heroImage: 'https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=1400&q=85',
+    priceSingle: '300 DH',
+    pricePack: '2 500 DH les 10 séances (250 DH / séance)',
+    priceNote: 'Les packs sont valables toute l\'année.',
+    sections: [
+      {
+        h2: 'Trois approches adaptées à votre corps',
+        paragraphs: [
+          "Massage amincissant pour activer la circulation locale, massage tonifiant pour stimuler les tissus, ou massage relaxant pour relâcher les tensions."
+        ]
+      }
+    ],
+    faq: [
+      { q: 'Tout est-il fourni sur place ?', a: "Oui, vous n'avez rien à apporter." }
+    ],
+    related: [
+      { label: 'Soins Amincissants', href: '/services/soins-amincissants' },
+      { label: 'Madérothérapie', href: '/services/soins-amincissants/maderotherapie' },
+      { label: 'Voir tous les tarifs', href: '/tarifs' }
+    ],
+    ctaText: 'Prenez rendez-vous sur WhatsApp au 06 15 10 98 98.'
+  },
+  {
+    category: 'soins-visage',
+    categoryName: 'Soins du Visage',
+    slug: 'soin-visage-classique',
+    metaTitle: 'Soin visage classique à Rabat | INFRASLIM',
+    metaDescription: 'Soin visage classique d\'entretien pour toutes les peaux à Agdal, Rabat. 400 DH la séance.',
+    eyebrow: 'SOINS DU VISAGE · ENTRETIEN & PURETÉ',
+    h1: 'Soin visage classique à Rabat',
+    leadIntro: "Un soin complet d'entretien adapté à toutes les peaux pour nettoyer, hydrater et redonner de la fraîcheur à votre teint, au calme à Agdal.",
+    heroImage: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1400&q=85',
+    priceSingle: '400 DH',
+    sections: [
+      {
+        h2: 'Un soin adapté à votre peau',
+        paragraphs: [
+          "Le protocole est ajusté après un échange sur votre type de peau et vos habitudes."
+        ]
+      }
+    ],
+    faq: [
+      { q: 'Convient-il aux peaux sensibles ?', a: "Oui, les produits sont adaptés à votre sensibilité." }
+    ],
+    related: [
+      { label: 'Soins du Visage', href: '/services/soins-visage' },
+      { label: 'Hydrafacial', href: '/services/soins-visage/hydrafacial' },
+      { label: 'Voir tous les tarifs', href: '/tarifs' }
+    ],
+    ctaText: 'Prenez rendez-vous sur WhatsApp au 06 15 10 98 98.'
+  },
+  {
+    category: 'soins-visage',
+    categoryName: 'Soins du Visage',
+    slug: 'soin-anti-taches',
+    metaTitle: 'Soin anti-taches visage à Rabat | INFRASLIM',
+    metaDescription: 'Protocole complet anti-taches pigmentaires à Agdal, Rabat. 800 DH la séance sur rendez-vous.',
+    eyebrow: 'SOINS DU VISAGE · PROTOCOLE CIBLÉ',
+    h1: 'Soin anti-taches à Rabat',
+    leadIntro: "Un protocole ciblé et complet construit autour des taches pigmentaires et de l'uniformité du teint, combinant plusieurs étapes et actifs sur une séance approfondie.",
+    heroImage: 'https://images.unsplash.com/photo-1509967419530-da38b4704bc6?auto=format&fit=crop&w=1400&q=85',
+    priceSingle: '800 DH',
+    sections: [
+      {
+        h2: 'Un protocole ciblé sur l\'éclat et l\'uniformité',
+        paragraphs: [
+          "Contrairement à un soin d'entretien, ce protocole vise une problématique identifiée et s'inscrit généralement dans une série de séances espacées."
+        ]
+      }
+    ],
+    faq: [
+      { q: 'Faut-il une protection solaire ?', a: "Oui, une protection solaire quotidienne est recommandée." }
+    ],
+    related: [
+      { label: 'Soins du Visage', href: '/services/soins-visage' },
+      { label: 'Soin anti-âge', href: '/services/soins-visage/soin-anti-age' },
+      { label: 'Voir tous les tarifs', href: '/tarifs' }
+    ],
+    ctaText: 'Prenez rendez-vous sur WhatsApp au 06 15 10 98 98.'
+  },
+  {
+    category: 'epilation-laser',
+    categoryName: 'Épilation & Laser',
+    slug: 'epilation-cire',
+    metaTitle: 'Épilation à la cire pour femmes à Rabat | INFRASLIM',
+    metaDescription: 'Épilation à la cire toutes zones pour femmes à Agdal, Rabat : jambes, bras, aisselles, maillot, visage. De 50 à 100 DH.',
+    eyebrow: 'ÉPILATION & LASER · CIRE DOUCE 100 % FEMMES',
+    h1: 'Épilation à la cire à Rabat',
+    leadIntro: "Toutes zones, sans engagement, réalisée par notre équipe entièrement féminine dans une cabine privée et calme à Agdal.",
+    heroImage: 'https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=1400&q=85',
+    priceSingle: 'De 50 à 100 DH selon la zone',
+    sections: [
+      {
+        h2: 'Tarifs épilation à la cire',
+        paragraphs: [
+          "Jambes entières : 100 DH · Demi-jambes : 60 DH · Bras entiers : 70 DH · Aisselles : 50 DH · Maillot intégral : 100 DH · Visage : 100 DH · Duvet ou menton : 50 DH · Sourcils : 50 DH."
+        ]
+      }
+    ],
+    faq: [
+      { q: 'Faut-il prendre rendez-vous ?', a: "Oui, toutes nos prestations se font sur rendez-vous." }
+    ],
+    related: [
+      { label: 'Épilation & Laser', href: '/services/epilation-laser' },
+      { label: 'Épilation laser diode', href: '/services/epilation-laser/epilation-laser-diode' },
+      { label: 'Voir tous les tarifs', href: '/tarifs' }
+    ],
+    ctaText: 'Prenez rendez-vous sur WhatsApp au 06 15 10 98 98.'
+  },
+  {
+    category: 'hammam',
+    categoryName: 'Hammam',
+    slug: 'hammam-infraslim',
+    metaTitle: 'Hammam Infraslim à Rabat, 100 % femmes | INFRASLIM',
+    metaDescription: 'Hammam traditionnel Infraslim à Agdal, Rabat : savon noir, gommage au kessa et rinçage. 150 DH la séance.',
+    eyebrow: 'HAMMAM · RITUEL ESSENTIEL',
+    h1: 'Hammam Infraslim à Rabat',
+    leadIntro: "Le rituel essentiel dans un espace 100 % femmes à Agdal : vapeur chaude, savon noir à l'huile d'olive, gommage au gant kessa et rinçage. Tout est fourni sur place.",
+    heroImage: 'https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=1400&q=85',
+    priceSingle: '150 DH',
+    sections: [
+      {
+        h2: 'Le déroulé du rituel',
+        paragraphs: [
+          "Vapeur douce, application de savon noir, gommage méticuleux au kessa et rinçage. Se prend seul ou après le sport."
+        ]
+      }
+    ],
+    faq: [
+      { q: 'Faut-il apporter quelque chose ?', a: "Non, tout est fourni. Prévoyez simplement de quoi vous changer." }
+    ],
+    related: [
+      { label: 'Hammam', href: '/hammam' },
+      { label: 'Hammam Royal', href: '/services/hammam/hammam-royal' },
+      { label: 'Voir tous les tarifs', href: '/tarifs' }
+    ],
+    ctaText: 'Réservez votre hammam sur WhatsApp au 06 15 10 98 98.'
+  },
+  {
+    category: 'hammam',
+    categoryName: 'Hammam',
+    slug: 'hammam-royal',
+    metaTitle: 'Hammam Royal à Rabat, 100 % femmes | INFRASLIM',
+    metaDescription: 'Hammam Royal complet à Agdal, Rabat : savon noir, kessa, enveloppement et détente prolongée. 250 DH la séance.',
+    eyebrow: 'HAMMAM · RITUEL COMPLET',
+    h1: 'Hammam Royal à Rabat',
+    leadIntro: "La version complète et enveloppante du hammam traditionnel dans notre sanctuaire 100 % féminin à Agdal, pour un moment plus long de purification et de sérénité.",
+    heroImage: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1400&q=85',
+    priceSingle: '250 DH',
+    sections: [
+      {
+        h2: 'Un rituel complet et prolongé',
+        paragraphs: [
+          "Savon noir, gommage au kessa, soin complet et enveloppement purifiant pour une peau douce et un relâchement total."
+        ]
+      }
+    ],
+    faq: [
+      { q: 'Le hammam est-il réservé aux femmes ?', a: "Oui, 100 % féminin sans exception." }
+    ],
+    related: [
+      { label: 'Hammam', href: '/hammam' },
+      { label: 'Hammam Infraslim', href: '/services/hammam/hammam-infraslim' },
+      { label: 'Voir tous les tarifs', href: '/tarifs' }
+    ],
+    ctaText: 'Réservez votre Hammam Royal sur WhatsApp au 06 15 10 98 98.'
   }
 ];
 

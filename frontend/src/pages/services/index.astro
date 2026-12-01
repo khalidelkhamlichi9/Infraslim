@@ -3,95 +3,222 @@ import Layout from '../../layouts/Layout.astro';
 import { getGlobalSettings } from '../../lib/strapi';
 
 const settings = await getGlobalSettings();
-const waNumber = (settings.whatsapp || '212615109898').replace(/\D/g, '');
+const waNumber = '212615109898';
 const waLink = `https://wa.me/${waNumber}?text=${encodeURIComponent('Bonjour INFRASLIM, je souhaite réserver un bilan InBody offert.')}`;
 
 const universes = [
   {
     num: '01 · Effort & Infrarouge',
-    badge: 'Pôle Sportif',
     title: 'Sport Nouvelle Génération',
-    desc: "Brûlez jusqu'à 1300 calories en seulement 30 minutes. L'alliance unique du cardio training et de la chaleur infrarouge pénètre en profondeur pour activer le déstockage des graisses, drainer et booster l'énergie sans agresser les articulations.",
-    img: 'https://infraslim.ma/wp-content/uploads/2024/10/WhatsApp-Image-2024-09-12-at-12.02.48-1.jpeg',
-    alt: 'Sport Infrarouge INFRASLIM Rabat',
-    chip: 'Jusqu\'à 1300 kcal · 30 min',
-    pills: [
-      { label: 'InfraBike Allongé', href: '/services/sport-nouvelle-generation/infrabike' },
-      { label: 'Tapis Roulant Infrarouge', href: '/services/sport-nouvelle-generation/tapis-roulant-infrarouge' },
-      { label: 'Infra Roller Massage', href: '/services/sport-nouvelle-generation/infra-roller' },
-      { label: 'Renforcement Musculaire', href: '/services/sport-nouvelle-generation' }
-    ],
+    desc: "Brûlez jusqu'à 1 300 calories en 30 minutes grâce à l'alliance du cardio et de la chaleur infrarouge.",
     href: '/services/sport-nouvelle-generation',
-    cta: 'Découvrir le Pôle Sport →'
+    cta: 'Tout le Pôle Sport →',
+    items: [
+      {
+        title: 'InfraBike',
+        tag: '30 min · Infrarouge',
+        desc: "Vélo semi-allongé en cabine sous vide et infrarouge. Brûlez jusqu'à 1 300 kcal en ménageant dos et genoux.",
+        img: 'https://infraslim.ma/wp-content/uploads/2024/10/WhatsApp-Image-2024-09-12-at-12.02.48-1.jpeg',
+        href: '/services/sport-nouvelle-generation/infrabike'
+      },
+      {
+        title: 'Tapis roulant infrarouge',
+        tag: '30 min · Marche',
+        desc: 'Marchez debout dans une cabine étanche pour tonifier fessiers et bas du corps sous chaleur infrarouge.',
+        img: 'https://images.unsplash.com/photo-1576678927484-cc907957088c?auto=format&fit=crop&w=800&q=80',
+        href: '/services/sport-nouvelle-generation/tapis-roulant-infrarouge'
+      },
+      {
+        title: 'Infra Roller',
+        tag: '30 min · Massage',
+        desc: "Massage mécanique par rouleaux en bois motorisés et infrarouge pour lisser la peau d'orange.",
+        img: 'https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=800&q=80',
+        href: '/services/sport-nouvelle-generation/infra-roller'
+      },
+      {
+        title: 'Renforcement musculaire',
+        tag: 'Coaching Féminin',
+        desc: 'Séances de tonification guidées par notre coach pour galber la silhouette en toute intimité.',
+        img: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=800&q=80',
+        href: '/services/sport-nouvelle-generation/renforcement-musculaire'
+      }
+    ]
   },
   {
     num: '02 · Remodelage & Drainage',
-    badge: 'Pôle Minceur',
     title: 'Soins Amincissants',
-    desc: 'Dites adieu aux capitons et à la rétention d\'eau. Nos praticiennes certifiées combinent des technologies de remodelage de référence (VelaShape, radiofréquence, ultrasons) à des soins manuels experts pour cibler chaque zone rebelle.',
-    img: 'https://infraslim.ma/wp-content/uploads/2024/10/879A0428.jpg',
-    alt: 'Soins Amincissants INFRASLIM Rabat',
-    chip: 'Remodelage & Anti-Cellulite',
-    pills: [
-      { label: 'VelaShape Anti-Cellulite', href: '/services/soins-amincissants/velashape' },
-      { label: 'Madérothérapie Sculptante', href: '/services/soins-amincissants/maderotherapie' },
-      { label: 'Drainage Lymphatique Renata', href: '/services/soins-amincissants/drainage-lymphatique' },
-      { label: 'Pressothérapie & Sauna Dôme', href: '/services/soins-amincissants/pressotherapie' }
-    ],
+    desc: "Ciblez les zones rebelles, lissez la cellulite et libérez la rétention d'eau avec nos technologies et soins manuels.",
     href: '/services/soins-amincissants',
-    cta: 'Découvrir les Soins Minceur →'
+    cta: 'Tous les Soins Minceur →',
+    items: [
+      {
+        title: 'VelaShape',
+        tag: 'Radiofréquence',
+        desc: 'Chaleur, aspiration et rouleaux motorisés sur zone ciblée (ventre, hanches, cuisses).',
+        img: 'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=800&q=80',
+        href: '/services/soins-amincissants/velashape'
+      },
+      {
+        title: 'Madérothérapie',
+        tag: '100% Manuel',
+        desc: 'Massage sculptant aux outils de bois par une praticienne experte contre la cellulite installée.',
+        img: 'https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=800&q=80',
+        href: '/services/soins-amincissants/maderotherapie'
+      },
+      {
+        title: 'Drainage lymphatique',
+        tag: 'Détox & Légèreté',
+        desc: 'Massage manuel doux suivant le réseau lymphatique pour évacuer les liquides et dégonfler.',
+        img: 'https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=800&q=80',
+        href: '/services/soins-amincissants/drainage-lymphatique'
+      },
+      {
+        title: 'Pressothérapie',
+        tag: 'Circulation',
+        desc: 'Bottes à compression séquentielle pour relancer le retour veineux et soulager les jambes lourdes.',
+        img: 'https://infraslim.ma/wp-content/uploads/2024/10/879A0428.jpg',
+        href: '/services/soins-amincissants/pressotherapie'
+      },
+      {
+        title: 'Sauna dôme',
+        tag: 'Infrarouge',
+        desc: 'Chaleur infrarouge enveloppante en cabine individuelle pour la détente, la sudation et la détox.',
+        img: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=800&q=80',
+        href: '/services/soins-amincissants/sauna-dome'
+      },
+      {
+        title: 'Couverture chauffante',
+        tag: 'Soin Enveloppant',
+        desc: 'Chaleur douce et progressive, idéale en complément d’une séance de sport infrarouge.',
+        img: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=800&q=80',
+        href: '/services/soins-amincissants/couverture-chauffante'
+      },
+      {
+        title: 'Massages minceur',
+        tag: 'Amincissant · Tonifiant',
+        desc: 'Massage amincissant, tonifiant ou relaxant en cabine privée selon votre besoin du moment.',
+        img: 'https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=800&q=80',
+        href: '/services/soins-amincissants/massages-minceur'
+      }
+    ]
   },
   {
     num: '03 · Pureté & Anti-Âge',
-    badge: 'Pôle Esthétique Visage',
     title: 'Soins du Visage',
-    desc: 'Une peau éclatante, purifiée en profondeur et visiblement repulpée dès la première séance. Protocoles médico-esthétiques rigoureux et massages ancestraux liftants pour réveiller le glow naturel de votre teint.',
-    img: 'https://infraslim.ma/wp-content/uploads/2024/10/WhatsApp-Image-2024-09-26-at-14.13.21-2-1.jpeg',
-    alt: 'Soins du Visage INFRASLIM Rabat',
-    chip: 'Éclat & Lifting Naturel',
-    pills: [
-      { label: 'Hydrafacial Deluxe', href: '/services/soins-visage/hydrafacial' },
-      { label: 'Carbon Peel Laser Hollywood', href: '/services/soins-visage/carbon-peel' },
-      { label: 'Massage Kobido Liftant', href: '/services/soins-visage/kobido' },
-      { label: 'Microneedling', href: '/services/soins-visage/microneedling' },
-      { label: 'Soin Anti-Âge', href: '/services/soins-visage/soin-anti-age' },
-      { label: 'Soin Anti-Acné', href: '/services/soins-visage/soin-anti-acne' }
-    ],
+    desc: 'Des protocoles médico-esthétiques et massages liftants pour réveiller la luminosité naturelle de votre peau.',
     href: '/services/soins-visage',
-    cta: 'Découvrir les Soins Visage →'
+    cta: 'Tous les Soins Visage →',
+    items: [
+      {
+        title: 'Hydrafacial',
+        tag: 'Éclat Immédiat',
+        desc: 'Nettoyage, extraction indolore et hydratation par sérums en une séance, sans rougeur.',
+        img: 'https://images.unsplash.com/photo-1509967419530-da38b4704bc6?auto=format&fit=crop&w=800&q=80',
+        href: '/services/soins-visage/hydrafacial'
+      },
+      {
+        title: 'Carbon Peel',
+        tag: 'Laser & Charbon',
+        desc: 'Charbon actif activé par laser pour désincruster les pores, unifier le teint et matifier.',
+        img: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=800&q=80',
+        href: '/services/soins-visage/carbon-peel'
+      },
+      {
+        title: 'Massage Kobido',
+        tag: 'Lifting Japonais',
+        desc: "Massage facial japonais traditionnel qui relâche les tensions, redessine l'ovale et repulpe.",
+        img: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=800&q=80',
+        href: '/services/soins-visage/kobido'
+      },
+      {
+        title: 'Microneedling',
+        tag: 'Collagène',
+        desc: 'Micro-stimulations contrôlées pour lisser le relief cutané, cicatrices et pores dilatés.',
+        img: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80',
+        href: '/services/soins-visage/microneedling'
+      },
+      {
+        title: 'Soin visage classique',
+        tag: 'Entretien',
+        desc: 'Soin d’entretien complet adapté à toutes les peaux pour nettoyer, hydrater et illuminer.',
+        img: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=800&q=80',
+        href: '/services/soins-visage/soin-visage-classique'
+      },
+      {
+        title: 'Soin anti-âge',
+        tag: 'Rides & Fermeté',
+        desc: 'Protocole complet ciblé sur la fermeté, la densité cutanée et les signes de l’âge.',
+        img: 'https://infraslim.ma/wp-content/uploads/2024/10/WhatsApp-Image-2024-09-26-at-14.13.21-2-1.jpeg',
+        href: '/services/soins-visage/soin-anti-age'
+      },
+      {
+        title: 'Soin anti-taches',
+        tag: 'Éclat & Uniformité',
+        desc: 'Protocole complet ciblé sur les taches pigmentaires et l’uniformisation du teint.',
+        img: 'https://images.unsplash.com/photo-1509967419530-da38b4704bc6?auto=format&fit=crop&w=800&q=80',
+        href: '/services/soins-visage/soin-anti-taches'
+      },
+      {
+        title: 'Soin anti-acné',
+        tag: 'Pureté',
+        desc: 'Protocole approfondi pour apaiser l’acné active, purifier les pores et atténuer les marques.',
+        img: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80',
+        href: '/services/soins-visage/soin-anti-acne'
+      }
+    ]
   },
   {
-    num: '04 · Netteté & Confort Durable',
-    badge: 'Pôle Laser',
+    num: '04 · Netteté & Confort',
     title: 'Épilation & Laser',
-    desc: "Débarrassez-vous définitivement de la corvée de l'épilation. Notre laser diode de dernière génération avec système de refroidissement intégré garantit des séances rapides, confortables et sécurisées sur tous les phototypes de peau.",
-    img: 'https://images.unsplash.com/photo-1560750588-73207b1ef5b8?auto=format&fit=crop&w=1200&q=80',
-    alt: 'Épilation Laser Diode Rabat INFRASLIM',
-    chip: 'Tous Phototypes · Confort Optimal',
-    pills: [
-      { label: 'Épilation Laser Diode', href: '/services/epilation-laser/epilation-laser-diode' },
-      { label: 'Détatouage Laser', href: '/services/epilation-laser/detatouage-laser' },
-      { label: 'Épilation à la Cire Douce', href: '/services/epilation-laser' }
-    ],
+    desc: 'Épilation durable au laser diode réfrigéré, détatouage et cire douce, 100 % par des praticiennes femmes.',
     href: '/services/epilation-laser',
-    cta: "Découvrir l'Épilation Laser →"
+    cta: "Découvrir l'Épilation →",
+    items: [
+      {
+        title: 'Épilation Laser Diode',
+        tag: 'Définitif',
+        desc: 'Lumière ciblée avec embout réfrigéré, séances rapides et confortables sur tous phototypes.',
+        img: 'https://images.unsplash.com/photo-1560750588-73207b1ef5b8?auto=format&fit=crop&w=800&q=80',
+        href: '/services/epilation-laser/epilation-laser-diode'
+      },
+      {
+        title: 'Détatouage au Laser',
+        tag: 'Effacement',
+        desc: 'Fragmentation douce des pigments pour tatouage et maquillage semi-permanent.',
+        img: 'https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&w=800&q=80',
+        href: '/services/epilation-laser/detatouage-laser'
+      },
+      {
+        title: 'Épilation à la Cire',
+        tag: 'Traditionnel',
+        desc: 'Toutes zones à la cire douce, sans engagement, dans une cabine privée 100 % féminine.',
+        img: 'https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=800&q=80',
+        href: '/services/epilation-laser/epilation-cire'
+      }
+    ]
   },
   {
     num: '05 · Rituels Ancestraux',
-    badge: 'Pôle Bien-Être Beldi',
     title: 'Hammam Traditionnel',
-    desc: "Un havre de paix 100 % féminin inspiré des plus grands rituels du hammam marocain. Vapeur bienfaisante, savon noir beldi aux huiles essentielles, gommage méticuleux au gant Kessa et enveloppement purifiant au ghassoul de l'Atlas.",
-    img: 'https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=1200&q=80',
-    alt: 'Hammam Traditionnel INFRASLIM Rabat',
-    chip: 'Hammam Infraslim 150 DH · Royal 250 DH',
-    pills: [
-      { label: 'Savon Noir & Eucalyptus', href: '/services/hammam' },
-      { label: 'Gommage Kessa Traditionnel', href: '/services/hammam' },
-      { label: 'Enveloppement Ghassoul Royal', href: '/services/hammam' },
-      { label: 'Formules & Tarifs Hammam', href: '/hammam' }
-    ],
-    href: '/services/hammam',
-    cta: 'Découvrir le Hammam →'
+    desc: 'Un sanctuaire 100 % femmes au cœur d’Agdal : vapeur chaude, savon noir beldi, gommage kessa et ghassoul.',
+    href: '/hammam',
+    cta: 'Découvrir le Hammam →',
+    items: [
+      {
+        title: 'Hammam Infraslim',
+        tag: 'Rituel Essentiel',
+        desc: 'Vapeur douce, savon noir beldi, gommage au kessa et rinçage. Tout est fourni sur place.',
+        img: 'https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=800&q=80',
+        href: '/services/hammam/hammam-infraslim'
+      },
+      {
+        title: 'Hammam Royal',
+        tag: 'Rituel Complet',
+        desc: 'Soin prolongé avec enveloppement purifiant au ghassoul du Moyen Atlas et détente totale.',
+        img: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=800&q=80',
+        href: '/services/hammam/hammam-royal'
+      }
+    ]
   }
 ];
 ---
@@ -105,9 +232,6 @@ const universes = [
     <img src="https://infraslim.ma/wp-content/uploads/2024/10/WhatsApp-Image-2024-09-12-at-12.02.48-1.jpeg" alt="Nos Pôles de Soins INFRASLIM Agdal" class="hero-bg-photo" />
     <div class="hero-photo-overlay"></div>
     <div class="srv-hero-inner">
-      <div class="breadcrumb">
-        <a href="/">Accueil</a> &nbsp;/&nbsp; <span>Nos Services</span>
-      </div>
       <span class="hero-eyebrow">— CINQ UNIVERS · UN SEUL LIEU · ON MESURE AVANT DE PROPOSER</span>
       <h1 class="hero-title">Nos services d'amincissement et de beauté à Rabat</h1>
       <p class="hero-desc">
@@ -178,48 +302,51 @@ const universes = [
   </section>
 
   <!-- ============================================================
-       5. LES 5 UNIVERS EN SECTIONS ALTERNÉES (PRO & ANIMÉ)
+       5. LES 5 SECTIONS — CHAQUE PÔLE PRÉSENTE SES SERVICES EN SLIDE
   ============================================================ -->
-  {universes.map((u, idx) => {
-    const isCream = idx % 2 === 0;
-    const isReversed = idx % 2 === 1;
-    return (
-      <section class={`srv-sec ${isCream ? 'srv-sec-cream' : 'srv-sec-white'}`}>
-        <div class="srv-container">
-          <div class={`split-layout reveal ${isReversed ? 'reversed' : ''}`}>
-            <div class="split-text">
-              <span class="section-eyebrow">— {u.num.toUpperCase()}</span>
-              <h2 class="section-title">{u.title}</h2>
-              <div class="divider"></div>
-              <p class="split-p">{u.desc}</p>
-
-              <div class="hub-pills-wrap">
-                {u.pills.map((pill) => (
-                  <a href={pill.href} class="hub-pill">{pill.label}</a>
-                ))}
-              </div>
-
-              <div class="hub-actions">
-                <a href={u.href} class="btn-hub-primary">{u.cta}</a>
-                <a href="/tarifs" class="btn-hub-link">Consulter les tarifs</a>
-              </div>
-            </div>
-
-            <div class="split-visual parallax-img">
-              <div class="sv-frame img-wrap-zoom">
-                <img src={u.img} alt={u.alt} />
-                <div class="sv-overlay"></div>
-                <span class="hub-badge-top">{u.badge}</span>
-              </div>
-              <div class="floating-chip luxury-float" style="bottom: 18px; left: 18px;">
-                {u.chip}
-              </div>
-            </div>
+  {universes.map((u, idx) => (
+    <section class={`srv-sec ${idx % 2 === 0 ? 'srv-sec-cream' : 'srv-sec-white'}`}>
+      <div class="srv-container">
+        <div class="pole-sec-head">
+          <div>
+            <span class="section-eyebrow">— {u.num.toUpperCase()}</span>
+            <h2 class="section-title" style="margin-bottom: 0.4rem;">{u.title}</h2>
+            <p class="sec-intro-p" style="margin: 0; max-width: 680px;">{u.desc}</p>
           </div>
+          <a href={u.href} class="btn-hub-primary">{u.cta}</a>
         </div>
-      </section>
-    );
-  })}
+
+        <div class="pole-slider-stage" data-pole-slider>
+          <button type="button" class="srv-slide-btn prev" aria-label="Précédent">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 19l-7-7 7-7"/></svg>
+          </button>
+
+          <div class="pole-cards-track">
+            {u.items.map((item) => (
+              <article class="pole-service-card">
+                <div class="psc-img">
+                  <img src={item.img} alt={item.title} loading="lazy" />
+                  <span class="psc-tag">{item.tag}</span>
+                </div>
+                <div class="psc-body">
+                  <h3>{item.title}</h3>
+                  <p>{item.desc}</p>
+                  <a href={item.href} class="psc-btn">
+                    <span>Découvrir ce soin</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <button type="button" class="srv-slide-btn next" aria-label="Suivant">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+  ))}
 
   <!-- ============================================================
        6. SECTION RÉSERVATION & CONVERSION MAUVE LUXE
@@ -300,6 +427,24 @@ const universes = [
       (form as HTMLFormElement).reset();
     });
   }
+
+  // Sliders individuels pour chacune des 5 sections de services
+  (function() {
+    document.querySelectorAll('[data-pole-slider]').forEach((stage) => {
+      const track = stage.querySelector('.pole-cards-track') as HTMLElement;
+      const prevBtn = stage.querySelector('.srv-slide-btn.prev');
+      const nextBtn = stage.querySelector('.srv-slide-btn.next');
+      if (!track) return;
+
+      function getStep() {
+        const card = track.querySelector('.pole-service-card') as HTMLElement;
+        return card ? card.offsetWidth + 24 : 340;
+      }
+
+      prevBtn?.addEventListener('click', () => track.scrollBy({ left: -getStep(), behavior: 'smooth' }));
+      nextBtn?.addEventListener('click', () => track.scrollBy({ left: getStep(), behavior: 'smooth' }));
+    });
+  })();
 </script>
 
 <style>
@@ -336,14 +481,42 @@ const universes = [
   .srv-sec-cream { background: #F7F3F7; }
   .srv-container { max-width: 1200px; margin: 0 auto; }
 
-  .sec-head-center { text-align: center; max-width: 780px; margin: 0 auto 3rem; }
+  .sec-head-center { text-align: center; max-width: 980px; margin: 0 auto 3rem; }
   .section-eyebrow { display: inline-block; font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: #BB2026; font-weight: 700; margin-bottom: 0.65rem; }
   .section-title { font-family: 'Josefin Sans', sans-serif; font-size: clamp(1.9rem, 3.5vw, 2.8rem); font-weight: 700; color: #2D2D2D; line-height: 1.2; margin-bottom: 0.9rem; }
-  .sec-intro-p { font-size: 0.98rem; color: #555; line-height: 1.75; }
+  @media (min-width: 960px) {
+    .sec-head-center .section-title { white-space: nowrap; font-size: clamp(1.8rem, 2.8vw, 2.45rem); }
+  }
+  .sec-intro-p { font-size: 0.98rem; color: #555; line-height: 1.75; max-width: 760px; margin: 0 auto; }
 
-  .split-layout { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 4rem; align-items: center; }
-  .split-layout.reversed .split-text { order: 2; }
-  .split-layout.reversed .split-visual { order: 1; }
+  .pole-sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1.5rem; margin-bottom: 2rem; flex-wrap: wrap; }
+  .pole-slider-stage { position: relative; display: flex; align-items: center; gap: 1rem; }
+  .pole-cards-track { flex: 1; min-width: 0; display: flex; gap: 1.5rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding: 0.5rem 0.2rem 1rem; scrollbar-width: none; }
+  .pole-cards-track::-webkit-scrollbar { display: none; }
+  .pole-service-card { flex: 0 0 calc(33.333% - 1rem); min-width: 280px; box-sizing: border-box; scroll-snap-align: start; background: #FFFFFF; border: 1px solid rgba(175, 132, 172, 0.28); border-radius: 18px; overflow: hidden; box-shadow: 0 4px 16px rgba(175, 132, 172, 0.12); display: flex; flex-direction: column; transition: transform 0.3s ease, border-color 0.3s ease; }
+  .pole-service-card:hover { transform: translateY(-4px); border-color: #bb2026; }
+  .psc-img { position: relative; height: 210px; overflow: hidden; }
+  .psc-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+  .pole-service-card:hover .psc-img img { transform: scale(1.06); }
+  .psc-tag { position: absolute; top: 12px; left: 12px; background: #AF84AC; color: #FFFFFF; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.32rem 0.85rem; border-radius: 50px; }
+  .psc-body { padding: 1.6rem; display: flex; flex-direction: column; flex: 1; }
+  .psc-body h3 { font-family: 'Josefin Sans', sans-serif; font-size: 1.35rem; color: #2D2D2D; margin: 0 0 0.55rem; }
+  .psc-body p { font-size: 0.88rem; color: #6B636B; line-height: 1.65; margin: 0 0 1.4rem; flex: 1; }
+  .psc-btn { display: inline-flex; align-items: center; justify-content: space-between; padding: 0.72rem 1.25rem; border-radius: 50px; background: #FAF7FA; border: 1.5px solid rgba(175, 132, 172, 0.35); color: #bb2026; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; text-decoration: none; transition: all 0.25s ease; }
+  .psc-btn svg { width: 16px; height: 16px; }
+  .psc-btn:hover { background: #bb2026; border-color: #bb2026; color: #FFFFFF; }
+  @media (max-width: 1024px) {
+    .pole-service-card { flex: 0 0 calc(50% - 0.75rem); }
+  }
+  @media (max-width: 680px) {
+    .pole-cards-track { padding: 0.5rem 4px 1rem; gap: 1rem; scroll-padding: 4px; }
+    .pole-service-card { flex: 0 0 calc(100% - 8px); min-width: 0; scroll-snap-align: center; }
+    .pole-slider-stage { gap: 0.4rem; }
+    .srv-slide-btn { width: 34px; height: 34px; }
+  }
+  .srv-slide-btn { width: 46px; height: 46px; border-radius: 50%; background: #FFFFFF; border: 1.5px solid rgba(187,32,38,0.3); color: #BB2026; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; box-shadow: 0 4px 15px rgba(51,21,53,0.1); transition: all 0.25s ease; }
+  .srv-slide-btn svg { width: 20px; height: 20px; }
+  .srv-slide-btn:hover { background: #BB2026; color: #FFFFFF; border-color: #BB2026; transform: scale(1.08); }
   .divider { width: 56px; height: 3px; background: #BB2026; margin: 1.1rem 0 1.5rem; }
   .split-p { font-size: 0.98rem; color: #4A4A4A; line-height: 1.85; margin-bottom: 1.5rem; }
 
@@ -391,7 +564,12 @@ const universes = [
   }
   @media (max-width: 600px) {
     .srv-hero { padding: 4rem 1.25rem 5.5rem; }
-    .srv-sec { padding: 3.5rem 1.25rem; }
+    .srv-sec { padding: 3.5rem 1.15rem; }
+    .hero-actions { flex-direction: column; align-items: stretch; max-width: 300px; margin-inline: auto; gap: 0.8rem; }
+    .ht-btn-red, .ht-btn-white { width: 100%; text-align: center; box-sizing: border-box; padding: 0.9rem 1.4rem; }
+    .hub-actions { flex-direction: column; align-items: stretch; }
+    .btn-hub-primary { width: 100%; text-align: center; box-sizing: border-box; }
+    .btn-wa-direct-lg { width: 100%; text-align: center; box-sizing: border-box; padding: 0.95rem 1.25rem; }
     .cta-form-glass { padding: 1.6rem; }
   }
   @media (max-width: 480px) {

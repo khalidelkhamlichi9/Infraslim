@@ -6,6 +6,7 @@ interface Props {
 }
 
 const { settings = FALLBACK_SETTINGS } = Astro.props;
+const waLink = 'https://wa.me/212615109898?text=Bonjour%20INFRASLIM%2C%20je%20souhaite%20prendre%20rendez-vous.';
 ---
 
 <footer>
@@ -15,12 +16,11 @@ const { settings = FALLBACK_SETTINGS } = Astro.props;
         <a href="/" class="footer-logo-card" aria-label="INFRASLIM Accueil">
           <img src="/logo-infraslim.jpg" alt="INFRASLIM – Centre Santé & Beauté 100% Femmes" class="footer-logo-img" />
         </a>
-        <div class="ft">{settings.tagline}</div>
-        <p class="fc">
-          {settings.address}<br />
-          {settings.hours}<br />
-          Tél : {settings.phone}
-        </p>
+        <div class="ft">
+          BIENVENUE À INFRASLIM<br />
+          CENTRE SANTÉ &amp; BEAUTÉ<br />
+          100% FEMMES
+        </div>
       </div>
 
       <div class="footer-col">
@@ -41,12 +41,36 @@ const { settings = FALLBACK_SETTINGS } = Astro.props;
         <a href="/contact">Accès &amp; Contact</a>
       </div>
 
-      <div class="footer-col">
-        <h4>Contact Direct</h4>
-        <a href={`tel:${settings.phone.replace(/\s+/g, '')}`}>{settings.phone}</a>
-        <a href={settings.whatsapp} target="_blank" rel="noopener">WhatsApp Direct</a>
-        <a href={settings.instagram} target="_blank" rel="noopener">Instagram</a>
-        <a href={settings.facebook} target="_blank" rel="noopener">Facebook</a>
+      <div class="footer-contact-card">
+        <h4>Contactez-Nous</h4>
+        <ul class="fcc-list">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <a href="https://maps.google.com/?q=43+Rue+Oum+Rabia,+Agdal,+Rabat,+Maroc" target="_blank" rel="noopener">
+              43 Rue Oum Rabiâ, Appt. N°2, Agdal, Rabat
+            </a>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <a href={`tel:${settings.phone.replace(/\s+/g, '')}`}>{settings.phone}</a>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span>Lun - Sam : 08h00 - 20h00</span>
+          </li>
+        </ul>
+
+        <div class="fcc-socials">
+          <a href={settings.facebook} target="_blank" rel="noopener" aria-label="Facebook INFRASLIM">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+          </a>
+          <a href={settings.instagram} target="_blank" rel="noopener" aria-label="Instagram INFRASLIM">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href={waLink} target="_blank" rel="noopener" aria-label="WhatsApp INFRASLIM">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          </a>
+        </div>
       </div>
     </div>
 
@@ -63,9 +87,10 @@ const { settings = FALLBACK_SETTINGS } = Astro.props;
 
 <style>
   footer {
-    background: #F7F3F7;
-    padding: 4.5rem 2rem 2rem;
-    border-top: 3px solid #BB2026;
+    background: linear-gradient(135deg, #AF84AC 0%, #8f648c 100%);
+    color: rgba(255, 255, 255, 0.94);
+    padding: 4rem 2rem 2rem;
+    border-top: 3px solid #bb2026;
   }
   .footer-inner {
     max-width: 1200px;
@@ -73,37 +98,30 @@ const { settings = FALLBACK_SETTINGS } = Astro.props;
   }
   .footer-top {
     display: grid;
-    grid-template-columns: 1.5fr 1fr 1fr 1fr;
-    gap: 3rem;
-    padding-bottom: 3rem;
-    border-bottom: 1px solid rgba(175, 132, 172, 0.25);
-  }
-  .footer-brand .fl {
-    font-family: 'Josefin Sans', sans-serif;
-    font-size: 1.4rem;
-    letter-spacing: 0.2em;
-    color: #BB2026;
-    margin-bottom: 0.5rem;
-    font-weight: 700;
+    grid-template-columns: 1.25fr 0.85fr 0.85fr 1.25fr;
+    gap: 2.2rem;
+    align-items: start;
+    padding-bottom: 2.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.22);
   }
   .footer-logo-card {
     background: #FFFFFF;
     padding: 0.35rem 0.75rem;
-    border-radius: 8px;
+    border-radius: 10px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    height: 68px;
-    width: 220px;
+    height: 70px;
+    width: 230px;
     overflow: hidden;
     margin-bottom: 1.25rem;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
-    border: 1px solid rgba(175, 132, 172, 0.2);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.16);
+    border: 1px solid rgba(255, 255, 255, 0.35);
     text-decoration: none;
   }
   .footer-logo-img {
-    height: 230px;
-    width: 230px;
+    height: 240px;
+    width: 240px;
     max-width: none;
     max-height: none;
     display: block;
@@ -116,41 +134,120 @@ const { settings = FALLBACK_SETTINGS } = Astro.props;
     transform: translateY(2px) scale(1.04);
   }
   .footer-brand .ft {
-    font-size: 0.85rem;
-    color: #6B636B;
-    margin-bottom: 1rem;
+    font-size: 0.82rem;
+    letter-spacing: 0.1em;
+    line-height: 1.75;
+    color: #FFFFFF;
+    font-weight: 600;
+    margin-bottom: 0;
   }
   .footer-brand .fc {
     font-size: 0.82rem;
-    color: #555555;
+    color: rgba(255, 255, 255, 0.88);
     line-height: 1.7;
   }
   .footer-col h4 {
     font-size: 0.75rem;
     letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: #BB2026;
+    color: #FFFFFF;
     margin-bottom: 1.25rem;
-    font-weight: 600;
+    font-weight: 700;
   }
   .footer-col a {
     display: block;
-    color: #333333;
+    color: rgba(255, 255, 255, 0.88);
     font-size: 0.85rem;
     margin-bottom: 0.65rem;
     text-decoration: none;
-    transition: color 0.2s;
+    transition: color 0.2s, transform 0.2s;
   }
   .footer-col a:hover {
-    color: #BB2026;
+    color: #FFFFFF;
+    transform: translateX(3px);
   }
+
+  /* Carte blanche Contactez-Nous inspirée du modèle */
+  .footer-contact-card {
+    background: #FFFFFF;
+    border-radius: 12px;
+    padding: 1.6rem 1.85rem;
+    margin-top: -1.1rem;
+    box-shadow: 0 10px 30px rgba(51, 21, 53, 0.16);
+  }
+  .footer-contact-card h4 {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 1.25rem;
+    color: #AF84AC;
+    margin: 0 0 1.15rem;
+    font-weight: 700;
+  }
+  .fcc-list {
+    list-style: none;
+    margin: 0 0 1.35rem;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .fcc-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    font-size: 0.83rem;
+    color: #AF84AC;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+  .fcc-list svg {
+    width: 16px;
+    height: 16px;
+    color: #AF84AC;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .fcc-list a {
+    color: #AF84AC;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .fcc-list a:hover {
+    color: #bb2026;
+  }
+
+  .fcc-socials {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+  .fcc-socials a {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #AF84AC;
+    color: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: background-color 0.2s, transform 0.2s;
+  }
+  .fcc-socials a:hover {
+    background: #bb2026;
+    transform: translateY(-2px);
+  }
+  .fcc-socials svg {
+    width: 15px;
+    height: 15px;
+  }
+
   .footer-bottom {
     display: flex;
     justify-content: space-between;
     align-items: center;
     font-size: 0.78rem;
-    color: #6B636B;
-    padding-top: 2rem;
+    color: rgba(255, 255, 255, 0.8);
+    padding-top: 1.75rem;
     flex-wrap: wrap;
     gap: 1rem;
   }
@@ -161,18 +258,24 @@ const { settings = FALLBACK_SETTINGS } = Astro.props;
     flex-wrap: wrap;
   }
   .footer-legal-links a {
-    color: #6B636B;
+    color: rgba(255, 255, 255, 0.85);
     text-decoration: none;
     transition: color 0.2s;
   }
   .footer-legal-links a:hover {
-    color: #BB2026;
+    color: #FFFFFF;
   }
-  @media (max-width: 900px) {
+
+  @media (max-width: 1024px) {
     .footer-top { grid-template-columns: 1fr 1fr; }
+    .footer-contact-card { margin-top: 0; }
   }
   @media (max-width: 600px) {
-    .footer-top { grid-template-columns: 1fr; }
+    footer { padding: 3rem 1.25rem 1.75rem; }
+    .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+    .footer-logo-card { width: 200px; height: 62px; }
+    .footer-logo-img { width: 205px; height: 205px; }
+    .footer-contact-card { padding: 1.4rem 1.25rem; }
     .footer-bottom {
       flex-direction: column;
       text-align: center;

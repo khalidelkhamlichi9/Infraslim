@@ -6,7 +6,7 @@ const services = await getServices();
 const settings = await getGlobalSettings();
 const articles = await getArticles();
 const recentArticles = articles.slice(0, 3);
-const waBase = settings.whatsapp || 'https://wa.me/212615109898';
+const waBase = 'https://wa.me/212615109898';
 ---
 
 <Layout title="Centre d'amincissement à Rabat, 100 % femmes | INFRASLIM" description="Amincissement, remise en forme, soins du visage et hammam à Agdal, dans un centre réservé aux femmes. Diagnostic InBody offert." currentPath="/">
@@ -15,32 +15,6 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
        1. HERO ULTRA-LUXURY SLIDER (3 SLIDES ÉDITORIALES)
   =================================================== -->
   <section id="accueil" class="hero-hrbana">
-    <!-- Cadre architectural haute-couture & halos atmosphériques subtils -->
-    <div class="hero-editorial-frame" aria-hidden="true">
-      <span class="hef-corner tl"></span>
-      <span class="hef-corner tr"></span>
-      <span class="hef-corner bl"></span>
-      <span class="hef-corner br"></span>
-    </div>
-    <div class="hero-ambient-glow" aria-hidden="true"></div>
-
-    <!-- Sceau éditorial rotatif discret (desktop) -->
-    <div class="hero-luxury-seal" aria-hidden="true">
-      <svg viewBox="0 0 120 120" class="seal-svg">
-        <defs>
-          <path id="heroSealPath" d="M 60, 60 m -44, 0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0" />
-        </defs>
-        <text>
-          <textPath href="#heroSealPath" startOffset="0%">
-            CENTRE 100 % FEMMES · AGDAL RABAT · INFRASLIM ·
-          </textPath>
-        </text>
-      </svg>
-      <div class="seal-center-num" id="heroSlideCounter">01</div>
-    </div>
-
-
-
     <div class="hero-slider-track" id="heroSliderTrack">
       <!-- Slide 1 : Sport Nouvelle Génération -->
       <div class="h-slide active" data-index="0">
@@ -48,15 +22,11 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
         <div class="h-slide-overlay"></div>
         <div class="h-slide-container">
           <div class="h-slide-inner">
-            <div class="h-eyebrow-pill">
-              <span class="pulsing-core"></span>
-              <span>HAUTE TECHNOLOGIE MINCEUR · 100% FEMMES</span>
-            </div>
             <h1 class="h-title">
-              Centre d'amincissement et de <em>remise en forme</em> à Rabat
+              Centre d'amincissement et de<br class="desktop-br" /> <em>remise en forme</em> à Rabat
             </h1>
             <p class="h-description">
-              Sport nouvelle génération et soins amincissants, dans un centre 100 % féminin à Agdal.
+              Sport nouvelle génération et soins amincissants,<br class="desktop-br" /> dans un centre 100 % féminin à Agdal.
             </p>
             <div class="h-cta-group">
               <a href={`${waBase}?text=${encodeURIComponent('Bonjour INFRASLIM, je souhaite réserver mon diagnostic InBody offert.')}`} target="_blank" rel="noopener" class="btn-hrbana-primary">
@@ -66,23 +36,6 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
               <a href="#nos-services" class="btn-hrbana-glass">
                 <span>Voir nos services</span>
               </a>
-            </div>
-
-            <div class="hero-floating-perks">
-              <div class="hfp-item">
-                <span class="hfp-num" data-count="1300" data-suffix=" kcal" data-duration="1800">1 300 kcal</span>
-                <span class="hfp-lbl">Brûlées en 30 min</span>
-              </div>
-              <div class="hfp-sep"></div>
-              <div class="hfp-item">
-                <span class="hfp-num" data-count="100" data-suffix=" %">100 %</span>
-                <span class="hfp-lbl">Réservé aux femmes</span>
-              </div>
-              <div class="hfp-sep"></div>
-              <div class="hfp-item">
-                <span class="hfp-num">Agdal</span>
-                <span class="hfp-lbl">Parking à 3 min</span>
-              </div>
             </div>
           </div>
         </div>
@@ -94,15 +47,11 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
         <div class="h-slide-overlay"></div>
         <div class="h-slide-container">
           <div class="h-slide-inner">
-            <div class="h-eyebrow-pill">
-              <span class="pulsing-core"></span>
-              <span>MÉDICO-ESTHÉTIQUE & RITUELS ANCESTRAUX</span>
-            </div>
             <h2 class="h-title">
-              Institut de soins du visage à <em>Rabat, Agdal</em>
+              Institut de soins du visage<br class="desktop-br" /> à <em>Rabat, Agdal</em>
             </h2>
             <p class="h-description">
-              Hydrafacial, microneedling, Carbon Peel et soins ciblés anti-âge, anti-taches et anti-acné.
+              Hydrafacial, microneedling, Carbon Peel et soins ciblés<br class="desktop-br" /> anti-âge, anti-taches et anti-acné.
             </p>
             <div class="h-cta-group">
               <a href={`${waBase}?text=${encodeURIComponent('Bonjour INFRASLIM, je souhaite des renseignements sur vos soins du visage.')}`} target="_blank" rel="noopener" class="btn-hrbana-primary">
@@ -112,23 +61,6 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
               <a href="#nos-services" class="btn-hrbana-glass">
                 <span>Voir nos services</span>
               </a>
-            </div>
-
-            <div class="hero-floating-perks">
-              <div class="hfp-item">
-                <span class="hfp-num">Hydrafacial</span>
-                <span class="hfp-lbl">Éclat & Pureté</span>
-              </div>
-              <div class="hfp-sep"></div>
-              <div class="hfp-item">
-                <span class="hfp-num">Kobido</span>
-                <span class="hfp-lbl">Lifting Japonais</span>
-              </div>
-              <div class="hfp-sep"></div>
-              <div class="hfp-item">
-                <span class="hfp-num">Carbon Peel</span>
-                <span class="hfp-lbl">Pores resserrés</span>
-              </div>
             </div>
           </div>
         </div>
@@ -140,15 +72,11 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
         <div class="h-slide-overlay"></div>
         <div class="h-slide-container">
           <div class="h-slide-inner">
-            <div class="h-eyebrow-pill">
-              <span class="pulsing-core"></span>
-              <span>SANCTUAIRE DE BIEN-ÊTRE MAROCAIN · 100% FEMMES</span>
-            </div>
             <h2 class="h-title">
-              Hammam traditionnel à Rabat, <em>100 % femmes</em>
+              Hammam traditionnel à Rabat,<br class="desktop-br" /> <em>100 % femmes</em>
             </h2>
             <p class="h-description">
-              Savon noir, gommage au kessa et rinçage, à partir de 150 DH.
+              Savon noir, gommage au kessa et rinçage,<br class="desktop-br" /> à partir de 150 DH.
             </p>
             <div class="h-cta-group">
               <a href={`${waBase}?text=${encodeURIComponent('Bonjour INFRASLIM, je souhaite réserver une séance de hammam.')}`} target="_blank" rel="noopener" class="btn-hrbana-primary">
@@ -159,63 +87,21 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
                 <span>Voir nos services</span>
               </a>
             </div>
-
-            <div class="hero-floating-perks">
-              <div class="hfp-item">
-                <span class="hfp-num" data-count="150" data-suffix=" DH">150 DH</span>
-                <span class="hfp-lbl">Hammam Infraslim</span>
-              </div>
-              <div class="hfp-sep"></div>
-              <div class="hfp-item">
-                <span class="hfp-num" data-count="250" data-suffix=" DH">250 DH</span>
-                <span class="hfp-lbl">Hammam Royal</span>
-              </div>
-              <div class="hfp-sep"></div>
-              <div class="hfp-item">
-                <span class="hfp-num">Beldi</span>
-                <span class="hfp-lbl">Intimité & Pureté</span>
-              </div>
-            </div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Navigation du slider avec barres de progression temporelles + contrôles manuels -->
-    <div class="hero-bottom-bar">
-      <div class="h-slider-progress-group">
-        <div class="h-prog-item active" data-target="0">
-          <span class="h-prog-num">01</span>
-          <div class="h-prog-bar"><div class="h-prog-fill"></div></div>
-          <span class="h-prog-label">Sport Infrarouge</span>
-        </div>
-        <div class="h-prog-item" data-target="1">
-          <span class="h-prog-num">02</span>
-          <div class="h-prog-bar"><div class="h-prog-fill"></div></div>
-          <span class="h-prog-label">Soins Visage</span>
-        </div>
-        <div class="h-prog-item" data-target="2">
-          <span class="h-prog-num">03</span>
-          <div class="h-prog-bar"><div class="h-prog-fill"></div></div>
-          <span class="h-prog-label">Hammam Beldi</span>
-        </div>
-      </div>
-
-      <!-- Indicateurs compacts mobiles + drag hint -->
-      <div class="h-mobile-dots" id="heroMobileDots" aria-label="Navigation slides">
+    <!-- Points de pagination discrets en bas -->
+    <div class="hero-bottom-bar hero-bottom-minimal">
+      <div class="h-mobile-dots h-dots-always" id="heroMobileDots" aria-label="Navigation slides">
         <button type="button" class="hm-dot active" data-target="0" aria-label="Slide 1"></button>
         <button type="button" class="hm-dot" data-target="1" aria-label="Slide 2"></button>
         <button type="button" class="hm-dot" data-target="2" aria-label="Slide 3"></button>
       </div>
-
-      <div class="hero-right-controls">
-        <a href="#le-centre" class="hero-scroll-cue" aria-label="Descendre vers Le Centre">
-          <span class="hsc-line"></span>
-        </a>
-      </div>
     </div>
     
-    <!-- Flèches de navigation manuelle gauche / droite (Unique & Premier Plan z-index:9999) -->
+    <!-- Flèches de navigation manuelle gauche / droite -->
     <button type="button" class="hero-side-arrow prev" id="heroPrev" aria-label="Slide précédente">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
     </button>
@@ -283,8 +169,8 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
           </div>
         </div>
 
-        <div class="r-pill-card highlight-gold reveal-on-scroll reveal-fade-up stagger-delay-4">
-          <div class="r-icon gold">
+        <div class="r-pill-card reveal-on-scroll reveal-fade-up stagger-delay-4">
+          <div class="r-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
           </div>
           <div class="r-txt">
@@ -369,20 +255,15 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
         </p>
       </div>
 
-      <!-- Navigation Arrows du Slider Objectifs -->
-      <div class="obj-slider-nav-wrap">
-        <button class="obj-nav-btn prev" id="objPrev" aria-label="Objectif précédent">
+      <!-- Carousel Track avec Flèches sur les côtés -->
+      <div class="obj-slider-stage">
+        <button class="obj-nav-btn prev side-arrow" id="objPrev" aria-label="Objectif précédent">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 19l-7-7 7-7"/></svg>
         </button>
-        <button class="obj-nav-btn next" id="objNext" aria-label="Objectif suivant">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 5l7 7-7 7"/></svg>
-        </button>
-      </div>
 
-      <!-- Carousel Track -->
-      <div class="objectives-track-slider" id="objectivesTrack">
+        <div class="objectives-track-slider" id="objectivesTrack">
         <!-- 1. Perdre du poids -->
-        <div class="obj-slide-card card-fly-left delay-s1">
+        <div class="obj-slide-card">
           <div class="ofc-top">
             <span class="ofc-index">01</span>
             <span class="ofc-tag">Cardio Infrarouge</span>
@@ -392,10 +273,10 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
             Un programme bâti sur votre diagnostic InBody, qui associe cardio infrarouge et suivi régulier.
           </p>
           <div class="ofc-solution-box">
-            <span class="ofc-sol-label">Solution proposée :</span>
+            <span class="ofc-sol-label">Recommandé :</span>
             <div class="ofc-pills">
-              <a href="/services/sport-nouvelle-generation/infrabike" class="sol-link">→ InfraBike</a>
-              <a href="/services/sport-nouvelle-generation/tapis-roulant-infrarouge" class="sol-link">→ Tapis infrarouge</a>
+              <a href="/services/sport-nouvelle-generation/infrabike" class="sol-link">InfraBike</a>
+              <a href="/services/sport-nouvelle-generation/tapis-roulant-infrarouge" class="sol-link">Tapis infrarouge</a>
             </div>
           </div>
           <a href="/services/sport-nouvelle-generation" class="ofc-action-btn">
@@ -405,7 +286,7 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
         </div>
 
         <!-- 2. Affiner ma silhouette -->
-        <div class="obj-slide-card card-fly-left delay-s2">
+        <div class="obj-slide-card">
           <div class="ofc-top">
             <span class="ofc-index">02</span>
             <span class="ofc-tag">Remodelage Ciblé</span>
@@ -415,10 +296,10 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
             Ventre, hanches, cuisses. Cibler la graisse localisée et remodeler zone par zone.
           </p>
           <div class="ofc-solution-box">
-            <span class="ofc-sol-label">Solution proposée :</span>
+            <span class="ofc-sol-label">Recommandé :</span>
             <div class="ofc-pills">
-              <a href="/services/soins-amincissants/velashape" class="sol-link">→ VelaShape</a>
-              <a href="/services/soins-amincissants/maderotherapie" class="sol-link">→ Madérothérapie</a>
+              <a href="/services/soins-amincissants/velashape" class="sol-link">VelaShape</a>
+              <a href="/services/soins-amincissants/maderotherapie" class="sol-link">Madérothérapie</a>
             </div>
           </div>
           <a href="/services/soins-amincissants" class="ofc-action-btn">
@@ -428,7 +309,7 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
         </div>
 
         <!-- 3. Atténuer la cellulite -->
-        <div class="obj-slide-card card-fly-up delay-s3">
+        <div class="obj-slide-card">
           <div class="ofc-top">
             <span class="ofc-index">03</span>
             <span class="ofc-tag">Anti-Capitons</span>
@@ -438,10 +319,10 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
             Peau d'orange et aspect capitonné. Massage mécanique et chaleur pour relancer les tissus.
           </p>
           <div class="ofc-solution-box">
-            <span class="ofc-sol-label">Solution proposée :</span>
+            <span class="ofc-sol-label">Recommandé :</span>
             <div class="ofc-pills">
-              <a href="/services/sport-nouvelle-generation/infra-roller" class="sol-link">→ Infra Roller</a>
-              <a href="/services/soins-amincissants/velashape" class="sol-link">→ VelaShape</a>
+              <a href="/services/sport-nouvelle-generation/infra-roller" class="sol-link">Infra Roller</a>
+              <a href="/services/soins-amincissants/velashape" class="sol-link">VelaShape</a>
             </div>
           </div>
           <a href="/services/soins-amincissants" class="ofc-action-btn">
@@ -451,7 +332,7 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
         </div>
 
         <!-- 4. Soulager mes jambes -->
-        <div class="obj-slide-card card-fly-right delay-s4">
+        <div class="obj-slide-card">
           <div class="ofc-top">
             <span class="ofc-index">04</span>
             <span class="ofc-tag">Circulation & Détox</span>
@@ -461,10 +342,10 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
             Jambes lourdes, rétention d'eau, mauvaise circulation, surtout en fin de journée.
           </p>
           <div class="ofc-solution-box">
-            <span class="ofc-sol-label">Solution proposée :</span>
+            <span class="ofc-sol-label">Recommandé :</span>
             <div class="ofc-pills">
-              <a href="/services/soins-amincissants/pressotherapie" class="sol-link">→ Pressothérapie</a>
-              <a href="/services/soins-amincissants/drainage-lymphatique" class="sol-link">→ Drainage lymphatique</a>
+              <a href="/services/soins-amincissants/pressotherapie" class="sol-link">Pressothérapie</a>
+              <a href="/services/soins-amincissants/drainage-lymphatique" class="sol-link">Drainage lymphatique</a>
             </div>
           </div>
           <a href="/services/soins-amincissants" class="ofc-action-btn">
@@ -474,7 +355,7 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
         </div>
 
         <!-- 5. Raffermir ma peau -->
-        <div class="obj-slide-card card-fly-right delay-s5">
+        <div class="obj-slide-card">
           <div class="ofc-top">
             <span class="ofc-index">05</span>
             <span class="ofc-tag">Tonus & Galbe</span>
@@ -484,10 +365,10 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
             Après une perte de poids ou une grossesse, redonner de la tenue et du tonus aux tissus.
           </p>
           <div class="ofc-solution-box">
-            <span class="ofc-sol-label">Solution proposée :</span>
+            <span class="ofc-sol-label">Recommandé :</span>
             <div class="ofc-pills">
-              <a href="/services/soins-amincissants/maderotherapie" class="sol-link">→ Madérothérapie</a>
-              <a href="/services/sport-nouvelle-generation" class="sol-link">→ Renforcement</a>
+              <a href="/services/soins-amincissants/maderotherapie" class="sol-link">Madérothérapie</a>
+              <a href="/services/sport-nouvelle-generation" class="sol-link">Renforcement</a>
             </div>
           </div>
           <a href="/services/soins-amincissants" class="ofc-action-btn">
@@ -497,7 +378,7 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
         </div>
 
         <!-- 6. Prendre soin de mon visage -->
-        <div class="obj-slide-card card-fly-right delay-s6">
+        <div class="obj-slide-card">
           <div class="ofc-top">
             <span class="ofc-index">06</span>
             <span class="ofc-tag">Éclat & Pureté</span>
@@ -507,10 +388,10 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
             Éclat, taches, acné, premiers signes de l'âge. Des soins adaptés à votre type de peau.
           </p>
           <div class="ofc-solution-box">
-            <span class="ofc-sol-label">Solution proposée :</span>
+            <span class="ofc-sol-label">Recommandé :</span>
             <div class="ofc-pills">
-              <a href="/services/soins-visage/hydrafacial" class="sol-link">→ Hydrafacial</a>
-              <a href="/services/soins-visage/microneedling" class="sol-link">→ Microneedling</a>
+              <a href="/services/soins-visage/hydrafacial" class="sol-link">Hydrafacial</a>
+              <a href="/services/soins-visage/microneedling" class="sol-link">Microneedling</a>
             </div>
           </div>
           <a href="/services/soins-visage" class="ofc-action-btn">
@@ -520,27 +401,29 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
         </div>
       </div>
 
+        <button class="obj-nav-btn next side-arrow" id="objNext" aria-label="Objectif suivant">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+
       <!-- Dots indicateurs -->
       <div class="obj-dots-container" id="objDots">
         <button class="o-dot active" data-index="0"></button>
         <button class="o-dot" data-index="1"></button>
         <button class="o-dot" data-index="2"></button>
         <button class="o-dot" data-index="3"></button>
-        <button class="o-dot" data-index="4"></button>
-        <button class="o-dot" data-index="5"></button>
       </div>
 
     </div>
     </section>
 
   <!-- ===================================================
-       5. NOS SERVICES : LES 5 PÔLES AVEC FICHES PRESTATIONS DE LUXE
-       (TYPOGRAPHIE HAUTE COUTURE · SANS EMOJIS)
+       5. NOS SERVICES : 5 CATÉGORIES (MÊME DESIGN QUE LE CENTRE)
   =================================================== -->
-  <section class="section-services-master" id="nos-services">
+  <section class="section-services-master univers-section" id="nos-services">
     <div class="container-hrbana">
       <div class="section-header-centered reveal-on-scroll reveal-fade-up">
-        <span class="section-badge-gold">— CATALOGUE DES SOINS & FICHES PRESTATIONS —</span>
+        <span class="section-badge-gold">— NOS UNIVERS DE SOINS —</span>
         <h2 class="section-h2-title split-text-reveal">
           Nos services d'amincissement et de<br />
           <em>beauté à Rabat</em>
@@ -551,513 +434,74 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
         </p>
       </div>
 
-      <!-- Navigation Typographique Haute Joaillerie (Zero Emojis IA) -->
-      <div class="poles-tabs-bar reveal-on-scroll reveal-fade-up">
-        <button class="pole-tab active" data-pole="pole-sport">
-          <span class="pt-idx">01</span>
-          <span class="pt-text">Sport nouvelle génération</span>
-        </button>
-        <button class="pole-tab" data-pole="pole-minceur">
-          <span class="pt-idx">02</span>
-          <span class="pt-text">Soins amincissants</span>
-        </button>
-        <button class="pole-tab" data-pole="pole-visage">
-          <span class="pt-idx">03</span>
-          <span class="pt-text">Soins visage</span>
-        </button>
-        <button class="pole-tab" data-pole="pole-laser">
-          <span class="pt-idx">04</span>
-          <span class="pt-text">Épilation et laser</span>
-        </button>
-        <button class="pole-tab" data-pole="pole-hammam">
-          <span class="pt-idx">05</span>
-          <span class="pt-text">Hammam</span>
-        </button>
-      </div>
-
-      <!-- PÔLE 1 : SPORT NOUVELLE GÉNÉRATION -->
-      <div class="pole-panel active" id="pole-sport">
-        <div class="pole-banner-card reveal-on-scroll reveal-fade-up">
-          <div class="pbc-text">
-            <span class="pbc-cat">PÔLE EFFORT & INFRAROUGE</span>
-            <h3>Sport nouvelle génération</h3>
-            <p>InfraBike, tapis roulant infrarouge, Infra Roller et renforcement musculaire avec coach.</p>
+      <div class="univers-grid">
+        <!-- 1. Sport -->
+        <a href="/services/sport-nouvelle-generation" class="univers-card">
+          <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=800&q=85" alt="Sport Nouvelle Génération INFRASLIM" class="uc-bg-img" />
+          <div class="uc-gradient"></div>
+          <div class="uc-content">
+            <span class="uc-cat">01 · Effort</span>
+            <div class="uc-title">Sport nouvelle génération</div>
+            <span class="uc-arrow">Explorer →</span>
           </div>
-          <a href="/services/sport-nouvelle-generation" class="pbc-btn">Découvrir le Pôle Sport →</a>
-        </div>
+        </a>
 
-        <div class="services-slider-container">
-          <div class="services-slider-nav-bar">
-            <span class="ssn-hint">✦ Défilez pour voir les 4 fiches de sport</span>
-            <div class="ssn-btns">
-              <button class="sf-nav-btn prev" aria-label="Précédent">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 19l-7-7 7-7"/></svg>
-              </button>
-              <button class="sf-nav-btn next" aria-label="Suivant">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 5l7 7-7 7"/></svg>
-              </button>
-            </div>
+        <!-- 2. Amincissants -->
+        <a href="/services/soins-amincissants" class="univers-card">
+          <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=800&q=85" alt="Soins Amincissants" class="uc-bg-img" />
+          <div class="uc-gradient"></div>
+          <div class="uc-content">
+            <span class="uc-cat">02 · Minceur</span>
+            <div class="uc-title">Soins amincissants</div>
+            <span class="uc-arrow">Explorer →</span>
           </div>
+        </a>
 
-          <div class="services-fiches-slider">
-            <!-- Fiche InfraBike -->
-            <div class="service-fiche card-fly-left delay-s1">
-              <div class="sf-thumb">
-                <img src="https://infraslim.ma/wp-content/uploads/2024/10/WhatsApp-Image-2024-09-12-at-12.02.48-1.jpeg" alt="InfraBike Allongé" onerror="this.onerror=null;this.src='https://infraslim.ma/wp-content/uploads/2023/12/5-e1703586237165.jpg';" />
-                <span class="sf-pill">30 min · Infrarouge</span>
-                <span class="sf-rate">300 DH (Pack 150 DH)</span>
-              </div>
-              <div class="sf-details">
-                <h4>InfraBike</h4>
-                <p>Vélo semi-allongé en cabine sous vide et infrarouge. Brûlez jusqu'à 1 300 calories en ménageant le dos et les genoux.</p>
-                <div class="sf-features">
-                  <span>✓ Position semi-allongée ergonomique</span>
-                  <span>✓ Pression négative anti-cellulite</span>
-                </div>
-                <a href="/services/sport-nouvelle-generation/infrabike" class="sf-button-link">
-                  <span>Fiche InfraBike</span>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                </a>
-              </div>
-            </div>
-
-            <!-- Fiche Tapis Roulant Infrarouge -->
-            <div class="service-fiche card-fly-left delay-s2">
-              <div class="sf-thumb">
-                <img src="https://images.unsplash.com/photo-1576678927484-cc907957088c?auto=format&fit=crop&w=800&q=80" alt="Tapis roulant infrarouge" onerror="this.onerror=null;this.src='https://infraslim.ma/wp-content/uploads/2023/12/5-e1703586237165.jpg';" />
-                <span class="sf-pill">30 min · Marche</span>
-                <span class="sf-rate">300 DH (Pack 150 DH)</span>
-              </div>
-              <div class="sf-details">
-                <h4>Tapis roulant infrarouge</h4>
-                <p>Marchez debout dans une cabine étanche. La chaleur infrarouge combinée à la marche tonifie les fessiers et le bas du corps.</p>
-                <div class="sf-features">
-                  <span>✓ Sollicite la chaîne postérieure</span>
-                  <span>✓ Vitesse et pente ajustables</span>
-                </div>
-                <a href="/services/sport-nouvelle-generation/tapis-roulant-infrarouge" class="sf-button-link">
-                  <span>Fiche Tapis Infrarouge</span>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                </a>
-              </div>
-            </div>
-
-            <!-- Fiche Infra Roller -->
-            <div class="service-fiche card-fly-right delay-s3">
-              <div class="sf-thumb">
-                <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=800&q=80" alt="Infra Roller Massage" onerror="this.onerror=null;this.src='https://infraslim.ma/wp-content/uploads/2023/12/5-e1703586237165.jpg';" />
-                <span class="sf-pill">30 min · Massage</span>
-                <span class="sf-rate">300 DH (Pack 150 DH)</span>
-              </div>
-              <div class="sf-details">
-                <h4>Infra Roller</h4>
-                <p>Massage mécanique par rouleaux en bois motorisés et lampes infrarouges pour lisser la peau d'orange et soulager les jambes.</p>
-                <div class="sf-features">
-                  <span>✓ Casse les cloisons fibreuses</span>
-                  <span>✓ Récupération active après effort</span>
-                </div>
-                <a href="/services/sport-nouvelle-generation/infra-roller" class="sf-button-link">
-                  <span>Fiche Infra Roller</span>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                </a>
-              </div>
-            </div>
-
-            <!-- Fiche Renforcement Musculaire -->
-            <div class="service-fiche card-fly-right delay-s4">
-              <div class="sf-thumb">
-                <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=800&q=80" alt="Renforcement musculaire" onerror="this.onerror=null;this.src='https://infraslim.ma/wp-content/uploads/2023/12/5-e1703586237165.jpg';" />
-                <span class="sf-pill">Coaching Féminin</span>
-                <span class="sf-rate">300 DH (Pack 150 DH)</span>
-              </div>
-              <div class="sf-details">
-                <h4>Renforcement musculaire</h4>
-                <p>Séances de tonification guidées par notre coach pour galber la silhouette et optimiser les résultats du cardio infrarouge.</p>
-                <div class="sf-features">
-                  <span>✓ Exercices adaptés à votre niveau</span>
-                  <span>✓ Espace 100% sécurisant et calme</span>
-                </div>
-                <a href="/services/sport-nouvelle-generation" class="sf-button-link">
-                  <span>Découvrir le coaching</span>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                </a>
-              </div>
-            </div>
+        <!-- 3. Visage -->
+        <a href="/services/soins-visage" class="univers-card">
+          <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=800&q=85" alt="Soins du Visage" class="uc-bg-img" />
+          <div class="uc-gradient"></div>
+          <div class="uc-content">
+            <span class="uc-cat">03 · Éclat</span>
+            <div class="uc-title">Soins du visage</div>
+            <span class="uc-arrow">Explorer →</span>
           </div>
-        </div>
-      </div>
+        </a>
 
-      <!-- PÔLE 2 : SOINS AMINCISSANTS -->
-      <div class="pole-panel" id="pole-minceur">
-        <div class="pole-banner-card reveal-on-scroll reveal-fade-up">
-          <div class="pbc-text">
-            <span class="pbc-cat">PÔLE REMODELAGE & DRAINAGE</span>
-            <h3>Soins amincissants</h3>
-            <p>VelaShape, madérothérapie, drainage lymphatique, pressothérapie et sauna dôme.</p>
+        <!-- 4. Laser -->
+        <a href="/services/epilation-laser" class="univers-card">
+          <img src="https://images.unsplash.com/photo-1560750588-73207b1ef5b8?auto=format&fit=crop&w=800&q=85" alt="Épilation Laser" class="uc-bg-img" />
+          <div class="uc-gradient"></div>
+          <div class="uc-content">
+            <span class="uc-cat">04 · Haute Précision</span>
+            <div class="uc-title">Épilation et laser</div>
+            <span class="uc-arrow">Explorer →</span>
           </div>
-          <a href="/services/soins-amincissants" class="pbc-btn">Découvrir les Soins Minceur →</a>
-        </div>
+        </a>
 
-        <div class="services-slider-container">
-          <div class="services-slider-nav-bar">
-            <span class="ssn-hint">✦ Défilez pour voir les 4 soins amincissants</span>
-            <div class="ssn-btns">
-              <button class="sf-nav-btn prev" aria-label="Précédent">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 19l-7-7 7-7"/></svg>
-              </button>
-              <button class="sf-nav-btn next" aria-label="Suivant">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 5l7 7-7 7"/></svg>
-              </button>
-            </div>
+        <!-- 5. Hammam -->
+        <a href="/hammam" class="univers-card">
+          <img src="https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=800&q=85" alt="Hammam Traditionnel Marocain" class="uc-bg-img" />
+          <div class="uc-gradient"></div>
+          <div class="uc-content">
+            <span class="uc-cat">05 · Rituels</span>
+            <div class="uc-title">Hammam</div>
+            <span class="uc-arrow">Explorer →</span>
           </div>
-
-          <div class="services-fiches-slider">
-            <!-- VelaShape -->
-            <div class="service-fiche card-fly-left delay-s1">
-              <div class="sf-thumb">
-                <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=800&q=80" alt="VelaShape" onerror="this.onerror=null;this.src='https://infraslim.ma/wp-content/uploads/2024/10/879A0428.jpg';" />
-                <span class="sf-pill">Radiofréquence</span>
-                <span class="sf-rate">300 DH (Pack 200 DH)</span>
-              </div>
-              <div class="sf-details">
-                <h4>VelaShape</h4>
-                <p>Chaleur, aspiration et rouleaux motorisés sur zone ciblée (ventre, hanches, cuisses). Idéal sur les zones résistantes.</p>
-                <div class="sf-features">
-                  <span>✓ Remodelage des volumes localisés</span>
-                  <span>✓ Raffermissement de la peau</span>
-                </div>
-                <a href="/services/soins-amincissants/velashape" class="sf-button-link">
-                  <span>Fiche VelaShape</span>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                </a>
-              </div>
-            </div>
-
-            <!-- Madérothérapie -->
-            <div class="service-fiche card-fly-left delay-s2">
-              <div class="sf-thumb">
-                <img src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=800&q=80" alt="Madérothérapie" onerror="this.onerror=null;this.src='https://infraslim.ma/wp-content/uploads/2024/10/879A0428.jpg';" />
-                <span class="sf-pill">Massage Manuel</span>
-                <span class="sf-rate">600 DH (Pack 500 DH)</span>
-              </div>
-              <div class="sf-details">
-                <h4>Madérothérapie</h4>
-                <p>Massage aux outils de bois par une praticienne. Agit en profondeur sur la cellulite installée et tonifie les contours.</p>
-                <div class="sf-features">
-                  <span>✓ 100% manuel et naturel</span>
-                  <span>✓ Redessine les courbes</span>
-                </div>
-                <a href="/services/soins-amincissants/maderotherapie" class="sf-button-link">
-                  <span>Fiche Madérothérapie</span>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                </a>
-              </div>
-            </div>
-
-            <!-- Drainage Lymphatique -->
-            <div class="service-fiche card-fly-right delay-s3">
-              <div class="sf-thumb">
-                <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=800&q=80" alt="Drainage lymphatique" onerror="this.onerror=null;this.src='https://infraslim.ma/wp-content/uploads/2024/10/879A0428.jpg';" />
-                <span class="sf-pill">Manuel Doux</span>
-                <span class="sf-rate">600 DH (Pack 500 DH)</span>
-              </div>
-              <div class="sf-details">
-                <h4>Drainage lymphatique</h4>
-                <p>Massage manuel doux suivant le réseau lymphatique. Évacue les liquides retenus, dégonfle et allège immédiatement.</p>
-                <div class="sf-features">
-                  <span>✓ Contre la rétention d'eau</span>
-                  <span>✓ Sensation de légèreté immédiate</span>
-                </div>
-                <a href="/services/soins-amincissants/drainage-lymphatique" class="sf-button-link">
-                  <span>Fiche Drainage</span>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                </a>
-              </div>
-            </div>
-
-            <!-- Pressothérapie -->
-            <div class="service-fiche card-fly-right delay-s4">
-              <div class="sf-thumb">
-                <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=800&q=80" alt="Pressothérapie" onerror="this.onerror=null;this.src='https://infraslim.ma/wp-content/uploads/2024/10/879A0428.jpg';" />
-                <span class="sf-pill">Bottes Pneumatiques</span>
-                <span class="sf-rate">300 DH (Pack 150 DH)</span>
-              </div>
-              <div class="sf-details">
-                <h4>Pressothérapie</h4>
-                <p>Bottes gonflables à compression séquentielle reproduisant le retour veineux des pieds aux cuisses. Très relaxant.</p>
-                <div class="sf-features">
-                  <span>✓ Relance veineuse continue</span>
-                  <span>✓ Récupération après sport</span>
-                </div>
-                <a href="/services/soins-amincissants/pressotherapie" class="sf-button-link">
-                  <span>Fiche Pressothérapie</span>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- PÔLE 3 : SOINS VISAGE -->
-      <div class="pole-panel" id="pole-visage">
-        <div class="pole-banner-card reveal-on-scroll reveal-fade-up">
-          <div class="pbc-text">
-            <span class="pbc-cat">PÔLE MÉDICO-ESTHÉTIQUE</span>
-            <h3>Soins du visage</h3>
-            <p>Hydrafacial, microneedling, Carbon Peel, Kobido et soins ciblés anti-âge et anti-acné.</p>
-          </div>
-          <a href="/services/soins-visage" class="pbc-btn">Découvrir les Soins Visage →</a>
-        </div>
-
-        <div class="services-slider-container">
-          <div class="services-slider-nav-bar">
-            <span class="ssn-hint">✦ Défilez pour voir les 4 soins du visage</span>
-            <div class="ssn-btns">
-              <button class="sf-nav-btn prev" aria-label="Précédent">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 19l-7-7 7-7"/></svg>
-              </button>
-              <button class="sf-nav-btn next" aria-label="Suivant">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 5l7 7-7 7"/></svg>
-              </button>
-            </div>
-          </div>
-
-          <div class="services-fiches-slider">
-            <!-- Hydrafacial -->
-            <div class="service-fiche card-fly-left delay-s1">
-              <div class="sf-thumb">
-                <img src="https://images.unsplash.com/photo-1509967419530-da38b4704bc6?auto=format&fit=crop&w=800&q=80" alt="Hydrafacial" onerror="this.onerror=null;this.src='https://infraslim.ma/wp-content/uploads/2024/10/879A0428.jpg';" />
-                <span class="sf-pill">Éclat Immédiat</span>
-                <span class="sf-rate">400 DH le soin</span>
-              </div>
-              <div class="sf-details">
-                <h4>Hydrafacial</h4>
-                <p>Nettoyage, extraction indolore et hydratation par sérums en une séance. Teint frais et éclat sans aucune rougeur.</p>
-                <div class="sf-features">
-                  <span>✓ Sans éviction sociale</span>
-                  <span>✓ Pour tous types de peau</span>
-                </div>
-                <a href="/services/soins-visage/hydrafacial" class="sf-button-link">
-                  <span>Fiche Hydrafacial</span>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                </a>
-              </div>
-            </div>
-
-            <!-- Carbon Peel (IMAGE RÉPARÉE ET VÉRIFIÉE) -->
-            <div class="service-fiche card-fly-left delay-s2">
-              <div class="sf-thumb">
-                <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=800&q=80" alt="Carbon Peel" onerror="this.onerror=null;this.src='https://infraslim.ma/wp-content/uploads/2024/10/879A0428.jpg';" />
-                <span class="sf-pill">Laser & Charbon</span>
-                <span class="sf-rate">400 DH le soin</span>
-              </div>
-              <div class="sf-details">
-                <h4>Carbon Peel</h4>
-                <p>Charbon actif activé par laser pour désincruster les pores, unifier le teint et réguler le sébum des peaux mixtes à grasses.</p>
-                <div class="sf-features">
-                  <span>✓ Affine le grain de peau</span>
-                  <span>✓ Effet matifiant durable</span>
-                </div>
-                <a href="/services/soins-visage/carbon-peel" class="sf-button-link">
-                  <span>Fiche Carbon Peel</span>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                </a>
-              </div>
-            </div>
-
-            <!-- Kobido -->
-            <div class="service-fiche card-fly-right delay-s3">
-              <div class="sf-thumb">
-                <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=800&q=80" alt="Kobido" onerror="this.onerror=null;this.src='https://infraslim.ma/wp-content/uploads/2024/10/879A0428.jpg';" />
-                <span class="sf-pill">Lifting Manuel</span>
-                <span class="sf-rate">400 DH le soin</span>
-              </div>
-              <div class="sf-details">
-                <h4>Massage Kobido</h4>
-                <p>Massage facial japonais traditionnel. Relâche les tensions des muscles du visage, redessine l'ovale et réveille l'éclat.</p>
-                <div class="sf-features">
-                  <span>✓ 100% manuel, sans appareil</span>
-                  <span>✓ Repulpe les traits fatigués</span>
-                </div>
-                <a href="/services/soins-visage/kobido" class="sf-button-link">
-                  <span>Fiche Kobido</span>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                </a>
-              </div>
-            </div>
-
-            <!-- Microneedling -->
-            <div class="service-fiche card-fly-right delay-s4">
-              <div class="sf-thumb">
-                <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80" alt="Microneedling" onerror="this.onerror=null;this.src='https://infraslim.ma/wp-content/uploads/2024/10/879A0428.jpg';" />
-                <span class="sf-pill">Collagène</span>
-                <span class="sf-rate">450 DH le soin</span>
-              </div>
-              <div class="sf-details">
-                <h4>Microneedling</h4>
-                <p>Micro-stimulations contrôlées stimulant le collagène contre les cicatrices d'acné, les pores dilatés et le relief irrégulier.</p>
-                <div class="sf-features">
-                  <span>✓ Répare le relief cutané</span>
-                  <span>✓ Densifie la peau</span>
-                </div>
-                <a href="/services/soins-visage/microneedling" class="sf-button-link">
-                  <span>Fiche Microneedling</span>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- PÔLE 4 : ÉPILATION ET LASER -->
-      <div class="pole-panel" id="pole-laser">
-        <div class="pole-banner-card reveal-on-scroll reveal-fade-up">
-          <div class="pbc-text">
-            <span class="pbc-cat">PÔLE LASER DIODE</span>
-            <h3>Épilation et laser</h3>
-            <p>Laser diode, détatouage et épilation à la cire, toutes zones, 100% praticiennes femmes.</p>
-          </div>
-          <a href="/services/epilation-laser" class="pbc-btn">Découvrir l'Épilation Laser →</a>
-        </div>
-
-        <div class="services-slider-container">
-          <div class="services-slider-nav-bar">
-            <span class="ssn-hint">✦ Fiches épilation et laser haute précision</span>
-            <div class="ssn-btns">
-              <button class="sf-nav-btn prev" aria-label="Précédent">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 19l-7-7 7-7"/></svg>
-              </button>
-              <button class="sf-nav-btn next" aria-label="Suivant">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 5l7 7-7 7"/></svg>
-              </button>
-            </div>
-          </div>
-
-          <div class="services-fiches-slider">
-            <!-- Laser Diode -->
-            <div class="service-fiche card-fly-left delay-s1">
-              <div class="sf-thumb">
-                <img src="https://images.unsplash.com/photo-1560750588-73207b1ef5b8?auto=format&fit=crop&w=800&q=80" alt="Épilation laser diode" onerror="this.onerror=null;this.src='https://infraslim.ma/wp-content/uploads/2024/10/879A0428.jpg';" />
-                <span class="sf-pill">Définitif</span>
-                <span class="sf-rate">200 DH la zone</span>
-              </div>
-              <div class="sf-details">
-                <h4>Épilation laser diode</h4>
-                <p>Détruit le follicule pileux par lumière ciblée avec embout réfrigéré. Équipe 100 % féminine, séances rapides.</p>
-                <div class="sf-features">
-                  <span>✓ 2 000 DH le corps complet</span>
-                  <span>✓ Précision et sécurité maximale</span>
-                </div>
-                <a href="/services/epilation-laser/epilation-laser-diode" class="sf-button-link">
-                  <span>Fiche Laser Diode</span>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                </a>
-              </div>
-            </div>
-
-            <!-- Détatouage Laser -->
-            <div class="service-fiche card-fly-right delay-s2">
-              <div class="sf-thumb">
-                <img src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&w=800&q=80" alt="Détatouage laser" onerror="this.onerror=null;this.src='https://infraslim.ma/wp-content/uploads/2024/10/879A0428.jpg';" />
-                <span class="sf-pill">Effacement</span>
-                <span class="sf-rate">400 DH la zone</span>
-              </div>
-              <div class="sf-details">
-                <h4>Détatouage au laser</h4>
-                <p>Fragmenter les pigments d'encre pour que l'organisme les évacue naturellement. Estimation honnête dès le premier RDV.</p>
-                <div class="sf-features">
-                  <span>✓ Respecte le derme</span>
-                  <span>✓ Pour tatouage & maquillage</span>
-                </div>
-                <a href="/services/epilation-laser/detatouage-laser" class="sf-button-link">
-                  <span>Fiche Détatouage</span>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- PÔLE 5 : HAMMAM -->
-      <div class="pole-panel" id="pole-hammam">
-        <div class="pole-banner-card reveal-on-scroll reveal-fade-up">
-          <div class="pbc-text">
-            <span class="pbc-cat">PÔLE BIEN-ÊTRE BELDI</span>
-            <h3>Hammam traditionnel</h3>
-            <p>Savon noir, gommage au kessa et rinçage. Formule Infraslim ou formule Royale.</p>
-          </div>
-          <a href="/hammam" class="pbc-btn">Découvrir le Hammam →</a>
-        </div>
-
-        <div class="services-slider-container">
-          <div class="services-slider-nav-bar">
-            <span class="ssn-hint">✦ Rituels du hammam beldi 100% femmes</span>
-            <div class="ssn-btns">
-              <button class="sf-nav-btn prev" aria-label="Précédent">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 19l-7-7 7-7"/></svg>
-              </button>
-              <button class="sf-nav-btn next" aria-label="Suivant">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 5l7 7-7 7"/></svg>
-              </button>
-            </div>
-          </div>
-
-          <div class="services-fiches-slider">
-            <!-- Hammam Infraslim -->
-            <div class="service-fiche card-fly-left delay-s1">
-              <div class="sf-thumb">
-                <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=800&q=80" alt="Hammam Infraslim" onerror="this.onerror=null;this.src='https://infraslim.ma/wp-content/uploads/2024/10/879A0428.jpg';" />
-                <span class="sf-pill">Rituel Essentiel</span>
-                <span class="sf-rate">150 DH</span>
-              </div>
-              <div class="sf-details">
-                <h4>Hammam Infraslim</h4>
-                <p>Le rituel essentiel dans un espace 100 % femmes à Agdal : vapeur chaude, savon noir, gommage au kessa et rinçage.</p>
-                <div class="sf-features">
-                  <span>✓ Tout est fourni sur place</span>
-                  <span>✓ Peau douce et purifiée</span>
-                </div>
-                <a href="/hammam" class="sf-button-link">
-                  <span>Fiche Hammam</span>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                </a>
-              </div>
-            </div>
-
-            <!-- Hammam Royal -->
-            <div class="service-fiche card-fly-right delay-s2">
-              <div class="sf-thumb">
-                <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=800&q=80" alt="Hammam Royal" onerror="this.onerror=null;this.src='https://infraslim.ma/wp-content/uploads/2024/10/879A0428.jpg';" />
-                <span class="sf-pill">Rituel Complet</span>
-                <span class="sf-rate">250 DH</span>
-              </div>
-              <div class="sf-details">
-                <h4>Hammam Royal</h4>
-                <p>La version complète pour un moment plus long et enveloppant, avec soin complet et enveloppement purifiant au ghassoul.</p>
-                <div class="sf-features">
-                  <span>✓ Enveloppement au ghassoul</span>
-                  <span>✓ Sérénité et détente totale</span>
-                </div>
-                <a href="/hammam" class="sf-button-link">
-                  <span>Fiche Hammam Royal</span>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
+        </a>
       </div>
     </div>
-    </section>
+  </section>
 
   <!-- ===================================================
        6. 1 300 CALORIES BRÛLÉES EN 30 MINUTES
-       (FULL-WIDTH IMMERSIF · SANS ENCADREMENT · ZERO ICÔNES IA)
+       (CONTENU ORIGINAL HOME + DESIGN BACKGROUND LE CENTRE)
   =================================================== -->
-  <section class="section-calories-fullwidth">
+  <section class="section-calories-fullwidth tech-strip">
+    <div class="tech-bg-wrap">
+      <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=1600&q=80" alt="Sport Infrarouge INFRASLIM" class="tech-bg-img" />
+      <div class="tech-gradient-overlay"></div>
+    </div>
     <div class="calories-inner-wrapper">
       <div class="ccb-content reveal-on-scroll reveal-fade-left">
         <span class="ccb-surtitre">SPORT INFRAROUGE ET VACUUM À RABAT</span>
@@ -1067,7 +511,7 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
         </p>
 
         <!-- Comparatif Cardio Classique vs INFRASLIM -->
-        <div class="calories-comparison-bar card-fly-up delay-s1">
+        <div class="calories-comparison-bar">
           <div class="comp-col comp-old">
             <span class="comp-label">Salle classique (60 min)</span>
             <span class="comp-val">300 - 400 kcal</span>
@@ -1082,7 +526,7 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
         </div>
 
         <div class="ccb-pillars-grid">
-          <div class="ccb-pillar card-fly-up delay-s1">
+          <div class="ccb-pillar">
             <span class="cp-bullet">01</span>
             <div>
               <strong>Chaleur infrarouge</strong>
@@ -1090,7 +534,7 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
             </div>
           </div>
 
-          <div class="ccb-pillar card-fly-up delay-s2">
+          <div class="ccb-pillar">
             <span class="cp-bullet">02</span>
             <div>
               <strong>Pression négative</strong>
@@ -1120,7 +564,7 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
         </div>
       </div>
     </div>
-    </section>
+  </section>
 
   <!-- ===================================================
        7. DIAGNOSTIC INBODY OFFERT AVANT CHAQUE PROGRAMME
@@ -1128,73 +572,23 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
   =================================================== -->
   <section class="section-inbody-program" id="diagnostic">
     <div class="container-hrbana">
-      <div class="inbody-program-card reveal-on-scroll reveal-scale-up">
-        
-        <div class="ipc-visual-clean">
-          <img src="https://infraslim.ma/wp-content/uploads/2024/10/879A0428.jpg" alt="Consultation et Diagnostic Corporel Féminin INFRASLIM" class="floating-inbody-img" />
-          <div class="ipc-clean-overlay"></div>
-          <div class="ipc-floating-badge">
-            <span class="ipc-star">✦</span>
-            <span>100% Praticiennes Femmes · Agdal Rabat</span>
-          </div>
-          <div class="ipc-seal-gold" data-count="100" data-suffix="% OFFERT">100% OFFERT</div>
+      <div class="inbody-callout-card reveal-on-scroll reveal-scale-up">
+        <div class="inbody-card-photo">
+          <img src="https://infraslim.ma/wp-content/uploads/2024/10/879A0428.jpg" alt="Consultation et Diagnostic Corporel Féminin INFRASLIM" />
         </div>
-
-        <div class="ipc-body">
-          <span class="section-badge-gold">— MESURE DE PRÉCISION MÉDICO-ESTHÉTIQUE —</span>
-          <h2 class="ipc-title split-text-reveal">Diagnostic InBody offert <em>avant chaque programme</em></h2>
-          <div class="h-divider-line"></div>
-
-          <p class="ipc-lead">
+        <div class="inbody-card-content">
+          <span class="inbody-badge">MESURE DE PRÉCISION MÉDICO-ESTHÉTIQUE</span>
+          <h2 class="inbody-title">Diagnostic InBody offert avant chaque programme</h2>
+          <p class="inbody-lead">
             On ne devine pas, on mesure. Puis on construit votre programme sur ces chiffres.
           </p>
-
-          <p class="ipc-text">
+          <p class="inbody-desc">
             Masse grasse, masse musculaire, eau corporelle et répartition par zone. La mesure prend moins d'une minute, l'échange qui suit une vingtaine. Ghizlane vous explique vos résultats et vous repartez avec votre fiche.
           </p>
-
-          <!-- 3 Steps Visuelles Animées -->
-          <div class="ipc-steps-list">
-            <div class="step-card anim-step card-fly-up delay-s1">
-              <div class="sc-top">
-                <span class="sc-num">1</span>
-                <span class="sc-tag">1 min</span>
-              </div>
-              <div class="sc-txt">
-                <strong>Le diagnostic</strong>
-                <span>Offert et sans engagement</span>
-              </div>
-            </div>
-            <div class="step-card anim-step card-fly-up delay-s2">
-              <div class="sc-top">
-                <span class="sc-num">2</span>
-                <span class="sc-tag">Sur-mesure</span>
-              </div>
-              <div class="sc-txt">
-                <strong>Votre programme</strong>
-                <span>Adapté à votre objectif</span>
-              </div>
-            </div>
-            <div class="step-card anim-step card-fly-up delay-s3">
-              <div class="sc-top">
-                <span class="sc-num">3</span>
-                <span class="sc-tag">Régulier</span>
-              </div>
-              <div class="sc-txt">
-                <strong>Le suivi</strong>
-                <span>Séance après séance</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="ipc-action">
-            <a href={`${waBase}?text=${encodeURIComponent('Bonjour INFRASLIM, je souhaite réserver mon diagnostic InBody offert.')}`} target="_blank" rel="noopener" class="btn-hrbana-primary">
-              <span>Réserver mon diagnostic</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </a>
-          </div>
+          <a href={`${waBase}?text=${encodeURIComponent('Bonjour INFRASLIM, je souhaite réserver mon diagnostic InBody offert.')}`} target="_blank" rel="noopener" class="btn-inbody-rdv">
+            Réserver mon diagnostic →
+          </a>
         </div>
-
       </div>
     </div>
     </section>
@@ -1217,15 +611,17 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
 
       <!-- Slider interactif des formules de 1 500 à 5 000 DH -->
       <div class="tarifs-slider-container">
-        
-        <div class="tarifs-cards-slider" id="packsSlider">
-          <!-- Formule 1 : 1 500 DH -->
-          <div class="t-slide-card card-fly-left delay-s1">
+        <div class="tarifs-slider-stage">
+          <button class="slider-arrow prev side-arrow" id="sliderPrev" aria-label="Formule précédente">&#8592;</button>
+
+          <div class="tarifs-cards-slider" id="packsSlider">
+          <!-- Formule 1 : 1 500 DH Sport -->
+          <div class="t-slide-card">
             <div class="tsc-badge">Pack 10 Séances</div>
             <h3>Sport Infrarouge</h3>
             <p class="tsc-sub">InfraBike, tapis roulant ou Infra Roller</p>
-            <div class="tsc-price" data-count="1500" data-suffix=" DH">1 500 DH</div>
-            <div class="tsc-unit">Soit <strong data-count="150" data-suffix=" DH">150 DH</strong> la séance</div>
+            <div class="tsc-price">1 500 DH</div>
+            <div class="tsc-unit">Soit <strong>150 DH</strong> la séance</div>
             <ul class="tsc-list">
               <li>✓ 10 séances de 30 minutes</li>
               <li>✓ Valable toute l'année</li>
@@ -1234,13 +630,28 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
             <a href={`${waBase}?text=${encodeURIComponent('Bonjour INFRASLIM, je souhaite commander le Pack 10 Séances Sport Infrarouge (1 500 DH).')}`} target="_blank" rel="noopener" class="btn-tsc">Réserver sur WhatsApp →</a>
           </div>
 
-          <!-- Formule 2 : 2 000 DH -->
-          <div class="t-slide-card highlight card-fly-up delay-s2">
+          <!-- Formule 2 : 1 500 DH Sauna Dôme / Pressothérapie -->
+          <div class="t-slide-card">
+            <div class="tsc-badge">Pack 10 Séances</div>
+            <h3>Sauna Dôme &amp; Presso</h3>
+            <p class="tsc-sub">Sauna dôme, pressothérapie ou couverture</p>
+            <div class="tsc-price">1 500 DH</div>
+            <div class="tsc-unit">Soit <strong>150 DH</strong> la séance</div>
+            <ul class="tsc-list">
+              <li>✓ 10 séances détox &amp; drainage</li>
+              <li>✓ Valable toute l'année</li>
+              <li>✓ Soulage les jambes lourdes</li>
+            </ul>
+            <a href={`${waBase}?text=${encodeURIComponent('Bonjour INFRASLIM, je souhaite commander le Pack 10 Séances Sauna Dôme / Pressothérapie (1 500 DH).')}`} target="_blank" rel="noopener" class="btn-tsc">Réserver sur WhatsApp →</a>
+          </div>
+
+          <!-- Formule 3 : 2 000 DH VelaShape -->
+          <div class="t-slide-card highlight">
             <div class="tsc-badge gold">Le Plus Plébiscité</div>
             <h3>VelaShape Minceur</h3>
-            <p class="tsc-sub">Radiofréquence, vacuum & infrarouge</p>
-            <div class="tsc-price" data-count="2000" data-suffix=" DH">2 000 DH</div>
-            <div class="tsc-unit">Soit <strong data-count="200" data-suffix=" DH">200 DH</strong> la séance</div>
+            <p class="tsc-sub">Radiofréquence, vacuum &amp; infrarouge</p>
+            <div class="tsc-price">2 000 DH</div>
+            <div class="tsc-unit">Soit <strong>200 DH</strong> la séance</div>
             <ul class="tsc-list">
               <li>✓ 10 séances sur zone ciblée</li>
               <li>✓ Valable toute l'année</li>
@@ -1249,13 +660,28 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
             <a href={`${waBase}?text=${encodeURIComponent('Bonjour INFRASLIM, je souhaite commander le Pack 10 Séances VelaShape (2 000 DH).')}`} target="_blank" rel="noopener" class="btn-tsc gold">Réserver sur WhatsApp →</a>
           </div>
 
-          <!-- Formule 3 : 2 500 DH -->
-          <div class="t-slide-card card-fly-up delay-s3">
+          <!-- Formule 4 : 2 000 DH Laser Diode Corps Complet -->
+          <div class="t-slide-card">
+            <div class="tsc-badge">Forfait Laser</div>
+            <h3>Laser Corps Complet</h3>
+            <p class="tsc-sub">Épilation laser diode 100 % femmes</p>
+            <div class="tsc-price">2 000 DH</div>
+            <div class="tsc-unit">Forfait <strong>corps complet</strong></div>
+            <ul class="tsc-list">
+              <li>✓ Technologie laser diode réfrigérée</li>
+              <li>✓ Tous phototypes de peau</li>
+              <li>✓ Praticiennes féminines certifiées</li>
+            </ul>
+            <a href={`${waBase}?text=${encodeURIComponent('Bonjour INFRASLIM, je souhaite réserver le Forfait Laser Corps Complet (2 000 DH).')}`} target="_blank" rel="noopener" class="btn-tsc">Réserver sur WhatsApp →</a>
+          </div>
+
+          <!-- Formule 5 : 2 500 DH Massages Minceur -->
+          <div class="t-slide-card">
             <div class="tsc-badge">Pack Massages</div>
             <h3>Massages Minceur</h3>
             <p class="tsc-sub">Amincissant, tonifiant ou relaxant</p>
-            <div class="tsc-price" data-count="2500" data-suffix=" DH">2 500 DH</div>
-            <div class="tsc-unit">Soit <strong data-count="250" data-suffix=" DH">250 DH</strong> la séance</div>
+            <div class="tsc-price">2 500 DH</div>
+            <div class="tsc-unit">Soit <strong>250 DH</strong> la séance</div>
             <ul class="tsc-list">
               <li>✓ 10 séances manuelles</li>
               <li>✓ Valable toute l'année</li>
@@ -1264,31 +690,48 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
             <a href={`${waBase}?text=${encodeURIComponent('Bonjour INFRASLIM, je souhaite commander le Pack 10 Massages Minceur (2 500 DH).')}`} target="_blank" rel="noopener" class="btn-tsc">Réserver sur WhatsApp →</a>
           </div>
 
-          <!-- Formule 4 : 5 000 DH -->
-          <div class="t-slide-card card-fly-right delay-s4">
+          <!-- Formule 6 : 5 000 DH Madérothérapie -->
+          <div class="t-slide-card">
             <div class="tsc-badge">Haute Précision</div>
-            <h3>Madéro ou Drainage</h3>
-            <p class="tsc-sub">Madérothérapie ou Drainage lymphatique</p>
-            <div class="tsc-price" data-count="5000" data-suffix=" DH">5 000 DH</div>
-            <div class="tsc-unit">Soit <strong data-count="500" data-suffix=" DH">500 DH</strong> la séance d'1h</div>
+            <h3>Madérothérapie</h3>
+            <p class="tsc-sub">Sculpting naturel aux outils en bois</p>
+            <div class="tsc-price">5 000 DH</div>
+            <div class="tsc-unit">Soit <strong>500 DH</strong> la séance d'1h</div>
             <ul class="tsc-list">
               <li>✓ 10 séances d'une heure</li>
               <li>✓ 100 % manuel par praticienne</li>
               <li>✓ Valable toute l'année</li>
             </ul>
-            <a href={`${waBase}?text=${encodeURIComponent('Bonjour INFRASLIM, je souhaite commander la Cure 10 Séances Madéro / Drainage (5 000 DH).')}`} target="_blank" rel="noopener" class="btn-tsc">Réserver sur WhatsApp →</a>
+            <a href={`${waBase}?text=${encodeURIComponent('Bonjour INFRASLIM, je souhaite commander la Cure 10 Séances Madérothérapie (5 000 DH).')}`} target="_blank" rel="noopener" class="btn-tsc">Réserver sur WhatsApp →</a>
           </div>
+
+          <!-- Formule 7 : 5 000 DH Drainage Lymphatique -->
+          <div class="t-slide-card">
+            <div class="tsc-badge">Haute Précision</div>
+            <h3>Drainage Lymphatique</h3>
+            <p class="tsc-sub">Détox profonde &amp; rétention d'eau</p>
+            <div class="tsc-price">5 000 DH</div>
+            <div class="tsc-unit">Soit <strong>500 DH</strong> la séance d'1h</div>
+            <ul class="tsc-list">
+              <li>✓ 10 séances manuelles d'1h</li>
+              <li>✓ Effet dégonflant immédiat</li>
+              <li>✓ Valable toute l'année</li>
+            </ul>
+            <a href={`${waBase}?text=${encodeURIComponent('Bonjour INFRASLIM, je souhaite commander la Cure 10 Séances Drainage Lymphatique (5 000 DH).')}`} target="_blank" rel="noopener" class="btn-tsc">Réserver sur WhatsApp →</a>
+          </div>
+          </div>
+
+          <button class="slider-arrow next side-arrow" id="sliderNext" aria-label="Formule suivante">&#8594;</button>
         </div>
 
         <div class="slider-controls-row">
-          <button class="slider-arrow prev" id="sliderPrev" aria-label="Formule précédente">&#8592;</button>
           <div class="slider-dots-group" id="sliderDots">
             <button class="s-dot active" data-s="0"></button>
             <button class="s-dot" data-s="1"></button>
             <button class="s-dot" data-s="2"></button>
             <button class="s-dot" data-s="3"></button>
+            <button class="s-dot" data-s="4"></button>
           </div>
-          <button class="slider-arrow next" id="sliderNext" aria-label="Formule suivante">&#8594;</button>
         </div>
       </div>
 
@@ -1314,55 +757,96 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
         <div class="h-divider-line center"></div>
       </div>
 
-      <div class="avis-grid-3">
-        <!-- Wrapper fixe pour que le hover ne perde jamais le focus -->
-        <div class="avis-card-trigger reveal-on-scroll reveal-fade-up stagger-delay-1">
-          <div class="avis-card-single-spin">
-            <div class="ac-stars">★★★★★</div>
-            <p class="ac-quote">
-              « L'InfraBike est une vraie découverte. 30 minutes qui passent vite, une transpiration intense sans aucune douleur aux genoux, et une équipe chaleureuse. On se sent vraiment bien chez INFRASLIM. »
-            </p>
-            <div class="ac-author">
-              <div class="ac-avatar">SK</div>
-              <div>
-                <strong>Salma K.</strong>
-                <span>Agdal, Rabat · Membre régulier</span>
+      <div class="avis-slider-stage">
+        <button type="button" class="avis-nav-btn prev side-arrow" id="avisPrev" aria-label="Avis précédent">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 19l-7-7 7-7"/></svg>
+        </button>
+
+        <div class="avis-slider-track" id="avisTrack">
+          <div class="avis-card-trigger">
+            <div class="avis-card-single-spin">
+              <div class="ac-stars">★★★★★</div>
+              <p class="ac-quote">
+                « L'InfraBike est une vraie découverte. 30 minutes qui passent vite, une transpiration intense sans aucune douleur aux genoux, et une équipe chaleureuse. On se sent vraiment bien chez INFRASLIM. »
+              </p>
+              <div class="ac-author">
+                <div class="ac-avatar">SK</div>
+                <div>
+                  <strong>Salma K.</strong>
+                  <span>Agdal, Rabat · Membre régulier</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="avis-card-trigger">
+            <div class="avis-card-single-spin">
+              <div class="ac-stars">★★★★★</div>
+              <p class="ac-quote">
+                « Le diagnostic InBody avec Ghizlane m'a enfin permis de comprendre pourquoi mon poids stagnait. La cure de drainage lymphatique m'a complètement allégée. Cadre 100% féminin très rassurant. »
+              </p>
+              <div class="ac-author">
+                <div class="ac-avatar">NB</div>
+                <div>
+                  <strong>Nadia B.</strong>
+                  <span>Souissi, Rabat · Bilan InBody</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="avis-card-trigger">
+            <div class="avis-card-single-spin">
+              <div class="ac-stars">★★★★★</div>
+              <p class="ac-quote">
+                « Hydrafacial fait avant un événement : résultat impeccable, peau lumineuse et pores resserrés sans la moindre rougeur. Tout est propre, soigné et très professionnel. »
+              </p>
+              <div class="ac-author">
+                <div class="ac-avatar">MT</div>
+                <div>
+                  <strong>Meriem T.</strong>
+                  <span>Aviation, Rabat · Soins Visage</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="avis-card-trigger">
+            <div class="avis-card-single-spin">
+              <div class="ac-stars">★★★★★</div>
+              <p class="ac-quote">
+                « J'ai testé le pack VelaShape et madérothérapie après ma grossesse : ma silhouette s'est affinée dès la quatrième séance. L'intimité 100% femmes fait toute la différence. »
+              </p>
+              <div class="ac-author">
+                <div class="ac-avatar">KL</div>
+                <div>
+                  <strong>Kenza L.</strong>
+                  <span>Hay Riad, Rabat · Cure Minceur</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="avis-card-trigger">
+            <div class="avis-card-single-spin">
+              <div class="ac-stars">★★★★★</div>
+              <p class="ac-quote">
+                « Le Hammam Royal après ma séance de tapis infrarouge est devenu mon rituel du samedi. Accueil aux petits soins, hygiène irréprochable et parking juste à côté. »
+              </p>
+              <div class="ac-author">
+                <div class="ac-avatar">IR</div>
+                <div>
+                  <strong>Imane R.</strong>
+                  <span>Agdal, Rabat · Hammam & Sport</span>
+                </div>
               </div>
             </div>
           </div>
         </div>
 
-        <div class="avis-card-trigger reveal-on-scroll reveal-fade-up stagger-delay-2">
-          <div class="avis-card-single-spin">
-            <div class="ac-stars">★★★★★</div>
-            <p class="ac-quote">
-              « Le diagnostic InBody avec Ghizlane m'a enfin permis de comprendre pourquoi mon poids stagnait. La cure de drainage lymphatique m'a complètement allégée. Cadre 100% féminin très rassurant. »
-            </p>
-            <div class="ac-author">
-              <div class="ac-avatar">NB</div>
-              <div>
-                <strong>Nadia B.</strong>
-                <span>Souissi, Rabat · Bilan InBody</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="avis-card-trigger reveal-on-scroll reveal-fade-up stagger-delay-3">
-          <div class="avis-card-single-spin">
-            <div class="ac-stars">★★★★★</div>
-            <p class="ac-quote">
-              « Hydrafacial fait avant un événement : résultat impeccable, peau lumineuse et pores resserrés sans la moindre rougeur. Tout est propre, soigné et très professionnel. »
-            </p>
-            <div class="ac-author">
-              <div class="ac-avatar">MT</div>
-              <div>
-                <strong>Meriem T.</strong>
-                <span>Aviation, Rabat · Soins Visage</span>
-              </div>
-            </div>
-          </div>
-        </div>
+        <button type="button" class="avis-nav-btn next side-arrow" id="avisNext" aria-label="Avis suivant">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
       </div>
     </div>
     </section>
@@ -1518,16 +1002,6 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
           <div class="pc-info-cards">
             <div class="pc-info-row">
               <div class="pc-info-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              </div>
-              <div class="pc-info-text">
-                <strong>Adresse</strong>
-                <span>43 Rue Oum Rabiâ, Appt. N°2, Agdal, Rabat.<br />Parking Kaïs surveillé à 3 minutes à pied.</span>
-              </div>
-            </div>
-
-            <div class="pc-info-row">
-              <div class="pc-info-icon">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
               </div>
               <div class="pc-info-text">
@@ -1535,24 +1009,26 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
                 <span>Du lundi au samedi, de 08h00 à 20h00.<br />Uniquement sur rendez-vous. Fermé le dimanche.</span>
               </div>
             </div>
-
-            <div class="pc-info-row">
-              <div class="pc-info-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-              </div>
-              <div class="pc-info-text">
-                <strong>Ligne directe WhatsApp</strong>
-                <a href={waBase} target="_blank" rel="noopener">06 15 10 98 98 (Réponse rapide)</a>
-              </div>
-            </div>
           </div>
 
-          <!-- Google Maps élégamment encadrée -->
+          <!-- Google Maps élégamment encadrée + Repère Parking Kaïs -->
           <div class="pc-map-wrapper">
+            <a
+              href="https://www.google.com/maps/dir/Parking+Kais,+Agdal,+Rabat/43+Rue+Oum+Rabia,+Rabat/"
+              target="_blank"
+              rel="noopener"
+              class="home-parking-pin"
+              title="Voir l'itinéraire depuis le Parking Kaïs (240m)"
+            >
+              <svg class="hpp-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7"/>
+              </svg>
+              <span><strong>Parking Kaïs à 240m</strong> · Voir l'itinéraire</span>
+            </a>
             <iframe
-              src="https://maps.google.com/maps?q=INFRASLIM+43+Rue+Oum+Rabia+Agdal+Rabat+Maroc&t=&z=17&ie=UTF8&iwloc=B&output=embed"
+              src="https://maps.google.com/maps?q=INFRASLIM+43+Rue+Oum+Rabia+Agdal+Rabat+Maroc&t=&z=16&ie=UTF8&iwloc=B&output=embed"
               width="100%"
-              height="280"
+              height="390"
               style="border:0;"
               loading="lazy"
               referrerpolicy="no-referrer-when-downgrade"
@@ -1615,17 +1091,17 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
 
 <style>
   :root {
-    --red: #BB2026;
-    --red-dark: #8f1a1f;
+    --red: #bb2026;
+    --red-dark: #99181d;
     --mauve: #AF84AC;
-    --mauve-deep: #4A284B;
+    --mauve-deep: #AF84AC;
     --mauve-light: #F7F3F7;
     --cream: #FAF7FA;
     --gold: #D4AF37;
     --text-dark: #2D2D2D;
     --muted: #6B636B;
-    --border: rgba(175, 132, 172, 0.22);
-    --shadow-luxury: 0 16px 45px rgba(51, 21, 53, 0.08);
+    --border: rgba(175, 132, 172, 0.25);
+    --shadow-luxury: 0 6px 20px rgba(175, 132, 172, 0.14);
   }
 
   .container-hrbana {
@@ -1672,7 +1148,7 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
   }
   .section-header-centered {
     text-align: center;
-    margin-bottom: 3.5rem;
+    margin-bottom: 1.8rem;
   }
   .section-header-centered .section-sub-desc { margin-left: auto; margin-right: auto; }
   .text-center { text-align: center; }
@@ -1792,17 +1268,15 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
     width: 52px;
     height: 52px;
     border-radius: 50%;
-    background: rgba(46, 17, 47, 0.7);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1.5px solid rgba(255, 255, 255, 0.4);
+    background: transparent;
+    border: 1.5px solid rgba(255, 255, 255, 0.55);
     color: #FFFFFF;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer !important;
     pointer-events: auto !important;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    box-shadow: none;
     transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   }
   .hero-side-arrow:active {
@@ -1817,10 +1291,10 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
   .hero-side-arrow.prev { left: clamp(1.5rem, 3.5vw, 3.5rem) !important; }
   .hero-side-arrow.next { right: clamp(2.8rem, 5vw, 4.5rem) !important; }
   .hero-side-arrow:hover {
-    background: var(--red);
-    border-color: var(--red);
+    background: rgba(255, 255, 255, 0.18);
+    border-color: #FFFFFF;
     transform: translateY(-50%) scale(1.08);
-    box-shadow: 0 10px 28px rgba(187, 32, 38, 0.45);
+    box-shadow: none;
   }
 
   .h-slide {
@@ -1869,7 +1343,7 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
   .h-slide-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(135deg, rgba(46, 17, 47, 0.88) 0%, rgba(20, 5, 22, 0.82) 100%);
+    background: linear-gradient(135deg, rgba(46, 17, 47, 0.42) 0%, rgba(20, 5, 22, 0.35) 100%);
   }
   .h-slide-container {
     position: relative;
@@ -1880,10 +1354,12 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
     padding: 0 5.2rem;
   }
   @media (max-width: 768px) {
-    .h-slide-container { padding: 0 1.5rem; }
+    .h-slide-container { padding: 0 3.2rem; }
   }
   .h-slide-inner {
-    max-width: 860px;
+    max-width: 980px;
+    margin: 0 auto;
+    text-align: center;
   }
   .h-eyebrow-pill {
     display: inline-flex;
@@ -1915,11 +1391,12 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
   }
   .h-title {
     font-family: 'Josefin Sans', sans-serif;
-    font-size: clamp(2.1rem, 4.2vw, 3.6rem);
+    font-size: clamp(2.1rem, 3.8vw, 3.35rem);
     font-weight: 700;
-    line-height: 1.16;
+    line-height: 1.18;
     color: #FFFFFF;
-    margin-bottom: 1.2rem;
+    max-width: 900px;
+    margin: 0 auto 1.15rem;
   }
   .h-title em {
     font-style: italic;
@@ -1928,17 +1405,22 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
     padding-bottom: 2px;
   }
   .h-description {
-    font-size: 1.2rem;
+    font-size: clamp(0.98rem, 1.3vw, 1.1rem);
     color: rgba(255, 255, 255, 0.94);
-    line-height: 1.8;
-    margin-bottom: 2.2rem;
+    line-height: 1.65;
+    max-width: 780px;
+    margin: 0 auto 2.1rem;
     font-weight: 300;
+  }
+  @media (max-width: 768px) {
+    .desktop-br { display: none; }
   }
   .h-cta-group {
     display: flex;
+    justify-content: center;
     gap: 1.25rem;
     flex-wrap: wrap;
-    margin-bottom: 2.8rem;
+    margin-bottom: 1.5rem;
   }
   .btn-hrbana-primary {
     display: inline-flex;
@@ -2114,6 +1596,13 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
     display: none;
     align-items: center;
     gap: 0.55rem;
+  }
+  .h-mobile-dots.h-dots-always {
+    display: flex;
+    margin: 0 auto;
+  }
+  .hero-bottom-bar.hero-bottom-minimal {
+    justify-content: center;
   }
   .hm-dot {
     width: 10px;
@@ -2316,9 +1805,9 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
   .r-txt strong { display: block; font-size: 0.95rem; color: var(--text-dark); margin-bottom: 0.15rem; }
   .r-txt span { font-size: 0.8rem; color: var(--muted); }
 
-  /* 3. SECTION "LE CENTRE" (EXACTEMENT CONFORME AU WIREFRAME / MODÈLE REÇU) */
+  /* 3. SECTION "LE CENTRE" */
   .section-centre-model {
-    padding: 7.5rem 0;
+    padding: 4.2rem 0;
     background: #FFFFFF;
   }
   .centre-model-grid {
@@ -2460,17 +1949,17 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
     box-shadow: 0 10px 25px rgba(187, 32, 38, 0.25);
   }
 
-  /* 4. SECTION OBJECTIFS (SLIDER HORIZONTAL FLUIDE + BOUTONS PROPRES) */
+  /* 4. SECTION OBJECTIFS (SLIDER HORIZONTAL FLUIDE + FLÈCHES SUR LES CÔTÉS) */
   .section-objectives-slider {
-    padding: 7.5rem 0;
+    padding: 4rem 0;
     background: var(--cream);
     position: relative;
   }
-  .obj-slider-nav-wrap {
+  .obj-slider-stage {
+    position: relative;
     display: flex;
-    justify-content: flex-end;
-    gap: 0.85rem;
-    margin-bottom: 1.5rem;
+    align-items: center;
+    gap: 1rem;
   }
   .obj-nav-btn {
     width: 46px; height: 46px;
@@ -2482,43 +1971,57 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
     justify-content: center;
     color: var(--text-dark);
     cursor: pointer;
+    flex-shrink: 0;
+    z-index: 5;
     transition: all 0.25s;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
   }
   .obj-nav-btn svg { width: 20px; height: 20px; }
   .obj-nav-btn:hover {
     background: var(--red);
     color: #FFFFFF;
     border-color: var(--red);
-    transform: translateY(-2px);
+    transform: scale(1.06);
   }
   .objectives-track-slider {
+    flex: 1;
+    min-width: 0;
     display: flex;
-    gap: 2rem;
+    gap: 1.5rem;
     overflow-x: auto;
     scroll-behavior: smooth;
     scroll-snap-type: x mandatory;
-    padding: 1.2rem 0.5rem;
+    padding: 0.75rem 0.25rem 1.75rem;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
   }
   .objectives-track-slider::-webkit-scrollbar { display: none; }
   .obj-slide-card {
-    flex: 0 0 350px;
+    flex: 0 0 calc(33.333% - 1rem);
+    min-width: 280px;
+    box-sizing: border-box;
     scroll-snap-align: start;
     background: #FFFFFF;
     border: 1px solid var(--border);
     border-radius: 18px;
-    padding: 2.4rem;
-    box-shadow: var(--shadow-luxury);
+    padding: 2rem;
+    box-shadow: 0 4px 16px rgba(175, 132, 172, 0.12);
     display: flex;
     flex-direction: column;
-    transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  @media (max-width: 1024px) {
+    .obj-slide-card { flex: 0 0 calc(50% - 0.75rem); }
+  }
+  @media (max-width: 680px) {
+    .objectives-track-slider { padding: 0.75rem 4px 1.25rem; gap: 1rem; scroll-padding: 4px; }
+    .obj-slide-card { flex: 0 0 calc(100% - 8px); min-width: 0; scroll-snap-align: center; padding: 1.5rem; }
+    .ofc-pills { flex-wrap: wrap; }
   }
   .obj-slide-card:hover {
-    transform: translateY(-8px);
+    transform: translateY(-4px);
     border-color: var(--red);
-    box-shadow: 0 20px 50px rgba(187, 32, 38, 0.14);
+    box-shadow: 0 10px 24px rgba(187, 32, 38, 0.12);
   }
   .ofc-top {
     display: flex;
@@ -2556,30 +2059,44 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
     flex: 1;
   }
   .ofc-solution-box {
-    background: #FAF7FA;
-    border-radius: 10px;
-    padding: 1.1rem;
-    margin-bottom: 1.6rem;
-    border: 1px dashed rgba(175, 132, 172, 0.35);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 0.5rem;
+    min-height: 66px;
+    margin-bottom: 1.5rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid rgba(175, 132, 172, 0.22);
   }
   .ofc-sol-label {
-    font-size: 0.72rem;
+    font-size: 0.7rem;
     font-weight: 700;
     text-transform: uppercase;
-    color: var(--mauve-deep);
+    letter-spacing: 0.1em;
+    color: var(--mauve);
     display: block;
-    margin-bottom: 0.4rem;
   }
   .ofc-pills {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
+    flex-wrap: nowrap;
+    gap: 0.35rem;
   }
   .sol-link {
-    font-size: 0.85rem;
+    font-size: 0.72rem;
     font-weight: 600;
     color: var(--red);
-    text-decoration: underline;
+    background: rgba(175, 132, 172, 0.12);
+    border: 1px solid rgba(175, 132, 172, 0.3);
+    padding: 0.28rem 0.68rem;
+    border-radius: 50px;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+  }
+  .sol-link:hover {
+    background: var(--red);
+    color: #FFFFFF;
+    border-color: var(--red);
   }
 
   /* BOUTON D'ACTION CARTE OBJECTIF */
@@ -2623,17 +2140,118 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
   }
   .o-dot.active { background: var(--red); transform: scale(1.3); }
 
-  /* 5. SERVICES FICHES MASTER (ZERO EMOJIS + VRAIS BOUTONS) */
-  .section-services-master {
-    padding: 7.5rem 0;
+  /* 5. NOS SERVICES : 5 CATÉGORIES (MÊME DESIGN QUE LE CENTRE) */
+  .univers-section {
+    padding: 4rem 0;
     background: #FFFFFF;
+  }
+  .univers-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1.2rem;
+    margin-top: 2.5rem;
+  }
+  .univers-card {
+    aspect-ratio: 3/4.3;
+    border-radius: 14px;
+    overflow: hidden;
+    position: relative;
+    text-decoration: none;
+    box-shadow: 0 10px 30px rgba(175, 132, 172, 0.16);
+    transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.4s;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 1.5rem 1.1rem;
+  }
+  .univers-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(187, 32, 38, 0.22);
+  }
+  .uc-bg-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s cubic-bezier(0.25, 1, 0.5, 1);
+    z-index: 1;
+  }
+  .univers-card:hover .uc-bg-img { transform: scale(1.08); }
+  .uc-gradient {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(51,21,53,0.1) 0%, rgba(51,21,53,0.5) 50%, rgba(51,21,53,0.92) 100%);
+    z-index: 2;
+    transition: background 0.3s ease;
+  }
+  .univers-card:hover .uc-gradient {
+    background: linear-gradient(180deg, rgba(51,21,53,0.1) 0%, rgba(51,21,53,0.4) 40%, rgba(187,32,38,0.92) 100%);
+  }
+  .uc-content { position: relative; z-index: 3; text-align: left; color: #FFFFFF; }
+  .uc-cat { font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.85); display: block; margin-bottom: 0.4rem; font-weight: 600; }
+  .uc-title { font-family: 'Josefin Sans', sans-serif; font-size: 1.15rem; font-weight: 600; line-height: 1.25; color: #FFFFFF; margin-bottom: 0.6rem; }
+  .uc-arrow { font-size: 0.78rem; font-weight: 600; color: #FFFFFF; opacity: 0; transform: translateX(-6px); transition: all 0.3s ease; display: inline-block; }
+  .univers-card:hover .uc-arrow { opacity: 1; transform: translateX(0); }
+
+  @media (max-width: 1100px) {
+    .univers-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-width: 680px) {
+    .univers-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 440px) {
+    .univers-grid { grid-template-columns: 1fr; }
+    .univers-card { aspect-ratio: 16/10; }
+  }
+
+  /* 6. 1 300 CALORIES (MÊME DESIGN QUE LE CENTRE) */
+  .tech-strip {
+    position: relative;
+    color: #FFFFFF;
+    padding: 5.5rem 2rem;
+    overflow: hidden;
+  }
+  .tech-bg-wrap { position: absolute; inset: 0; z-index: 1; }
+  .tech-bg-img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.75); }
+  .tech-gradient-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(175, 132, 172, 0.9) 0%, rgba(187, 32, 38, 0.88) 100%);
+  }
+  .tech-strip-inner { max-width: 900px; margin: 0 auto; position: relative; z-index: 2; text-align: center; }
+  .tech-strip h2 { font-family: 'Josefin Sans', sans-serif; font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 700; margin-bottom: 1.25rem; color: #FFFFFF; }
+  .tech-strip p { font-size: 1rem; line-height: 1.85; color: rgba(255,255,255,0.95); margin: 0 auto 2.5rem; max-width: 780px; }
+  .tech-stats-row { display: flex; justify-content: center; gap: 3.5rem; margin-bottom: 2.8rem; flex-wrap: wrap; }
+  .ts-num { font-family: 'Josefin Sans', sans-serif; font-size: 2.2rem; font-weight: 700; color: #FFFFFF; line-height: 1; margin-bottom: 0.35rem; }
+  .ts-lbl { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.85); }
+  .btn-tech-outline {
+    display: inline-block;
+    border: 2px solid #FFFFFF;
+    color: #FFFFFF;
+    padding: 0.95rem 2.2rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 700;
+    border-radius: 30px;
+    transition: all 0.3s;
+    text-decoration: none;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(4px);
+  }
+  .btn-tech-outline:hover {
+    background: #FFFFFF;
+    color: var(--red);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
   }
   .poles-tabs-bar {
     display: flex;
     justify-content: center;
     gap: 0.85rem;
     flex-wrap: wrap;
-    margin-bottom: 3.5rem;
+    margin-bottom: 2rem;
   }
   .pole-tab {
     display: inline-flex;
@@ -2726,33 +2344,14 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
   /* 5. NOS SERVICES : SLIDERS INTERACTIFS PAR PÔLE */
   .services-slider-container {
     position: relative;
-    margin-top: 1.5rem;
-  }
-  .services-slider-nav-bar {
+    margin-top: 1rem;
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    margin-bottom: 1.5rem;
-    padding: 0.75rem 1rem;
-    background: linear-gradient(135deg, #FAF7FA 0%, #F5EEF5 100%);
-    border: 1px solid rgba(175, 132, 172, 0.2);
-    border-radius: 12px;
-  }
-  .ssn-hint {
-    font-size: 0.72rem;
-    font-weight: 700;
-    color: var(--mauve-deep);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    opacity: 0.8;
-  }
-  .ssn-btns {
-    display: flex;
-    gap: 0.6rem;
+    gap: 1rem;
   }
   .sf-nav-btn {
-    width: 42px;
-    height: 42px;
+    width: 44px;
+    height: 44px;
     border-radius: 50%;
     background: #FFFFFF;
     border: 1.5px solid rgba(187, 32, 38, 0.3);
@@ -2764,23 +2363,26 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
     box-shadow: 0 3px 12px rgba(51, 21, 53, 0.1);
     transition: all 0.25s ease;
     flex-shrink: 0;
+    z-index: 5;
   }
   .sf-nav-btn:hover {
     background: var(--red);
     color: #FFFFFF;
     border-color: var(--red);
-    transform: scale(1.1);
+    transform: scale(1.08);
     box-shadow: 0 8px 22px rgba(187, 32, 38, 0.35);
   }
-  .sf-nav-btn svg { width: 17px; height: 17px; }
+  .sf-nav-btn svg { width: 18px; height: 18px; }
 
   .services-fiches-slider {
+    flex: 1;
+    min-width: 0;
     display: flex;
     gap: 1.8rem;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     scroll-behavior: smooth;
-    padding: 0.75rem 0.5rem 1.5rem;
+    padding: 0.75rem 0.25rem 1.25rem;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
     cursor: grab;
@@ -2790,17 +2392,20 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
 
   .service-fiche {
     flex: 0 0 calc(33.333% - 1.2rem);
-    min-width: 310px;
+    min-width: 280px;
     max-width: 400px;
     scroll-snap-align: start;
     background: #FFFFFF;
     border: 1px solid var(--border);
     border-radius: 18px;
     overflow: hidden;
-    box-shadow: var(--shadow-luxury);
+    box-shadow: 0 4px 16px rgba(175, 132, 172, 0.12);
     display: flex;
     flex-direction: column;
-    transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
   }
   @media (max-width: 1100px) {
     .service-fiche {
@@ -2911,14 +2516,17 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
   }
   .sf-button-link:hover svg { transform: translateX(4px); }
 
-  /* 6. 1 300 CALORIES SECTION (FULL-WIDTH SANS CADRE · ZERO EMOJIS) */
+  /* 6. 1 300 CALORIES SECTION */
   .section-calories-fullwidth {
+    position: relative;
+    overflow: hidden;
     width: 100%;
-    background: linear-gradient(135deg, #2D0F2E 0%, #150516 100%);
-    padding: 7.5rem 2rem;
+    padding: 4.5rem 2rem;
     color: #FFFFFF;
   }
   .calories-inner-wrapper {
+    position: relative;
+    z-index: 2;
     max-width: 1240px;
     margin: 0 auto;
     display: grid;
@@ -3020,10 +2628,23 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
     transform: translateY(-2px);
   }
   .btn-ccb-ghost {
-    color: #FFFFFF;
-    font-size: 0.9rem;
-    font-weight: 600;
-    text-decoration: underline;
+    display: inline-block;
+    background: #AF84AC;
+    color: #FFFFFF !important;
+    padding: 1.05rem 2.2rem;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    box-shadow: 0 8px 22px rgba(175, 132, 172, 0.35);
+    transition: all 0.3s ease;
+  }
+  .btn-ccb-ghost:hover {
+    background: #966a93;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(175, 132, 172, 0.5);
   }
 
   /* Dial thermographique */
@@ -3074,95 +2695,104 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
   .dial-unit { font-size: 0.85rem; font-weight: 700; letter-spacing: 0.12em; color: #FFAEC9; }
   .dial-time { font-size: 0.72rem; color: rgba(255, 255, 255, 0.85); margin-top: 0.4rem; letter-spacing: 0.08em; }
 
-  /* 7. INBODY PROGRAM CARD (100% FEMME REELLE INFRASLIM + ANIMATIONS) */
+  /* 7. INBODY CALLOUT CARD (MÊME DESIGN COMPACT QUE LE CENTRE) */
   .section-inbody-program {
-    padding: 7.5rem 0;
+    padding: 3rem 0;
     background: #FFFFFF;
   }
-  .inbody-program-card {
+  .inbody-callout-card {
     background: #FFFFFF;
-    border: 1px solid var(--border);
-    border-radius: 24px;
-    overflow: hidden;
-    box-shadow: var(--shadow-luxury);
+    border-radius: 16px;
+    border: 1px solid rgba(175, 132, 172, 0.25);
+    box-shadow: 0 16px 45px rgba(51, 21, 53, 0.08);
     display: grid;
-    grid-template-columns: 0.95fr 1.2fr;
-  }
-  .ipc-visual-clean {
-    position: relative;
-    min-height: 480px;
+    grid-template-columns: 0.85fr 1.35fr;
     overflow: hidden;
-    background: #140715;
   }
-  .floating-inbody-img {
-    width: 100%; height: 100%;
-    object-fit: cover;
-    object-position: center;
-    animation: gentleBreathe 8s ease-in-out infinite alternate;
+  .inbody-card-photo {
+    position: relative;
+    min-height: 290px;
   }
-  @keyframes gentleBreathe {
-    from { transform: scale(1); }
-    to { transform: scale(1.05); }
-  }
-  .ipc-clean-overlay {
+  .inbody-card-photo img {
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(0,0,0,0.05) 0%, rgba(20, 5, 22, 0.55) 100%);
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
   }
-  .ipc-floating-badge {
+  .ic-photo-badge {
     position: absolute;
-    bottom: 24px; left: 24px;
-    background: rgba(51, 21, 53, 0.92);
-    backdrop-filter: blur(8px);
+    bottom: 16px;
+    left: 16px;
+    background: rgba(51, 21, 53, 0.85);
+    backdrop-filter: blur(6px);
     color: #FFFFFF;
-    font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    padding: 0.5rem 1.2rem;
-    border-radius: 30px;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
-  }
-  .ipc-star { color: #FFAEC9; }
-  .ipc-seal-gold {
-    position: absolute;
-    top: 24px; right: 24px;
-    background: var(--red);
-    color: #FFFFFF;
-    font-size: 0.75rem;
-    font-weight: 700;
+    font-size: 0.72rem;
     letter-spacing: 0.1em;
-    padding: 0.45rem 1.1rem;
-    border-radius: 30px;
-    box-shadow: 0 4px 20px rgba(187, 32, 38, 0.4);
+    text-transform: uppercase;
+    padding: 0.4rem 0.9rem;
+    border-radius: 20px;
+    font-weight: 600;
   }
-  .ipc-body {
-    padding: 4.5rem;
+  .inbody-card-content {
+    padding: 2.2rem 2.6rem;
     display: flex;
     flex-direction: column;
     justify-content: center;
   }
-  .ipc-title {
+  .inbody-badge {
+    display: inline-block;
+    align-self: flex-start;
+    background: var(--red);
+    color: #FFFFFF;
+    padding: 0.28rem 0.8rem;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border-radius: 4px;
+    margin-bottom: 0.8rem;
+  }
+  .inbody-title {
     font-family: 'Josefin Sans', sans-serif;
-    font-size: 2.2rem;
-    color: var(--text-dark);
-    margin-bottom: 0.75rem;
+    font-size: 1.65rem;
+    color: #2D2D2D;
+    font-weight: 700;
+    margin-bottom: 0.55rem;
     line-height: 1.25;
   }
-  .ipc-title em { font-style: italic; color: var(--red); }
-  .ipc-lead {
-    font-size: 1.15rem;
+  .inbody-lead {
+    font-size: 0.96rem;
     font-weight: 600;
-    color: var(--text-dark);
-    margin-bottom: 0.75rem;
+    color: #2D2D2D;
+    margin-bottom: 0.5rem;
+    line-height: 1.45;
   }
-  .ipc-text {
-    font-size: 0.98rem;
-    color: var(--muted);
-    line-height: 1.85;
-    margin-bottom: 2.4rem;
+  .inbody-desc {
+    font-size: 0.9rem;
+    color: #555555;
+    line-height: 1.65;
+    margin-bottom: 1.35rem;
+  }
+  .btn-inbody-rdv {
+    align-self: flex-start;
+    background: var(--red);
+    color: #FFFFFF !important;
+    padding: 0.95rem 2.2rem;
+    border-radius: 30px;
+    font-size: 0.82rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 700;
+    transition: all 0.3s;
+    text-decoration: none;
+    box-shadow: 0 8px 20px rgba(187, 32, 38, 0.25);
+  }
+  .btn-inbody-rdv:hover {
+    background: var(--red-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 25px rgba(187, 32, 38, 0.35);
   }
   .ipc-steps-list {
     display: grid;
@@ -3220,37 +2850,54 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
 
   /* 8. TARIFS SLIDER */
   .section-tarifs-slider {
-    padding: 7.5rem 0;
+    padding: 4rem 0;
     background: var(--cream);
   }
   .tarifs-slider-container {
-    margin-bottom: 3.5rem;
+    margin-bottom: 2rem;
     position: relative;
   }
-  .tarifs-cards-slider {
+  .tarifs-slider-stage {
+    position: relative;
     display: flex;
-    gap: 2rem;
+    align-items: center;
+    gap: 1rem;
+  }
+  .tarifs-cards-slider {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    gap: 1.5rem;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     scroll-behavior: smooth;
-    padding: 1.5rem 0.5rem;
+    padding: 1.5rem 0.25rem;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
   }
   .tarifs-cards-slider::-webkit-scrollbar { display: none; }
   .t-slide-card {
-    flex: 0 0 320px;
+    flex: 0 0 calc(33.333% - 1rem);
+    min-width: 270px;
+    box-sizing: border-box;
     scroll-snap-align: start;
     background: #FFFFFF;
     border: 1px solid var(--border);
     border-radius: 18px;
-    padding: 2.8rem 2rem;
-    box-shadow: var(--shadow-luxury);
+    padding: 2.4rem 1.75rem;
+    box-shadow: 0 4px 16px rgba(175, 132, 172, 0.12);
     text-align: center;
     display: flex;
     flex-direction: column;
     position: relative;
     transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+  }
+  @media (max-width: 1024px) {
+    .t-slide-card { flex: 0 0 calc(50% - 0.75rem); }
+  }
+  @media (max-width: 680px) {
+    .tarifs-cards-slider { padding: 1.25rem 4px; gap: 1rem; scroll-padding: 4px; }
+    .t-slide-card { flex: 0 0 calc(100% - 8px); min-width: 0; scroll-snap-align: center; padding: 2rem 1.4rem; }
   }
   .t-slide-card:hover {
     transform: translateY(-8px);
@@ -3332,21 +2979,28 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
     justify-content: center;
     align-items: center;
     gap: 1.5rem;
-    margin-top: 2rem;
+    margin-top: 1.25rem;
   }
   .slider-arrow {
     width: 46px; height: 46px;
     border-radius: 50%;
     background: #FFFFFF;
-    border: 1px solid var(--border);
+    border: 1.5px solid var(--border);
     cursor: pointer;
     font-size: 1.2rem;
     display: flex;
     align-items: center;
     justify-content: center;
+    flex-shrink: 0;
+    z-index: 5;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
     transition: all 0.25s;
   }
   .slider-arrow:hover { background: var(--red); color: #FFFFFF; border-color: var(--red); }
+  .tarifs-cta-center {
+    text-align: center;
+    margin-top: 1rem;
+  }
   .slider-dots-group { display: flex; gap: 0.6rem; }
   .s-dot {
     width: 10px; height: 10px;
@@ -3358,19 +3012,67 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
   }
   .s-dot.active { background: var(--red); transform: scale(1.3); }
 
-  /* 9. AVIS DE NOS CLIENTES (EXACTEMENT UNE SEULE ROTATION PROPRE) */
+  /* 9. AVIS DE NOS CLIENTES (SLIDER FLUIDE) */
   .section-avis-clientes {
-    padding: 7.5rem 0;
+    padding: 4rem 0;
     background: #FFFFFF;
   }
-  .avis-grid-3 {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2.2rem;
+  .avis-slider-stage {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
   }
+  .avis-nav-btn {
+    width: 46px; height: 46px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    border: 1.5px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-dark);
+    cursor: pointer;
+    flex-shrink: 0;
+    z-index: 5;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    transition: all 0.25s;
+  }
+  .avis-nav-btn svg { width: 20px; height: 20px; }
+  .avis-nav-btn:hover {
+    background: var(--red);
+    color: #FFFFFF;
+    border-color: var(--red);
+    transform: scale(1.06);
+  }
+  .avis-slider-track {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    gap: 1.8rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    padding: 0.75rem 0.25rem;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .avis-slider-track::-webkit-scrollbar { display: none; }
   .avis-card-trigger {
+    flex: 0 0 calc(33.333% - 1.2rem);
+    min-width: 290px;
+    scroll-snap-align: start;
     perspective: 1200px;
-    height: 100%;
+  }
+  @media (max-width: 1024px) {
+    .avis-card-trigger { flex: 0 0 calc(50% - 0.9rem); }
+  }
+  @media (max-width: 680px) {
+    .avis-slider-track { padding: 0.75rem 4px; gap: 1rem; scroll-padding: 4px; }
+    .avis-card-trigger { flex: 0 0 calc(100% - 8px); min-width: 0; scroll-snap-align: center; }
+    .avis-card-single-spin { padding: 1.75rem 1.35rem; box-sizing: border-box; }
+    .obj-slider-stage, .services-slider-container, .tarifs-slider-stage, .avis-slider-stage { gap: 0.4rem; }
+    .obj-nav-btn, .sf-nav-btn, .slider-arrow, .avis-nav-btn { width: 34px; height: 34px; }
   }
   .avis-card-single-spin {
     background: #FAF7FA;
@@ -3423,7 +3125,7 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
 
   /* 10. FAQ ANIMÉE ET ULTRA-FLUIDE */
   .section-faq-home {
-    padding: 7.5rem 0;
+    padding: 4rem 0;
     background: var(--cream);
   }
   .faq-accordion-custom {
@@ -3520,7 +3222,7 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
 
   /* 11. BLOG (AVEC VRAIS BOUTONS) */
   .section-blog-home {
-    padding: 7.5rem 0;
+    padding: 4rem 0;
     background: #FFFFFF;
   }
   .blog-articles-grid-3 {
@@ -3608,7 +3310,7 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
 
   /* 12. LOCALISATION PRESTIGE & CONCIERGE AVEC FORMULAIRE STICKY */
   .section-location-prestige {
-    padding: 7.5rem 0;
+    padding: 4rem 0;
     background: #FAF7FA;
     border-top: 1px solid var(--border);
     position: relative;
@@ -3670,10 +3372,40 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
   .pc-info-text span, .pc-info-text a { font-size: 0.88rem; color: var(--muted); line-height: 1.55; text-decoration: none; }
   .pc-info-text a { color: var(--red); font-weight: 600; }
   .pc-map-wrapper {
+    position: relative;
+    z-index: 1;
+    isolation: isolate;
     border-radius: 18px;
     overflow: hidden;
     border: 1px solid var(--border);
     box-shadow: 0 10px 35px rgba(0,0,0,0.06);
+  }
+  .home-parking-pin {
+    position: absolute;
+    bottom: 14px;
+    left: 14px;
+    z-index: 5;
+    background: #bb2026;
+    color: #FFFFFF !important;
+    padding: 0.55rem 1rem;
+    border-radius: 50px;
+    font-size: 0.78rem;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    border: 2px solid #FFFFFF;
+    box-shadow: 0 6px 20px rgba(187, 32, 38, 0.45);
+    transition: transform 0.2s ease, background-color 0.2s ease;
+  }
+  .home-parking-pin:hover {
+    background: #99181d;
+    transform: translateY(-2px);
+  }
+  .hpp-arrow {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
   }
 
   .concierge-booking-card {
@@ -3722,10 +3454,16 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
     border-radius: 10px;
     border: 1px solid rgba(175, 132, 172, 0.32);
     background: #FFFFFF;
+    font-family: 'Poppins', sans-serif;
     font-size: 0.92rem;
     color: var(--text-dark);
     outline: none;
     transition: all 0.25s;
+  }
+  .input-group input::placeholder, .input-group textarea::placeholder {
+    font-family: 'Poppins', sans-serif;
+    color: #8C828C;
+    opacity: 1;
   }
   .input-group input:focus, .input-group select:focus, .input-group textarea:focus {
     border-color: var(--red);
@@ -3838,8 +3576,8 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
     .reassurance-grid { grid-template-columns: repeat(2, 1fr); }
     .centre-model-grid { grid-template-columns: 1fr; gap: 3.5rem; }
     .calories-inner-wrapper { grid-template-columns: 1fr; gap: 3.5rem; }
-    .inbody-program-card { grid-template-columns: 1fr; }
-    .ipc-body { padding: 3rem; }
+    .inbody-callout-card { grid-template-columns: 1fr; }
+    .inbody-card-photo { min-height: 240px; }
     .avis-grid-3 { grid-template-columns: 1fr; }
     .blog-articles-grid-3 { grid-template-columns: 1fr; }
     .prestige-contact-grid { grid-template-columns: 1fr; gap: 4rem; }
@@ -3858,10 +3596,18 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
     .form-grid-2 { grid-template-columns: 1fr; }
     .concierge-booking-card { padding: 2.2rem 1.5rem; }
     .h-slider-progress-group { display: none; }
-    .h-title { font-size: 2.3rem; }
+    .h-title { font-size: clamp(1.75rem, 6.2vw, 2.3rem); }
     .hero-floating-perks { display: none; }
-    .obj-slide-card { flex: 0 0 280px; }
-    .t-slide-card { flex: 0 0 280px; }
+    .hero-side-arrow { width: 38px; height: 38px; }
+    .hero-side-arrow.prev { left: 0.5rem !important; }
+    .hero-side-arrow.next { right: 0.5rem !important; }
+    .h-cta-group { flex-direction: column; align-items: stretch; max-width: 300px; margin: 0 auto 1.25rem; gap: 0.8rem; }
+    .btn-hrbana-primary, .btn-hrbana-glass { width: 100%; justify-content: center; text-align: center; box-sizing: border-box; padding: 0.95rem 1.4rem; font-size: 0.82rem; }
+    .ccb-actions { display: flex; flex-direction: column; align-items: stretch; max-width: 300px; margin-inline: auto; gap: 0.8rem; }
+    .ccb-actions > a { width: 100%; justify-content: center; text-align: center; box-sizing: border-box; }
+    .inbody-card-content { padding: 2rem 1.25rem; }
+    .btn-inbody-rdv { width: 100%; text-align: center; box-sizing: border-box; padding: 0.95rem 1.4rem; }
+    .slider-controls-row { gap: 0.85rem; }
   }
 </style>
 
@@ -4040,12 +3786,15 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
     dots.forEach(d => {
       d.addEventListener('click', () => {
         const idx = parseInt(d.getAttribute('data-index') || '0', 10);
-        track.scrollTo({ left: idx * getCardWidth(), behavior: 'smooth' });
+        const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+        const step = dots.length > 1 ? maxScroll / (dots.length - 1) : getCardWidth();
+        track.scrollTo({ left: idx * step, behavior: 'smooth' });
       });
     });
 
     track.addEventListener('scroll', () => {
-      const idx = Math.round(track.scrollLeft / getCardWidth());
+      const maxScroll = Math.max(1, track.scrollWidth - track.clientWidth);
+      const idx = Math.round((track.scrollLeft / maxScroll) * (dots.length - 1));
       dots.forEach((d, i) => d.classList.toggle('active', i === idx));
     }, { passive: true });
   })();
@@ -4141,14 +3890,38 @@ const waBase = settings.whatsapp || 'https://wa.me/212615109898';
     dots.forEach(d => {
       d.addEventListener('click', () => {
         const idx = parseInt(d.getAttribute('data-s') || '0', 10);
-        slider.scrollTo({ left: idx * getCardWidth(), behavior: 'smooth' });
+        const maxScroll = Math.max(0, slider.scrollWidth - slider.clientWidth);
+        const step = dots.length > 1 ? maxScroll / (dots.length - 1) : getCardWidth();
+        slider.scrollTo({ left: idx * step, behavior: 'smooth' });
       });
     });
 
     slider.addEventListener('scroll', () => {
-      const idx = Math.round(slider.scrollLeft / getCardWidth());
+      const maxScroll = Math.max(1, slider.scrollWidth - slider.clientWidth);
+      const idx = Math.round((slider.scrollLeft / maxScroll) * (dots.length - 1));
       dots.forEach((d, i) => d.classList.toggle('active', i === idx));
     }, { passive: true });
+  })();
+
+  // 4b. SLIDER AVIS CLIENTES
+  (function() {
+    const track = document.getElementById('avisTrack');
+    const prev = document.getElementById('avisPrev');
+    const next = document.getElementById('avisNext');
+    if (!track) return;
+
+    function getStep() {
+      const card = track?.querySelector('.avis-card-trigger') as HTMLElement;
+      return card ? card.offsetWidth + 28 : 340;
+    }
+
+    next?.addEventListener('click', () => {
+      track.scrollBy({ left: getStep(), behavior: 'smooth' });
+    });
+
+    prev?.addEventListener('click', () => {
+      track.scrollBy({ left: -getStep(), behavior: 'smooth' });
+    });
   })();
 
   // 5. ACCORDÉON FAQ ANIMÉ FLUIDE (AVEC OUVERTURE ET FERMETURE DOUCE)

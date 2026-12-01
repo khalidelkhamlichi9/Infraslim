@@ -36,9 +36,6 @@ const gridArticles = articlesWithCat.slice(1);
     <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1920&q=85" alt="Le Journal INFRASLIM Beauté et Bien-Être" class="hero-bg-photo" />
     <div class="hero-photo-overlay"></div>
     <div class="blog-hero-inner">
-      <div class="breadcrumb">
-        <a href="/">Accueil</a> &nbsp;/&nbsp; <span>Blog</span>
-      </div>
       <div class="hero-eyebrow">— CONSEILS · MINCEUR · BEAUTÉ · BIEN-ÊTRE</div>
       <h1 class="hero-title">Conseils minceur, beauté et bien-être à <em>Rabat</em></h1>
       <p class="hero-desc">Nos conseils pour comprendre les soins, choisir ce qui vous convient et prendre soin de vous entre deux séances.</p>
@@ -495,5 +492,10 @@ const gridArticles = articlesWithCat.slice(1);
     .featured-article-body {
       padding: 1.75rem;
     }
+  }
+  @media (max-width: 600px) {
+    .why-blog-section { padding: 3.5rem 1.15rem; }
+    .inbody-blog-cta { padding: 1.75rem 1.25rem; }
+    .inbody-cta-btn { width: 100%; justify-content: center; box-sizing: border-box; }
   }
 </style>

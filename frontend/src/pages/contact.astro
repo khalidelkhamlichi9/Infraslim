@@ -3,7 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import { getGlobalSettings } from '../lib/strapi';
 
 const settings = await getGlobalSettings();
-const waBase = `https://wa.me/${(settings.whatsapp || '212615109898').replace(/\D/g, '')}`;
+const waBase = 'https://wa.me/212615109898';
 ---
 
 <Layout title="Contact et accès, Agdal Rabat | INFRASLIM" description="Contactez INFRASLIM à Agdal, Rabat. WhatsApp, téléphone, formulaire. Du lundi au samedi, 08h00 à 20h00, sur rendez-vous." currentPath="/contact">
@@ -16,9 +16,6 @@ const waBase = `https://wa.me/${(settings.whatsapp || '212615109898').replace(/\
     <div class="hero-photo-overlay"></div>
     <div class="hero-bg-overlay"></div>
     <div class="contact-hero-inner">
-      <div class="breadcrumb">
-        <a href="/">Accueil</a> &nbsp;/&nbsp; Contact
-      </div>
       <div class="hero-eyebrow">— LUN–SAM 08H–20H · SUR RENDEZ-VOUS</div>
       <h1 class="hero-title">Centre INFRASLIM à <em>Agdal, Rabat</em></h1>
       <p class="hero-desc">Toutes nos prestations se font sur rendez-vous. Écrivez-nous sur WhatsApp au 06 15 10 98 98, nous vous proposons un créneau dans la journée.</p>
@@ -44,33 +41,6 @@ const waBase = `https://wa.me/${(settings.whatsapp || '212615109898').replace(/\
       <div class="marquee-item"><span>Réponse Rapide Garantie</span><span class="sep"></span></div>
     </div>
   </div>
-
-  <!-- ============================================================
-       BIENVENUE AU CENTRE AGDAL (VITRINE PHOTO)
-  ============================================================ -->
-  <section class="section" style="padding-bottom: 2rem;">
-    <div class="container">
-      <div class="welcome-lounge-card reveal">
-        <div class="wlc-photo">
-          <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&q=85" alt="Accueil & Lounge INFRASLIM Agdal" />
-          <div class="wlc-overlay"></div>
-          <div class="wlc-badge">
-            Espace d'Accueil Privatisé · Agdal Rabat
-          </div>
-        </div>
-        <div class="wlc-content">
-          <span class="section-label">— UN ACCUEIL SUR-MESURE</span>
-          <h2 class="wlc-title">Un havre de paix dédié aux femmes</h2>
-          <p class="wlc-desc">Dès que vous franchissez nos portes au 43 Rue Oum Rabiâ, vous pénétrez dans un environnement calme, lumineux et bienveillant. Notre salon d'accueil a été pensé pour vous offrir confort, tisanes bienfaisantes et écoute attentive avant vos soins.</p>
-          <div class="wlc-features">
-            <div class="wf-item">✓ Accueil chaleureux sans attente</div>
-            <div class="wf-item">✓ Parking public Kaïs à 2 min à pied</div>
-            <div class="wf-item">✓ Équipe féminine dévouée</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- ============================================================
        CARTES CONTACT (3 MODES)
@@ -116,7 +86,102 @@ const waBase = `https://wa.me/${(settings.whatsapp || '212615109898').replace(/\
   </section>
 
   <!-- ============================================================
-       HORAIRES & INFOS PRATIQUES (2 COLONNES)
+       FORMULAIRE DE CONTACT & GOOGLE MAPS CÔTE À CÔTE
+  ============================================================ -->
+  <section class="section" style="background:#FFFFFF;">
+    <div class="container">
+      <div class="contact-form-map-grid">
+        <!-- Colonne Gauche : Formulaire -->
+        <div class="in-form-card reveal">
+          <div class="find-us-eyebrow">— FORMULAIRE DE CONTACT PRIVILÉGIÉ —</div>
+          <h3>Transmettez-nous votre demande</h3>
+          <p class="in-form-sub">Laissez-nous vos coordonnées, notre équipe vous rappelle ou vous transmet toutes les informations nécessaires par WhatsApp.</p>
+          
+          <form id="pageContactForm">
+            <div class="in-form-row">
+              <div class="in-field">
+                <label for="pc-name">Nom et prénom *</label>
+                <input type="text" id="pc-name" name="name" placeholder="Votre nom et prénom" required />
+              </div>
+              <div class="in-field">
+                <label for="pc-phone">Numéro WhatsApp *</label>
+                <input type="tel" id="pc-phone" name="phone" placeholder="06 15 10 98 98" required />
+              </div>
+            </div>
+            <div class="in-field">
+              <label for="pc-email">Adresse e-mail (optionnelle)</label>
+              <input type="email" id="pc-email" name="email" placeholder="votre.email@domaine.com" />
+            </div>
+            <div class="in-form-row">
+              <div class="in-field">
+                <label for="pc-service">Pôle ou soin souhaité *</label>
+                <select id="pc-service" name="service" required>
+                  <option value="Diagnostic InBody offert">Diagnostic InBody offert (Gratuit)</option>
+                  <option value="Sport Nouvelle Génération">Sport Nouvelle Génération (InfraBike/Tapis)</option>
+                  <option value="Soins Amincissants">Soins Amincissants (VelaShape/Drainage)</option>
+                  <option value="Soins du Visage">Soins du Visage (Hydrafacial/Kobido)</option>
+                  <option value="Épilation & Laser">Épilation &amp; Laser Diode</option>
+                  <option value="Hammam Traditionnel">Hammam Traditionnel Marocain</option>
+                  <option value="Tarifs & Packs 10 séances">Renseignements Tarifs &amp; Packs 10 séances</option>
+                </select>
+              </div>
+              <div class="in-field">
+                <label for="pc-time">Créneau préféré</label>
+                <select id="pc-time" name="time">
+                  <option value="Peu importe">Peu importe</option>
+                  <option value="Matin (08h – 12h)">Matin (08h – 12h)</option>
+                  <option value="Après-midi (12h – 16h)">Après-midi (12h – 16h)</option>
+                  <option value="Fin de journée (16h – 20h)">Fin de journée (16h – 20h)</option>
+                </select>
+              </div>
+            </div>
+            <div class="in-field">
+              <label for="pc-msg">Message ou précision particulière</label>
+              <textarea id="pc-msg" name="message" rows="3" placeholder="Indiquez vos objectifs ou questions particulières..."></textarea>
+            </div>
+            <label class="in-checkbox">
+              <input type="checkbox" id="pc-consent" required checked />
+              <span>J'accepte d'être recontactée par l'équipe INFRASLIM au sujet de ma demande.</span>
+            </label>
+            <button type="submit" class="in-submit-btn">Envoyer ma demande par WhatsApp →</button>
+            <div class="in-form-feedback" id="pageFormFeedback"></div>
+          </form>
+        </div>
+
+        <!-- Colonne Droite : Carte Google Maps + Repère Parking Kaïs -->
+        <div class="contact-map-col reveal">
+          <div class="find-us-eyebrow">— SITUATION GÉOGRAPHIQUE —</div>
+          <h2 class="section-title" style="margin-bottom:1.25rem; font-size:1.85rem;">Centre INFRASLIM à Agdal, Rabat</h2>
+          <div class="in-map-frame map-with-parking-pin">
+            <a
+              href="https://www.google.com/maps/dir/Parking+Kais,+Agdal,+Rabat/43+Rue+Oum+Rabia,+Rabat/"
+              target="_blank"
+              rel="noopener"
+              class="parking-kais-pin"
+              title="Voir l'itinéraire depuis le Parking Kaïs à 240m"
+            >
+              <svg class="pkp-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7"/>
+              </svg>
+              <span class="pkp-text"><strong>Parking Kaïs à 240m</strong> (2 min à pied)</span>
+            </a>
+            <iframe
+              src="https://maps.google.com/maps?q=INFRASLIM+43+Rue+Oum+Rabia+Agdal+Rabat+Maroc&t=&z=16&ie=UTF8&iwloc=B&output=embed"
+              width="100%"
+              height="100%"
+              style="border:0;"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="Carte INFRASLIM Agdal Rabat">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       HORAIRES & INFOS PRATIQUES (EN BAS)
   ============================================================ -->
   <section class="section section-cream">
     <div class="container">
@@ -162,90 +227,6 @@ const waBase = `https://wa.me/${(settings.whatsapp || '212615109898').replace(/\
             <div class="ib-text"><strong>INFRASLIM est un centre exclusivement féminin.</strong> Votre sérénité, votre confort et l'excellence de vos soins sont nos priorités absolues.</div>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       FORMULAIRE DE CONTACT AVEC REDIRECTION WHATSAPP
-  ============================================================ -->
-  <section class="section" style="background:#FFFFFF;">
-    <div class="container" style="max-width:880px;">
-      <div class="in-form-card reveal">
-        <div class="find-us-eyebrow">— FORMULAIRE DE CONTACT PRIVILÉGIÉ —</div>
-        <h3>Transmettez-nous votre demande</h3>
-        <p class="in-form-sub">Laissez-nous vos coordonnées, notre équipe vous rappelle ou vous transmet toutes les informations nécessaires par WhatsApp.</p>
-        
-        <form id="pageContactForm">
-          <div class="in-form-row">
-            <div class="in-field">
-              <label for="pc-name">Nom et prénom *</label>
-              <input type="text" id="pc-name" name="name" placeholder="Votre nom et prénom" required />
-            </div>
-            <div class="in-field">
-              <label for="pc-phone">Numéro WhatsApp *</label>
-              <input type="tel" id="pc-phone" name="phone" placeholder="06 15 10 98 98" required />
-            </div>
-          </div>
-          <div class="in-field">
-            <label for="pc-email">Adresse e-mail (optionnelle)</label>
-            <input type="email" id="pc-email" name="email" placeholder="votre.email@domaine.com" />
-          </div>
-          <div class="in-form-row">
-            <div class="in-field">
-              <label for="pc-service">Pôle ou soin souhaité *</label>
-              <select id="pc-service" name="service" required>
-                <option value="Diagnostic InBody offert">Diagnostic InBody offert (Gratuit)</option>
-                <option value="Sport Nouvelle Génération">Sport Nouvelle Génération (InfraBike/Tapis)</option>
-                <option value="Soins Amincissants">Soins Amincissants (VelaShape/Drainage)</option>
-                <option value="Soins du Visage">Soins du Visage (Hydrafacial/Kobido)</option>
-                <option value="Épilation & Laser">Épilation &amp; Laser Diode</option>
-                <option value="Hammam Traditionnel">Hammam Traditionnel Marocain</option>
-                <option value="Tarifs & Packs 10 séances">Renseignements Tarifs &amp; Packs 10 séances</option>
-              </select>
-            </div>
-            <div class="in-field">
-              <label for="pc-time">Créneau préféré</label>
-              <select id="pc-time" name="time">
-                <option value="Peu importe">Peu importe</option>
-                <option value="Matin (08h – 12h)">Matin (08h – 12h)</option>
-                <option value="Après-midi (12h – 16h)">Après-midi (12h – 16h)</option>
-                <option value="Fin de journée (16h – 20h)">Fin de journée (16h – 20h)</option>
-              </select>
-            </div>
-          </div>
-          <div class="in-field">
-            <label for="pc-msg">Message ou précision particulière</label>
-            <textarea id="pc-msg" name="message" rows="3" placeholder="Indiquez vos objectifs ou questions particulières..."></textarea>
-          </div>
-          <label class="in-checkbox">
-            <input type="checkbox" id="pc-consent" required checked />
-            <span>J'accepte d'être recontactée par l'équipe INFRASLIM au sujet de ma demande.</span>
-          </label>
-          <button type="submit" class="in-submit-btn">Envoyer ma demande par WhatsApp →</button>
-          <div class="in-form-feedback" id="pageFormFeedback"></div>
-        </form>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       CARTE GOOGLE MAPS
-  ============================================================ -->
-  <section class="section section-cream">
-    <div class="container">
-      <div class="find-us-eyebrow reveal" style="text-align:center;">— SITUATION GÉOGRAPHIQUE —</div>
-      <h2 class="section-title reveal" style="margin-bottom:2.5rem;text-align:center;">Centre INFRASLIM à Agdal, Rabat</h2>
-      <div class="in-map-frame reveal">
-        <iframe
-          src="https://maps.google.com/maps?q=INFRASLIM+43+Rue+Oum+Rabia+Agdal+Rabat+Maroc&t=&z=17&ie=UTF8&iwloc=B&output=embed"
-          width="100%"
-          height="100%"
-          style="border:0;"
-          loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade"
-          title="Carte INFRASLIM Agdal Rabat">
-        </iframe>
       </div>
     </div>
   </section>
@@ -708,13 +689,61 @@ const waBase = `https://wa.me/${(settings.whatsapp || '212615109898').replace(/\
   }
   .in-form-feedback.show { display: block; }
 
-  /* Map */
+  /* Grille Formulaire + Map côte à côte */
+  .contact-form-map-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 2.5rem;
+    align-items: stretch;
+  }
+  .contact-map-col {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Map + Badge Parking Kaïs */
   .in-map-frame {
-    height: 420px;
+    height: 100%;
+    min-height: 440px;
     border-radius: 16px;
     overflow: hidden;
     box-shadow: 0 12px 40px rgba(51,21,53,0.1);
     border: 1px solid var(--border);
+    position: relative;
+    z-index: 1;
+    isolation: isolate;
+    flex: 1;
+  }
+  .parking-kais-pin {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    z-index: 5;
+    background: #bb2026;
+    color: #FFFFFF !important;
+    padding: 0.55rem 1rem;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    box-shadow: 0 6px 20px rgba(187, 32, 38, 0.45);
+    border: 2px solid #FFFFFF;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+  }
+  .parking-kais-pin:hover {
+    background: #99181d;
+    transform: translateY(-2px);
+  }
+  .pkp-arrow {
+    font-size: 1rem;
+    font-weight: 700;
+    animation: bounceArrow 1.5s infinite;
+  }
+  @keyframes bounceArrow {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(4px); }
   }
 
   /* WA Big Strip */
@@ -767,11 +796,15 @@ const waBase = `https://wa.me/${(settings.whatsapp || '212615109898').replace(/\
     .welcome-lounge-card { grid-template-columns: 1fr; }
     .wlc-photo { min-height: 280px; }
     .contact-cards { grid-template-columns: 1fr; }
+    .contact-form-map-grid { grid-template-columns: 1fr; }
+    .in-map-frame { min-height: 360px; }
     .hours-section { grid-template-columns: 1fr; }
   }
   @media (max-width: 768px) {
+    .section { padding: 3.5rem 1.15rem; }
     .in-form-row { grid-template-columns: 1fr; }
-    .in-form-card { padding: 2rem 1.5rem; }
-    .wlc-content { padding: 2rem 1.5rem; }
+    .in-form-card { padding: 2rem 1.25rem; }
+    .wlc-content { padding: 2rem 1.25rem; }
+    .wa-btn-big { width: 100%; max-width: 300px; justify-content: center; box-sizing: border-box; padding: 0.95rem 1.25rem; }
   }
 </style>

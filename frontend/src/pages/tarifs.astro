@@ -3,7 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import { getGlobalSettings } from '../lib/strapi';
 
 const settings = await getGlobalSettings();
-const waBase = `https://wa.me/${(settings.whatsapp || '212615109898').replace(/\D/g, '')}`;
+const waBase = 'https://wa.me/212615109898';
 ---
 
 <Layout title="Tarifs et packs minceur à Rabat | INFRASLIM" description="Tous nos tarifs 2026 à Agdal : sport infrarouge, soins amincissants, visage, laser et hammam. Packs de dix séances valables toute l'année." currentPath="/tarifs">
@@ -16,9 +16,6 @@ const waBase = `https://wa.me/${(settings.whatsapp || '212615109898').replace(/\
     <div class="hero-photo-overlay"></div>
     <div class="hero-bg-overlay"></div>
     <div class="tarifs-hero-inner">
-      <div class="breadcrumb">
-        <a href="/">Accueil</a> &nbsp;/&nbsp; Tarifs
-      </div>
       <div class="hero-eyebrow">— TARIFS 2026 · TRANSPARENCE TOTALE</div>
       <h1 class="hero-title">Tarifs et packs minceur à <em>Rabat</em></h1>
       <p class="hero-desc">Tous nos prix, sans supplément ni frais caché. Les packs de dix séances sont la formule la plus avantageuse et restent valables toute l'année.</p>
@@ -53,13 +50,6 @@ const waBase = `https://wa.me/${(settings.whatsapp || '212615109898').replace(/\
   <section class="section tarifs-section">
     <div class="container">
 
-      <div class="disclaimer reveal">
-        <span class="disc-icon">
-          <svg class="h-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-        </span>
-        <span>Tarifs officiels valables en 2026 au centre INFRASLIM Agdal. Bilan impédancemétrie InBody systématiquement offert avant tout programme.</span>
-      </div>
-
       <!-- 01 · Sport Nouvelle Génération -->
       <div class="pricing-section-block reveal">
         <div class="ps-header">
@@ -84,8 +74,8 @@ const waBase = `https://wa.me/${(settings.whatsapp || '212615109898').replace(/\
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <td><strong>InfraBike</strong> (30 min · Vélo allongé infrarouge &amp; vacuum)</td>
+              <tr class="highlight-row">
+                <td><strong>InfraBike</strong> (30 min · Vélo allongé infrarouge &amp; vacuum) <span class="tag-star">★ Populaire</span></td>
                 <td class="col-price">300 DH</td>
                 <td class="col-pack">1 500 DH <span class="col-eco">150 DH / séance</span></td>
               </tr>
@@ -329,12 +319,17 @@ const waBase = `https://wa.me/${(settings.whatsapp || '212615109898').replace(/\
       <!-- Pack Callout VIP : Avant de choisir & Paiement -->
       <div class="pack-callout reveal">
         <div class="pack-callout-inner">
-          <div class="icon">
-            <svg class="h-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+          <div class="pc-icon-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
           </div>
           <div class="pack-callout-text">
-            <strong>Avant de choisir, faites le diagnostic · Modes de paiement et validité</strong>
-            <p>Masse grasse, masse musculaire, rétention d'eau : le diagnostic InBody est offert et nous sert à vous orienter vers les séances qui vous conviennent vraiment. Les packs de dix séances sont <strong>valables toute l'année</strong>. Nous acceptons les <strong>espèces</strong> et le <strong>virement bancaire</strong>, et un <strong>règlement en plusieurs fois</strong> est possible.</p>
+            <h3 class="pc-heading">Avant de choisir, faites le diagnostic</h3>
+            <p>Masse grasse, masse musculaire, rétention d'eau : le diagnostic InBody est offert et nous sert à vous orienter vers les séances qui vous conviennent vraiment.</p>
+            <div class="pc-badges-row">
+              <span>✓ Valables toute l'année</span>
+              <span>✓ Espèces &amp; virement bancaire</span>
+              <span>✓ Paiement en plusieurs fois possible</span>
+            </div>
           </div>
           <a href={`${waBase}?text=Bonjour%20INFRASLIM%2C%20je%20souhaite%20des%20renseignements%20sur%20les%20packs%2010%20s%C3%A9ances.`} target="_blank" rel="noopener" class="btn-pack-wa">
             Renseignements Packs →
@@ -447,23 +442,23 @@ const waBase = `https://wa.me/${(settings.whatsapp || '212615109898').replace(/\
   /* PRICING SECTION BLOCK AVEC PHOTO HERO */
   .pricing-section-block {
     background: #FFFFFF;
-    border-radius: 16px;
-    border: 1px solid rgba(175,132,172,0.22);
+    border-radius: 18px;
+    border: 1.5px solid rgba(175,132,172,0.32);
     overflow: hidden;
     margin-bottom: 3rem;
-    box-shadow: 0 12px 35px rgba(51,21,53,0.06);
+    box-shadow: 0 12px 35px rgba(51,21,53,0.08);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
   }
   .pricing-section-block:hover {
-    box-shadow: 0 16px 45px rgba(51,21,53,0.1);
+    box-shadow: 0 16px 45px rgba(51,21,53,0.12);
   }
   .ps-header {
     display: flex;
     align-items: center;
     gap: 2rem;
     padding: 1.8rem 2.2rem;
-    background: #FDFBFC;
-    border-bottom: 1px solid rgba(175,132,172,0.15);
+    background: linear-gradient(135deg, #FBF6FA 0%, #F3EBF3 100%);
+    border-bottom: 2px solid rgba(175,132,172,0.3);
   }
   .ps-visual-photo {
     width: 90px;
@@ -543,48 +538,56 @@ const waBase = `https://wa.me/${(settings.whatsapp || '212615109898').replace(/\
     text-align: left;
   }
   .pricing-table th {
-    background: #FAF7FA;
-    padding: 1.1rem 2.2rem;
-    font-size: 0.75rem;
+    background: linear-gradient(90deg, #331535 0%, #4A284B 55%, #AF84AC 100%);
+    padding: 1.15rem 2.2rem;
+    font-size: 0.76rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: #6B636B;
+    color: #FFFFFF;
     font-weight: 700;
-    border-bottom: 1px solid rgba(175,132,172,0.18);
+    border-bottom: 2px solid #BB2026;
   }
   .pricing-table td {
     padding: 1.25rem 2.2rem;
-    border-bottom: 1px solid rgba(175,132,172,0.12);
+    border-bottom: 1px solid rgba(175,132,172,0.18);
     color: #333333;
     vertical-align: middle;
+  }
+  .pricing-table tbody tr:nth-child(even) td {
+    background: #FAF5FA;
   }
   .pricing-table tr:last-child td {
     border-bottom: none;
   }
   .pricing-table tr:hover td {
-    background: #FDFCFC;
+    background: #F4EAF4;
   }
   .highlight-row td {
-    background: #FFF9F9;
+    background: #FFF2F4 !important;
+    border-left: 3px solid #BB2026;
+  }
+  .highlight-row:hover td {
+    background: #FFE8EC !important;
   }
   .tag-star {
     display: inline-block;
-    background: #FFEBEB;
-    color: var(--red);
+    background: #BB2026;
+    color: #FFFFFF;
     font-size: 0.7rem;
     font-weight: 700;
-    padding: 0.2rem 0.55rem;
+    padding: 0.22rem 0.65rem;
     border-radius: 20px;
     margin-left: 0.5rem;
   }
   .col-price {
     font-weight: 700;
-    color: #2D2D2D;
+    color: #331535;
     white-space: nowrap;
   }
   .col-pack {
     font-weight: 700;
-    color: var(--red);
+    color: #BB2026;
+    background: rgba(187, 32, 38, 0.06);
     white-space: nowrap;
   }
   .col-eco {
@@ -599,37 +602,63 @@ const waBase = `https://wa.me/${(settings.whatsapp || '212615109898').replace(/\
 
   /* PACK CALLOUT VIP */
   .pack-callout {
-    background: #FFFFFF;
-    border-radius: 16px;
-    border: 2px solid var(--red);
+    background: linear-gradient(135deg, #FFFFFF 0%, #FBF6FA 100%);
+    border-radius: 18px;
+    border: 1.5px solid rgba(175, 132, 172, 0.35);
+    border-left: 5px solid #bb2026;
     padding: 2.2rem 2.5rem;
-    margin-top: 3.5rem;
-    box-shadow: 0 16px 40px rgba(187,32,38,0.08);
+    margin-top: 3rem;
+    box-shadow: 0 12px 35px rgba(175, 132, 172, 0.14);
   }
   .pack-callout-inner {
     display: flex;
     align-items: center;
     gap: 2rem;
   }
-  .pack-callout .icon {
-    font-size: 2.5rem;
+  .pc-icon-badge {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: rgba(175, 132, 172, 0.16);
+    color: #bb2026;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     flex-shrink: 0;
+  }
+  .pc-icon-badge svg {
+    width: 28px;
+    height: 28px;
   }
   .pack-callout-text {
     flex: 1;
   }
-  .pack-callout-text strong {
+  .pc-heading {
     font-family: 'Josefin Sans', sans-serif;
     font-size: 1.45rem;
+    font-weight: 700;
     color: #2D2D2D;
-    display: block;
-    margin-bottom: 0.4rem;
+    margin: 0 0 0.5rem;
   }
   .pack-callout-text p {
     color: #555555;
     font-size: 0.92rem;
-    line-height: 1.7;
-    margin: 0;
+    line-height: 1.65;
+    margin: 0 0 1rem;
+  }
+  .pc-badges-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .pc-badges-row span {
+    background: #FFFFFF;
+    border: 1px solid rgba(175, 132, 172, 0.35);
+    color: #bb2026;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.32rem 0.85rem;
+    border-radius: 50px;
   }
   .btn-pack-wa {
     background: var(--red);
@@ -726,8 +755,8 @@ const waBase = `https://wa.me/${(settings.whatsapp || '212615109898').replace(/\
     .pricing-table { min-width: 460px; }
     .pricing-table th, .pricing-table td { padding: 0.85rem 0.9rem; font-size: 0.84rem; }
     .pack-callout { padding: 1.5rem; }
-    .btn-pack-wa { width: 100%; text-align: center; }
-    .cta-buttons { flex-direction: column; }
-    .btn-primary, .btn-secondary { width: 100%; text-align: center; }
+    .btn-pack-wa { width: 100%; text-align: center; box-sizing: border-box; }
+    .cta-buttons { flex-direction: column; align-items: stretch; max-width: 300px; margin-inline: auto; gap: 0.85rem; }
+    .btn-primary, .btn-secondary { width: 100%; text-align: center; box-sizing: border-box; padding: 0.95rem 1.4rem; }
   }
 </style>

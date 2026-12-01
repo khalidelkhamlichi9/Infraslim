@@ -3,7 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import { getGlobalSettings } from '../lib/strapi';
 
 const settings = await getGlobalSettings();
-const waBase = `https://wa.me/${(settings.whatsapp || '212615109898').replace(/\D/g, '')}`;
+const waBase = 'https://wa.me/212615109898';
 
 const faqGroups = [
   {
@@ -83,36 +83,9 @@ const faqSchema = {
     <div class="hero-photo-overlay"></div>
     <div class="faq-hero-frame" aria-hidden="true"></div>
     <div class="faq-hero-inner">
-      <div class="breadcrumb">
-        <a href="/">Accueil</a> &nbsp;/&nbsp; <span>FAQ</span>
-      </div>
       <div class="hero-eyebrow">— QUESTIONS FRÉQUENTES · CENTRE 100% FÉMININ</div>
       <h1 class="hero-title split-text-reveal">Questions fréquentes sur le <em>centre INFRASLIM</em></h1>
       <p class="hero-desc">Rendez-vous, tarifs, packs, diagnostic InBody, accès et stationnement. Toutes les réponses sur le centre INFRASLIM à Agdal, Rabat.</p>
-
-      <!-- Barre de recherche instantanée -->
-      <div class="faq-search-box reveal-on-scroll reveal-fade-up">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
-        <input type="search" id="faqSearchInput" placeholder="Rechercher une question (InBody, tarifs, parking, grossesse...)" aria-label="Rechercher dans la FAQ" />
-      </div>
-
-      <!-- Mini compteurs de réassurance -->
-      <div class="faq-hero-stats reveal-on-scroll reveal-fade-up">
-        <div class="fhs-item">
-          <strong data-count="26">26</strong>
-          <span>Réponses claires</span>
-        </div>
-        <div class="fhs-sep"></div>
-        <div class="fhs-item">
-          <strong data-count="5">5</strong>
-          <span>Thématiques</span>
-        </div>
-        <div class="fhs-sep"></div>
-        <div class="fhs-item">
-          <strong data-count="100" data-suffix=" %">100 %</strong>
-          <span>Réservé aux femmes</span>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -133,23 +106,6 @@ const faqSchema = {
       <div class="marquee-item"><span>RDV par WhatsApp</span><span class="sep"></span></div>
       <div class="marquee-item"><span>Toutes Nos Réponses</span><span class="sep"></span></div>
       <div class="marquee-item"><span>06 15 10 98 98</span><span class="sep"></span></div>
-    </div>
-  </div>
-
-  <!-- ============================================================
-       BARRE DE FILTRES PAR THÈMES (STICKY LUXE)
-  ============================================================ -->
-  <div class="faq-filter-bar">
-    <div class="faq-filter-inner">
-      <div class="faq-pills-wrap" id="faqFilterPills">
-        <button type="button" class="faq-pill active" data-group="all">Toutes (26)</button>
-        {faqGroups.map((g, gIdx) => (
-          <button type="button" class="faq-pill" data-group={`cat-${gIdx}`}>
-            0{gIdx + 1} · {g.title}
-          </button>
-        ))}
-      </div>
-      <button type="button" class="faq-expand-all" id="faqToggleAll">Tout déplier</button>
     </div>
   </div>
 
@@ -738,25 +694,25 @@ const faqSchema = {
     color: #555555;
   }
 
-  /* Contact Strip */
+  /* Contact Strip — même design que CTA Tarifs */
   .contact-strip {
-    background: linear-gradient(135deg, #AF84AC 0%, #91648e 100%);
+    background: linear-gradient(135deg, #AF84AC 0%, #4A284B 100%);
     color: #FFFFFF;
-    padding: 5rem 2rem;
+    padding: 5.5rem 2rem;
   }
   .cs-title {
     font-family: 'Josefin Sans', sans-serif;
-    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
-    font-weight: 400;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 700;
     color: #FFFFFF;
-    margin-bottom: 0.75rem;
+    margin-bottom: 1rem;
   }
   .cs-text {
-    font-size: 0.92rem;
-    color: rgba(255,255,255,0.9);
-    margin: 0 auto 2rem;
-    max-width: 540px;
-    line-height: 1.75;
+    font-size: 1rem;
+    color: rgba(255,255,255,0.92);
+    margin: 0 auto 2.5rem;
+    max-width: 620px;
+    line-height: 1.8;
   }
   .cs-buttons {
     display: flex;
@@ -765,37 +721,41 @@ const faqSchema = {
     flex-wrap: wrap;
   }
   .btn-wa {
-    background: #25D366;
-    color: #FFFFFF;
-    padding: 0.9rem 2.2rem;
-    font-size: 0.8rem;
-    letter-spacing: 0.08em;
+    background: #bb2026;
+    color: #FFFFFF !important;
+    padding: 0.95rem 2.5rem;
+    font-size: 0.82rem;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
-    font-weight: 600;
-    border-radius: 4px;
-    text-decoration: none;
-    transition: background 0.3s;
-  }
-  .btn-wa:hover { background: #1eb954; }
-  .btn-tel {
-    border: 2px solid rgba(255,255,255,0.7);
-    color: #FFFFFF;
-    padding: 0.9rem 2.2rem;
-    font-size: 0.8rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    font-weight: 600;
-    border-radius: 4px;
+    font-weight: 700;
+    border-radius: 30px;
     text-decoration: none;
     transition: all 0.3s;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  }
+  .btn-wa:hover { background: #99181d; transform: translateY(-2px); }
+  .btn-tel {
+    border: 2px solid rgba(255,255,255,0.85);
+    color: #FFFFFF !important;
+    padding: 0.95rem 2.5rem;
+    font-size: 0.82rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 700;
+    border-radius: 30px;
+    text-decoration: none;
+    transition: all 0.3s;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(4px);
   }
   .btn-tel:hover {
     background: #FFFFFF;
-    color: #AF84AC;
+    color: #AF84AC !important;
+    transform: translateY(-2px);
   }
 
   @media (max-width: 768px) {
-    .cs-buttons { flex-direction: column; }
-    .btn-wa, .btn-tel { width: 100%; text-align: center; }
+    .cs-buttons { flex-direction: column; align-items: stretch; max-width: 300px; margin-inline: auto; gap: 0.85rem; }
+    .btn-wa, .btn-tel { width: 100%; text-align: center; box-sizing: border-box; padding: 0.95rem 1.4rem; }
   }
 </style>

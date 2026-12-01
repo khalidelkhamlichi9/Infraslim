@@ -16,7 +16,7 @@ interface Props {
 
 const { data } = Astro.props;
 const settings = await getGlobalSettings();
-const waNumber = (settings.whatsapp || '212615109898').replace(/\D/g, '');
+const waNumber = '212615109898';
 const waLink = `https://wa.me/${waNumber}?text=${encodeURIComponent(`Bonjour INFRASLIM, je souhaite réserver ou avoir des informations sur : ${data.h1}`)}`;
 
 const faqSchema = {
@@ -40,12 +40,6 @@ const faqSchema = {
     <img src={data.heroImage} alt={data.h1} class="hero-bg-photo" />
     <div class="hero-photo-overlay"></div>
     <div class="srv-hero-inner">
-      <div class="breadcrumb">
-        <a href="/">Accueil</a> &nbsp;/&nbsp;
-        <a href="/services">Services</a> &nbsp;/&nbsp;
-        <a href={`/services/${data.category}`}>{data.categoryName}</a> &nbsp;/&nbsp;
-        <span>{data.slug}</span>
-      </div>
       <span class="hero-eyebrow">— {data.eyebrow}</span>
       <h1 class="hero-title">{data.h1}</h1>
       <p class="hero-desc">{data.leadIntro}</p>
@@ -117,13 +111,17 @@ const faqSchema = {
                 <h2 class="section-title">{sec.h2}</h2>
                 {sec.paragraphs.map((p) => <p class="sec-intro-p">{p}</p>)}
               </div>
-              <div class="pro-cards-grid stagger-cards">
-                {sec.bullets!.map((b, bIdx) => (
-                  <div class="pro-card">
-                    <span class="pc-num">0{bIdx + 1}</span>
-                    <p>{b}</p>
-                  </div>
-                ))}
+              <div class={`pro-slider-wrap ${sec.bullets!.length <= 3 ? 'pro-slider-compact' : ''}`}>
+                <button type="button" class="pro-slider-arrow pro-prev" aria-label="Précédent">‹</button>
+                <div class="pro-cards-track stagger-cards">
+                  {sec.bullets!.map((b, bIdx) => (
+                    <div class="pro-card">
+                      <span class="pc-num">0{bIdx + 1}</span>
+                      <p>{b}</p>
+                    </div>
+                  ))}
+                </div>
+                <button type="button" class="pro-slider-arrow pro-next" aria-label="Suivant">›</button>
               </div>
             </div>
           ) : hasOrdered ? (
@@ -133,13 +131,17 @@ const faqSchema = {
                 <h2 class="section-title">{sec.h2}</h2>
                 {sec.paragraphs.map((p) => <p class="sec-intro-p">{p}</p>)}
               </div>
-              <div class="pro-cards-grid stagger-cards">
-                {sec.ordered!.map((step, sIdx) => (
-                  <div class="pro-card">
-                    <span class="pc-num">0{sIdx + 1}</span>
-                    <p>{step}</p>
-                  </div>
-                ))}
+              <div class={`pro-slider-wrap ${sec.ordered!.length <= 3 ? 'pro-slider-compact' : ''}`}>
+                <button type="button" class="pro-slider-arrow pro-prev" aria-label="Précédent">‹</button>
+                <div class="pro-cards-track stagger-cards">
+                  {sec.ordered!.map((step, sIdx) => (
+                    <div class="pro-card">
+                      <span class="pc-num">0{sIdx + 1}</span>
+                      <p>{step}</p>
+                    </div>
+                  ))}
+                </div>
+                <button type="button" class="pro-slider-arrow pro-next" aria-label="Suivant">›</button>
               </div>
             </div>
           ) : (
@@ -306,6 +308,34 @@ const faqSchema = {
       item?.classList.toggle('open');
     });
   });
+
+  document.querySelectorAll('.pro-slider-wrap').forEach((wrap) => {
+    const track = wrap.querySelector('.pro-cards-track') as HTMLElement | null;
+    const prev = wrap.querySelector('.pro-prev') as HTMLButtonElement | null;
+    const next = wrap.querySelector('.pro-next') as HTMLButtonElement | null;
+    if (!track) return;
+
+    const updateArrows = () => {
+      const canScroll = track.scrollWidth > track.clientWidth + 4;
+      if (prev) prev.style.display = canScroll ? 'inline-flex' : 'none';
+      if (next) next.style.display = canScroll ? 'inline-flex' : 'none';
+    };
+
+    const getStep = () => {
+      const card = track.querySelector('.pro-card') as HTMLElement | null;
+      return card ? card.offsetWidth + 24 : Math.max(300, track.clientWidth * 0.8);
+    };
+
+    prev?.addEventListener('click', () => {
+      track.scrollBy({ left: -getStep(), behavior: 'smooth' });
+    });
+    next?.addEventListener('click', () => {
+      track.scrollBy({ left: getStep(), behavior: 'smooth' });
+    });
+
+    updateArrows();
+    window.addEventListener('resize', updateArrows);
+  });
 </script>
 
 <style>
@@ -351,9 +381,16 @@ const faqSchema = {
   .sv-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center 25%; }
   .sv-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(51,21,53,0.45) 100%); pointer-events: none; }
 
-  .pro-cards-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; }
-  .pro-card { flex: 0 1 320px; width: 320px; max-width: 360px; box-sizing: border-box; background: #FFFFFF; border: 1px solid rgba(175,132,172,0.25); border-top: 4px solid #BB2026; border-radius: 14px; padding: 2rem; box-shadow: 0 10px 28px rgba(51,21,53,0.05); transition: transform 0.35s ease, box-shadow 0.35s ease; }
+  .pro-slider-wrap { position: relative; padding: 0 3.2rem; }
+  .pro-cards-track { display: flex; flex-wrap: nowrap; gap: 1.5rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; padding: 0.75rem 0.25rem 1.25rem; }
+  .pro-cards-track::-webkit-scrollbar { display: none; }
+  .pro-slider-compact .pro-cards-track { justify-content: center; }
+  .pro-card { flex: 0 0 calc((100% - 3rem) / 3); min-width: 0; scroll-snap-align: start; box-sizing: border-box; background: #FFFFFF; border: 1px solid rgba(175,132,172,0.25); border-top: 4px solid #BB2026; border-radius: 14px; padding: 2rem; box-shadow: 0 10px 28px rgba(51,21,53,0.05); transition: transform 0.35s ease, box-shadow 0.35s ease; }
   .pro-card:hover { transform: translateY(-6px); box-shadow: 0 20px 42px rgba(51,21,53,0.12); }
+  .pro-slider-arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 5; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(175,132,172,0.35); background: #FFFFFF; color: #BB2026; font-size: 1.5rem; line-height: 1; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 8px 20px rgba(51,21,53,0.12); transition: background 0.25s, color 0.25s, transform 0.25s; }
+  .pro-slider-arrow:hover { background: #BB2026; color: #FFFFFF; border-color: #BB2026; transform: translateY(-50%) scale(1.06); }
+  .pro-prev { left: 0; }
+  .pro-next { right: 0; }
   .pc-num { font-family: 'Josefin Sans', sans-serif; font-size: 1.35rem; font-weight: 700; color: #BB2026; background: #FAF7FA; width: 42px; height: 42px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; border: 1px solid rgba(187,32,38,0.2); margin-bottom: 1rem; }
   .pro-card p { font-size: 0.95rem; color: #333; line-height: 1.7; margin: 0; }
 
@@ -404,10 +441,19 @@ const faqSchema = {
     .split-layout.reversed .split-text { order: 1; }
     .split-layout.reversed .split-visual { order: 2; }
     .split-visual { height: 320px; }
+    .pro-card { flex: 0 0 calc((100% - 1.5rem) / 2); }
+    .pro-slider-compact .pro-cards-track { justify-content: flex-start; }
   }
   @media (max-width: 600px) {
     .srv-hero { padding: 4rem 1.25rem 5.5rem; }
-    .srv-sec { padding: 3.5rem 1.25rem; }
+    .srv-sec { padding: 3.5rem 1.15rem; }
+    .hero-actions { flex-direction: column; align-items: stretch; max-width: 300px; margin-inline: auto; gap: 0.8rem; }
+    .ht-btn-red, .ht-btn-white { width: 100%; text-align: center; box-sizing: border-box; padding: 0.9rem 1.4rem; }
+    .pro-slider-wrap { padding: 0 2.4rem; }
+    .pro-cards-track { padding: 0.75rem 4px 1.25rem; gap: 1rem; scroll-padding: 4px; }
+    .pro-slider-arrow { width: 34px; height: 34px; font-size: 1.2rem; }
+    .pro-card { flex: 0 0 calc(100% - 8px); min-width: 0; scroll-snap-align: center; padding: 1.5rem; }
+    .btn-inbody-rdv, .btn-wa-direct-lg { width: 100%; text-align: center; box-sizing: border-box; padding: 0.9rem 1.25rem; }
     .inbody-card-pro { grid-template-columns: 1fr; }
     .pricing-card-pro, .cta-form-glass { padding: 1.6rem; }
   }

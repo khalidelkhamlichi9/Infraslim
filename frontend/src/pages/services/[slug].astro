@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import { CATEGORIES, type CategoryData } from '../../data/categories';
+import { PRESTATIONS } from '../../data/prestations';
 import { getGlobalSettings } from '../../lib/strapi';
 
 export function getStaticPaths() {
@@ -16,7 +17,7 @@ interface Props {
 
 const { data } = Astro.props;
 const settings = await getGlobalSettings();
-const waNumber = (settings.whatsapp || '212615109898').replace(/\D/g, '');
+const waNumber = '212615109898';
 const waLink = `https://wa.me/${waNumber}?text=${encodeURIComponent(`Bonjour INFRASLIM, je souhaite réserver ou avoir des informations sur : ${data.name}`)}`;
 
 const sectionPhotos: Record<string, string[]> = {
@@ -68,9 +69,6 @@ const faqSchema = {
     <img src={data.heroImage} alt={data.h1} class="hero-bg-photo" />
     <div class="hero-photo-overlay"></div>
     <div class="srv-hero-inner">
-      <div class="breadcrumb">
-        <a href="/">Accueil</a> &nbsp;/&nbsp; <a href="/services">Services</a> &nbsp;/&nbsp; <span>{data.name}</span>
-      </div>
       <span class="hero-eyebrow">— {data.eyebrow}</span>
       <h1 class="hero-title">{data.h1}</h1>
       <p class="hero-desc">{data.leadIntro}</p>
@@ -143,20 +141,24 @@ const faqSchema = {
                 <h2 class="section-title">{sec.h2}</h2>
                 {sec.paragraphs.map((p) => <p class="sec-intro-p">{p}</p>)}
               </div>
-              <div class={`pro-cards-grid stagger-cards ${sec.bullets!.length === 5 || sec.bullets!.length === 7 ? 'grid-balanced' : ''}`}>
-                {sec.bullets!.map((b, bIdx) => (
-                  <div class="pro-card">
-                    <div class="pro-card-top">
-                      <span class="pc-num">0{bIdx + 1}</span>
-                      <a href={b.href || '#reserver-pole'} class="pc-arrow-btn">{b.href ? 'Découvrir →' : 'Réserver →'}</a>
+              <div class={`pro-slider-wrap ${sec.bullets!.length <= 3 ? 'pro-slider-compact' : ''}`}>
+                <button type="button" class="pro-slider-arrow pro-prev" aria-label="Précédent">‹</button>
+                <div class="pro-cards-track stagger-cards">
+                  {sec.bullets!.map((b, bIdx) => (
+                    <div class="pro-card">
+                      <div class="pro-card-top">
+                        <span class="pc-num">0{bIdx + 1}</span>
+                        <a href={b.href || '#reserver-pole'} class="pc-arrow-btn">{b.href ? 'Découvrir →' : 'Réserver →'}</a>
+                      </div>
+                      <h3>{b.title}</h3>
+                      <p>{b.desc}</p>
+                      <a href={b.href || '#reserver-pole'} class="pc-footer-link">
+                        {b.href ? 'Voir la fiche complète →' : 'Prendre rendez-vous →'}
+                      </a>
                     </div>
-                    <h3>{b.title}</h3>
-                    <p>{b.desc}</p>
-                    <a href={b.href || '#reserver-pole'} class="pc-footer-link">
-                      {b.href ? 'Voir la fiche complète →' : 'Prendre rendez-vous →'}
-                    </a>
-                  </div>
-                ))}
+                  ))}
+                </div>
+                <button type="button" class="pro-slider-arrow pro-next" aria-label="Suivant">›</button>
               </div>
             </div>
           ) : hasTable ? (
@@ -218,24 +220,42 @@ const faqSchema = {
         <h2 class="section-title">Prestations &amp; Tarifs · {data.name}</h2>
       </div>
 
-      <div class="pro-pricing-grid stagger-cards">
-        {data.prestationsList.map((p) => (
-          <div class="pp-card">
-            <div class="pp-top">
-              {p.href ? (
-                <a href={p.href} class="pp-title-link">{p.name}</a>
-              ) : (
-                <span class="pp-title">{p.name}</span>
-              )}
-              {p.price && <span class="pp-price" data-count-auto="true">{p.price}</span>}
-            </div>
-            <div class="pp-footer">
-              <a href={p.href || '#reserver-pole'} class="pp-btn">
-                {p.href ? 'Voir les détails →' : 'Réserver cette séance →'}
-              </a>
-            </div>
-          </div>
-        ))}
+      <div class={`pole-slider-stage ${data.prestationsList.length <= 3 ? 'pole-slider-compact' : ''}`} data-pole-slider>
+        <button type="button" class="srv-slide-btn prev" aria-label="Précédent">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+
+        <div class="pole-cards-track">
+          {data.prestationsList.map((p, pIdx) => {
+            const matched = p.href
+              ? PRESTATIONS.find((pr) => `/services/${pr.category}/${pr.slug}` === p.href)
+              : undefined;
+            const cardImg = matched?.heroImage || photos[pIdx % photos.length];
+            const cardDesc = matched?.metaDescription || `Découvrez notre protocole ${p.name} au centre INFRASLIM Agdal, Rabat.`;
+            const cardTag = p.price || data.name;
+
+            return (
+              <article class="pole-service-card">
+                <div class="psc-img">
+                  <img src={cardImg} alt={p.name} loading="lazy" />
+                  <span class="psc-tag">{cardTag}</span>
+                </div>
+                <div class="psc-body">
+                  <h3>{p.name}</h3>
+                  <p>{cardDesc}</p>
+                  <a href={p.href || '#reserver-pole'} class="psc-btn">
+                    <span>{p.href ? 'Voir les détails' : 'Réserver cette séance'}</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                  </a>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+
+        <button type="button" class="srv-slide-btn next" aria-label="Suivant">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
       </div>
 
       <!-- InBody Banner -->
@@ -358,6 +378,58 @@ const faqSchema = {
       item?.classList.toggle('open');
     });
   });
+
+  document.querySelectorAll('.pro-slider-wrap').forEach((wrap) => {
+    const track = wrap.querySelector('.pro-cards-track') as HTMLElement | null;
+    const prev = wrap.querySelector('.pro-prev') as HTMLButtonElement | null;
+    const next = wrap.querySelector('.pro-next') as HTMLButtonElement | null;
+    if (!track) return;
+
+    const updateArrows = () => {
+      const canScroll = track.scrollWidth > track.clientWidth + 4;
+      if (prev) prev.style.display = canScroll ? 'inline-flex' : 'none';
+      if (next) next.style.display = canScroll ? 'inline-flex' : 'none';
+    };
+
+    const getStep = () => {
+      const card = track.querySelector('.pro-card') as HTMLElement | null;
+      return card ? card.offsetWidth + 24 : Math.max(300, track.clientWidth * 0.8);
+    };
+
+    prev?.addEventListener('click', () => {
+      track.scrollBy({ left: -getStep(), behavior: 'smooth' });
+    });
+    next?.addEventListener('click', () => {
+      track.scrollBy({ left: getStep(), behavior: 'smooth' });
+    });
+
+    updateArrows();
+    window.addEventListener('resize', updateArrows);
+  });
+
+  document.querySelectorAll('[data-pole-slider]').forEach((stage) => {
+    const track = stage.querySelector('.pole-cards-track') as HTMLElement | null;
+    const prevBtn = stage.querySelector('.srv-slide-btn.prev') as HTMLButtonElement | null;
+    const nextBtn = stage.querySelector('.srv-slide-btn.next') as HTMLButtonElement | null;
+    if (!track) return;
+
+    const updateArrows = () => {
+      const canScroll = track.scrollWidth > track.clientWidth + 4;
+      if (prevBtn) prevBtn.style.display = canScroll ? 'flex' : 'none';
+      if (nextBtn) nextBtn.style.display = canScroll ? 'flex' : 'none';
+    };
+
+    const getStep = () => {
+      const card = track.querySelector('.pole-service-card') as HTMLElement | null;
+      return card ? card.offsetWidth + 24 : 340;
+    };
+
+    prevBtn?.addEventListener('click', () => track.scrollBy({ left: -getStep(), behavior: 'smooth' }));
+    nextBtn?.addEventListener('click', () => track.scrollBy({ left: getStep(), behavior: 'smooth' }));
+
+    updateArrows();
+    window.addEventListener('resize', updateArrows);
+  });
 </script>
 
 <style>
@@ -413,10 +485,17 @@ const faqSchema = {
   .sv-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center 25%; }
   .sv-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(51,21,53,0.45) 100%); pointer-events: none; }
 
-  /* Pro Cards Grid */
-  .pro-cards-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; }
-  .pro-card { flex: 0 1 320px; width: 320px; max-width: 360px; box-sizing: border-box; background: #FFFFFF; border: 1px solid rgba(175,132,172,0.25); border-top: 4px solid #BB2026; border-radius: 14px; padding: 2rem; box-shadow: 0 10px 28px rgba(51,21,53,0.05); display: flex; flex-direction: column; transition: transform 0.35s ease, box-shadow 0.35s ease; }
+  /* Pro Cards Slider */
+  .pro-slider-wrap { position: relative; padding: 0 3.2rem; }
+  .pro-cards-track { display: flex; flex-wrap: nowrap; gap: 1.5rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; padding: 0.75rem 0.25rem 1.25rem; }
+  .pro-cards-track::-webkit-scrollbar { display: none; }
+  .pro-slider-compact .pro-cards-track { justify-content: center; }
+  .pro-card { flex: 0 0 calc((100% - 3rem) / 3); min-width: 0; scroll-snap-align: start; box-sizing: border-box; background: #FFFFFF; border: 1px solid rgba(175,132,172,0.25); border-top: 4px solid #BB2026; border-radius: 14px; padding: 2rem; box-shadow: 0 10px 28px rgba(51,21,53,0.05); display: flex; flex-direction: column; transition: transform 0.35s ease, box-shadow 0.35s ease; }
   .pro-card:hover { transform: translateY(-6px); box-shadow: 0 20px 42px rgba(51,21,53,0.12); }
+  .pro-slider-arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 5; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(175,132,172,0.35); background: #FFFFFF; color: #BB2026; font-size: 1.5rem; line-height: 1; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 8px 20px rgba(51,21,53,0.12); transition: background 0.25s, color 0.25s, transform 0.25s; }
+  .pro-slider-arrow:hover { background: #BB2026; color: #FFFFFF; border-color: #BB2026; transform: translateY(-50%) scale(1.06); }
+  .pro-prev { left: 0; }
+  .pro-next { right: 0; }
   .pro-card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
   .pc-num { font-family: 'Josefin Sans', sans-serif; font-size: 1.35rem; font-weight: 700; color: #BB2026; background: #FAF7FA; width: 42px; height: 42px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; border: 1px solid rgba(187,32,38,0.2); }
   .pc-arrow-btn { font-size: 0.78rem; font-weight: 700; color: #BB2026; text-decoration: none; text-transform: uppercase; letter-spacing: 0.08em; }
@@ -433,17 +512,26 @@ const faqSchema = {
   .pro-table tr:last-child td { border-bottom: none; }
   .pro-table .price-cell { font-weight: 700; color: #BB2026; white-space: nowrap; }
 
-  /* Pricing Showcase Cards */
-  .pro-pricing-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.4rem; margin-bottom: 3rem; }
-  .pp-card { flex: 1 1 255px; max-width: 340px; box-sizing: border-box; background: #FFFFFF; border: 1px solid rgba(175,132,172,0.25); border-top: 3px solid #BB2026; border-radius: 14px; padding: 1.75rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem; box-shadow: 0 10px 26px rgba(51,21,53,0.05); transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease; }
-  .pp-card:hover { transform: translateY(-5px); box-shadow: 0 18px 38px rgba(51,21,53,0.12); border-color: #BB2026; }
-  .pp-top { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; }
-  .pp-title, .pp-title-link { font-family: 'Josefin Sans', sans-serif; font-size: 1.25rem; font-weight: 700; color: #2D2D2D; text-decoration: none; line-height: 1.3; display: block; }
-  .pp-title-link:hover { color: #BB2026; }
-  .pp-price { display: inline-block; align-self: flex-start; background: #FAF7FA; border: 1px solid rgba(187,32,38,0.16); padding: 0.4rem 0.85rem; border-radius: 8px; font-weight: 700; color: #BB2026; font-size: 0.88rem; line-height: 1.4; }
-  .pp-footer { padding-top: 0.75rem; border-top: 1px solid rgba(175,132,172,0.16); }
-  .pp-btn { display: block; width: 100%; box-sizing: border-box; text-align: center; background: #FAF7FA; border: 1px solid rgba(187,32,38,0.3); color: #BB2026; padding: 0.6rem 1rem; border-radius: 25px; font-size: 0.8rem; font-weight: 700; text-decoration: none; transition: all 0.25s; }
-  .pp-btn:hover { background: #BB2026; color: #FFFFFF; border-color: #BB2026; }
+  /* Pricing Showcase Slider (Design Photo + Mauve Tag) */
+  .pole-slider-stage { position: relative; display: flex; align-items: center; gap: 1rem; margin-bottom: 3rem; }
+  .pole-cards-track { flex: 1; min-width: 0; display: flex; gap: 1.5rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding: 0.5rem 0.2rem 1rem; scrollbar-width: none; }
+  .pole-cards-track::-webkit-scrollbar { display: none; }
+  .pole-slider-compact .pole-cards-track { justify-content: center; }
+  .pole-service-card { flex: 0 0 calc(33.333% - 1rem); min-width: 280px; box-sizing: border-box; scroll-snap-align: start; background: #FFFFFF; border: 1px solid rgba(175, 132, 172, 0.28); border-radius: 18px; overflow: hidden; box-shadow: 0 4px 16px rgba(175, 132, 172, 0.12); display: flex; flex-direction: column; transition: transform 0.3s ease, border-color 0.3s ease; }
+  .pole-service-card:hover { transform: translateY(-4px); border-color: #bb2026; }
+  .psc-img { position: relative; height: 210px; overflow: hidden; }
+  .psc-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+  .pole-service-card:hover .psc-img img { transform: scale(1.06); }
+  .psc-tag { position: absolute; top: 12px; left: 12px; background: #AF84AC; color: #FFFFFF; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.32rem 0.85rem; border-radius: 50px; }
+  .psc-body { padding: 1.6rem; display: flex; flex-direction: column; flex: 1; }
+  .psc-body h3 { font-family: 'Josefin Sans', sans-serif; font-size: 1.35rem; color: #2D2D2D; margin: 0 0 0.55rem; }
+  .psc-body p { font-size: 0.88rem; color: #6B636B; line-height: 1.65; margin: 0 0 1.4rem; flex: 1; }
+  .psc-btn { display: inline-flex; align-items: center; justify-content: space-between; padding: 0.72rem 1.25rem; border-radius: 50px; background: #FAF7FA; border: 1.5px solid rgba(175, 132, 172, 0.35); color: #bb2026; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; text-decoration: none; transition: all 0.25s ease; }
+  .psc-btn svg { width: 16px; height: 16px; }
+  .psc-btn:hover { background: #bb2026; border-color: #bb2026; color: #FFFFFF; }
+  .srv-slide-btn { width: 46px; height: 46px; border-radius: 50%; background: #FFFFFF; border: 1.5px solid rgba(187,32,38,0.3); color: #BB2026; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; box-shadow: 0 4px 15px rgba(51,21,53,0.1); transition: all 0.25s ease; }
+  .srv-slide-btn svg { width: 20px; height: 20px; }
+  .srv-slide-btn:hover { background: #BB2026; color: #FFFFFF; border-color: #BB2026; transform: scale(1.08); }
 
   /* InBody Banner */
   .inbody-callout-card { background: #FFFFFF; border-radius: 16px; border: 2px solid #BB2026; overflow: hidden; display: grid; grid-template-columns: 0.85fr 1.15fr; box-shadow: 0 18px 45px rgba(187,32,38,0.1); }
@@ -489,11 +577,25 @@ const faqSchema = {
     .split-layout.reversed .split-text { order: 1; }
     .split-layout.reversed .split-visual { order: 2; }
     .split-visual { height: 320px; }
+    .pro-card { flex: 0 0 calc((100% - 1.5rem) / 2); }
+    .pro-slider-compact .pro-cards-track { justify-content: flex-start; }
+    .pole-service-card { flex: 0 0 calc(50% - 0.75rem); }
+    .pole-slider-compact .pole-cards-track { justify-content: flex-start; }
   }
   @media (max-width: 600px) {
     .srv-hero { padding: 4rem 1.25rem 5.5rem; }
-    .srv-sec { padding: 3.5rem 1.25rem; }
-    .pro-card, .pp-card { flex-basis: 100%; max-width: 100%; }
+    .srv-sec { padding: 3.5rem 1.15rem; }
+    .hero-actions { flex-direction: column; align-items: stretch; max-width: 300px; margin-inline: auto; gap: 0.8rem; }
+    .ht-btn-red, .ht-btn-white { width: 100%; text-align: center; box-sizing: border-box; padding: 0.9rem 1.4rem; }
+    .pro-slider-wrap { padding: 0 2.4rem; }
+    .pro-cards-track { padding: 0.75rem 4px 1.25rem; gap: 1rem; scroll-padding: 4px; }
+    .pro-slider-arrow { width: 34px; height: 34px; font-size: 1.2rem; }
+    .pro-card { flex: 0 0 calc(100% - 8px); min-width: 0; scroll-snap-align: center; padding: 1.5rem; }
+    .pole-cards-track { padding: 0.5rem 4px 1rem; gap: 1rem; scroll-padding: 4px; }
+    .pole-service-card { flex: 0 0 calc(100% - 8px); min-width: 0; scroll-snap-align: center; }
+    .pole-slider-stage { gap: 0.4rem; }
+    .srv-slide-btn { width: 34px; height: 34px; }
+    .btn-inbody-rdv, .btn-wa-direct-lg { width: 100%; text-align: center; box-sizing: border-box; padding: 0.9rem 1.25rem; }
     .inbody-card-content, .cta-form-glass { padding: 1.6rem; }
     .pro-table th, .pro-table td { padding: 0.85rem 1rem; font-size: 0.85rem; }
   }
