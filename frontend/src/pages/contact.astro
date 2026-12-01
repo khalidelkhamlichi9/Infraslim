@@ -235,7 +235,9 @@ const waBase = 'https://wa.me/212615109898';
        BANDEAU WHATSAPP DIRECT
   ============================================================ -->
   <div class="wa-big">
-    <div class="container" style="text-align:center;">
+    <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=1920&q=85" alt="INFRASLIM Agdal Rabat" class="wa-bg-photo" />
+    <div class="wa-bg-overlay"></div>
+    <div class="container wa-big-inner" style="text-align:center;">
       <span class="section-label" style="color:rgba(255,255,255,0.85)">Le moyen le plus rapide</span>
       <h2 class="wa-title">Prenez rendez-vous directement sur WhatsApp</h2>
       <p class="wa-text">Envoyez-nous un message. Notre équipe vous confirme votre rendez-vous dans les plus brefs délais, du lundi au samedi de 08h00 à 20h00.</p>
@@ -716,7 +718,7 @@ const waBase = 'https://wa.me/212615109898';
   }
   .parking-kais-pin {
     position: absolute;
-    top: 16px;
+    bottom: 16px;
     left: 16px;
     z-index: 5;
     background: #bb2026;
@@ -748,9 +750,31 @@ const waBase = 'https://wa.me/212615109898';
 
   /* WA Big Strip */
   .wa-big {
+    position: relative;
+    overflow: hidden;
     background: linear-gradient(135deg, #AF84AC 0%, #4A284B 100%);
     color: #FFFFFF;
     padding: 5.5rem 2rem;
+  }
+  .wa-bg-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    opacity: 0.25;
+    z-index: 0;
+  }
+  .wa-bg-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(175, 132, 172, 0.85) 0%, rgba(74, 40, 75, 0.9) 100%);
+    z-index: 1;
+  }
+  .wa-big-inner {
+    position: relative;
+    z-index: 2;
   }
   .wa-title {
     font-family: 'Josefin Sans', sans-serif;

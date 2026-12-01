@@ -4,9 +4,8 @@
    ===================================================================== */
 
 /* ─── CURSOR NATIF RESTAURÉ ─────────────────────────────────────────── */
-*, *::before, *::after { cursor: auto !important; }
-a, button, select, [role="button"], .faq-question, .tarif-tab, .filter-btn, .carousel-btn, .ht-dot { cursor: pointer !important; }
-input, textarea { cursor: text !important; }
+a, a *, button, button *, select, [role="button"], [role="button"] *, input[type="submit"], input[type="button"], label[for], .faq-question, .faq-question *, .tarif-tab, .filter-btn, .carousel-btn, .ht-dot, .o-dot, .s-dot, .hm-dot { cursor: pointer !important; }
+input:not([type="submit"]):not([type="button"]), textarea { cursor: text !important; }
 
 #cursor {
   position: fixed;
