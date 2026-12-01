@@ -3,6 +3,7 @@ export interface PrestationSection {
   paragraphs: string[];
   bullets?: string[];
   ordered?: string[];
+  table?: { headers: string[]; rows: string[][] };
 }
 
 export interface PrestationFAQ {
@@ -785,7 +786,7 @@ export const PRESTATIONS: PrestationData[] = [
     eyebrow: 'SOINS DU VISAGE · PROTOCOLE CIBLÉ FERMETÉ',
     h1: 'Soin anti-âge à Rabat, un protocole et non un soin unique',
     leadIntro: "Les premières ridules autour des yeux. L'ovale du visage qui se dessine moins nettement. Une peau qui met plus de temps à retrouver son éclat le matin. Notre soin anti-âge n'est pas un soin classique rallongé : c'est un protocole complet, qui combine plusieurs étapes et plusieurs actifs sur une séance longue, construite autour de la fermeté et du grain de peau.",
-    heroImage: 'https://images.unsplash.com/photo-1596755389378-c31d21fd1273?auto=format&fit=crop&w=1400&q=85',
+    heroImage: 'https://infraslim.ma/wp-content/uploads/2024/10/WhatsApp-Image-2024-09-26-at-14.13.21-2-1.jpeg',
     priceSingle: '800 DH le soin',
     priceNote: 'Protocole complet ciblé (environ 1 heure).',
     sections: [
@@ -852,7 +853,7 @@ export const PRESTATIONS: PrestationData[] = [
     eyebrow: 'SOINS DU VISAGE · PROTOCOLE CIBLÉ PURETÉ',
     h1: 'Soin anti-acné à Rabat',
     leadIntro: "L'acné n'est pas réservée à l'adolescence. Beaucoup de femmes en font pour la première fois à 25 ou 35 ans, souvent sur le bas du visage, la mâchoire et le menton. Notre soin anti-acné est un protocole complet qui agit sur trois fronts : l'excès de sébum, les impuretés installées dans les pores, et l'apaisement de la peau.",
-    heroImage: 'https://images.unsplash.com/photo-1598440947619-2c35fc9aa904?auto=format&fit=crop&w=1400&q=85',
+    heroImage: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1400&q=85',
     priceSingle: '800 DH le soin',
     priceNote: 'Protocole complet ciblé (environ 1 heure).',
     sections: [
@@ -945,9 +946,15 @@ export const PRESTATIONS: PrestationData[] = [
       {
         h2: 'Nos tarifs',
         paragraphs: [
-          "200 DH la zone · 2 000 DH le corps complet.",
           "Le corps complet devient avantageux dès que vous traitez plusieurs zones en même temps, ce qui est le cas le plus fréquent."
-        ]
+        ],
+        table: {
+          headers: ['Formule', 'Tarif'],
+          rows: [
+            ['Par zone (visage, aisselles, maillot, jambes...)', '200 DH'],
+            ['Corps complet', '2 000 DH']
+          ]
+        }
       },
       {
         h2: 'Comment préparer sa séance ?',
@@ -1250,8 +1257,21 @@ export const PRESTATIONS: PrestationData[] = [
       {
         h2: 'Tarifs épilation à la cire',
         paragraphs: [
-          "Jambes entières : 100 DH · Demi-jambes : 60 DH · Bras entiers : 70 DH · Aisselles : 50 DH · Maillot intégral : 100 DH · Visage : 100 DH · Duvet ou menton : 50 DH · Sourcils : 50 DH."
-        ]
+          "Toutes zones à la cire douce, sans engagement, en cabine privée."
+        ],
+        table: {
+          headers: ['Zone', 'Tarif'],
+          rows: [
+            ['Jambes entières', '100 DH'],
+            ['Demi-jambes', '60 DH'],
+            ['Bras entiers', '70 DH'],
+            ['Aisselles', '50 DH'],
+            ['Maillot intégral', '100 DH'],
+            ['Visage', '100 DH'],
+            ['Duvet ou menton', '50 DH'],
+            ['Sourcils', '50 DH']
+          ]
+        }
       }
     ],
     faq: [

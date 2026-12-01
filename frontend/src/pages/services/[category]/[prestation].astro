@@ -37,10 +37,10 @@ const faqSchema = {
        1. HERO PRESTATION FULL-BLEED + PARALLAX
   ============================================================ -->
   <section class="srv-hero">
-    <img src={data.heroImage} alt={data.h1} class="hero-bg-photo" />
+    <img src={data.heroImage} alt={data.h1} class="hero-bg-photo" onerror="this.onerror=null;this.src='https://infraslim.ma/wp-content/uploads/2024/10/879A0428.jpg';" />
     <div class="hero-photo-overlay"></div>
     <div class="srv-hero-inner">
-      <span class="hero-eyebrow">— {data.eyebrow}</span>
+      <span class="hero-eyebrow">{data.eyebrow}</span>
       <h1 class="hero-title">{data.h1}</h1>
       <p class="hero-desc">{data.leadIntro}</p>
       <div class="hero-actions">
@@ -69,7 +69,7 @@ const faqSchema = {
       </div>
       <div class="sc-item">
         <div class="sc-num">Agdal</div>
-        <div class="sc-label">Rabat · Lun–Sam</div>
+        <div class="sc-label">Rabat · Lun-Sam</div>
       </div>
     </div>
   </div>
@@ -100,11 +100,38 @@ const faqSchema = {
     const isReversed = idx % 2 === 1;
     const hasBullets = Boolean(sec.bullets && sec.bullets.length > 0);
     const hasOrdered = Boolean(sec.ordered && sec.ordered.length > 0);
+    const hasTable = Boolean(sec.table);
 
     return (
       <section class={`srv-sec ${isCream ? 'srv-sec-cream' : 'srv-sec-white'}`}>
         <div class="srv-container">
-          {hasBullets ? (
+          {hasTable ? (
+            <div class="reveal">
+              <div class="sec-head-center">
+                <span class="section-eyebrow">0{idx + 1} · GRILLE &amp; TARIFS</span>
+                <h2 class="section-title">{sec.h2}</h2>
+                {sec.paragraphs.map((p) => <p class="sec-intro-p">{p}</p>)}
+              </div>
+              <div class="pro-table-card">
+                <table class="pro-table">
+                  <thead>
+                    <tr>
+                      {sec.table!.headers.map((h) => <th>{h}</th>)}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {sec.table!.rows.map((row) => (
+                      <tr>
+                        {row.map((cell, cIdx) => (
+                          <td class={cIdx === row.length - 1 ? 'price-cell' : ''}>{cell}</td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          ) : hasBullets ? (
             <div class="reveal">
               <div class="sec-head-center">
                 <span class="section-eyebrow">— 0{idx + 1} · BÉNÉFICES CLÉS</span>
@@ -150,11 +177,21 @@ const faqSchema = {
                 <span class="section-eyebrow">— 0{idx + 1} · DÉTAILS DU PROTOCOLE</span>
                 <h2 class="section-title">{sec.h2}</h2>
                 <div class="divider"></div>
-                {sec.paragraphs.map((p) => <p class="split-p">{p}</p>)}
+                {sec.paragraphs.map((p) => {
+                  const isPriceCallout = /^\d[\d\s]*DH|^La séance coûte \d/i.test(p.trim());
+                  return isPriceCallout ? (
+                    <div class="price-callout-inline">
+                      <span class="pci-badge">Tarif</span>
+                      <p>{p}</p>
+                    </div>
+                  ) : (
+                    <p class="split-p">{p}</p>
+                  );
+                })}
               </div>
               <div class="split-visual parallax-img">
                 <div class="sv-frame img-wrap-zoom">
-                  <img src={data.heroImage} alt={sec.h2} />
+                  <img src={data.heroImage} alt={sec.h2} onerror="this.onerror=null;this.src='https://infraslim.ma/wp-content/uploads/2024/10/879A0428.jpg';" />
                   <div class="sv-overlay"></div>
                 </div>
                 <div class="floating-chip luxury-float" style="bottom: 18px; left: 18px;">
@@ -375,6 +412,9 @@ const faqSchema = {
   .split-layout.reversed .split-visual { order: 1; }
   .divider { width: 56px; height: 3px; background: #BB2026; margin: 1.1rem 0 1.5rem; }
   .split-p { font-size: 0.98rem; color: #4A4A4A; line-height: 1.85; margin-bottom: 1.1rem; }
+  .price-callout-inline { margin-top: 1.25rem; margin-bottom: 1.1rem; background: linear-gradient(135deg, #FAF7FA 0%, #FFFFFF 100%); border: 1px solid rgba(175,132,172,0.3); border-left: 4px solid #BB2026; border-radius: 12px; padding: 1.1rem 1.35rem; box-shadow: 0 8px 22px rgba(51,21,53,0.06); }
+  .pci-badge { display: inline-block; background: #BB2026; color: #FFFFFF; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.2rem 0.65rem; border-radius: 4px; margin-bottom: 0.5rem; }
+  .price-callout-inline p { margin: 0; font-size: 0.98rem; font-weight: 600; color: #2D2D2D; line-height: 1.65; }
 
   .split-visual { position: relative; height: 440px; }
   .sv-frame { width: 100%; height: 100%; border-radius: 16px; overflow: hidden; box-shadow: 0 22px 50px rgba(51,21,53,0.16); position: relative; }
@@ -393,6 +433,17 @@ const faqSchema = {
   .pro-next { right: 0; }
   .pc-num { font-family: 'Josefin Sans', sans-serif; font-size: 1.35rem; font-weight: 700; color: #BB2026; background: #FAF7FA; width: 42px; height: 42px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; border: 1px solid rgba(187,32,38,0.2); margin-bottom: 1rem; }
   .pro-card p { font-size: 0.95rem; color: #333; line-height: 1.7; margin: 0; }
+
+  /* Pro Table */
+  .pro-table-card { max-width: 780px; margin: 0 auto; background: #FFFFFF; border-radius: 16px; border: 1px solid rgba(175,132,172,0.28); overflow: hidden; box-shadow: 0 12px 35px rgba(51,21,53,0.07); }
+  .pro-table { width: 100%; border-collapse: collapse; text-align: left; }
+  .pro-table th { background: linear-gradient(135deg, #4A284B 0%, #6A3B6B 100%); padding: 1.05rem 1.6rem; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.12em; color: #FFFFFF; font-weight: 700; }
+  .pro-table th:last-child { text-align: right; }
+  .pro-table td { padding: 1rem 1.6rem; border-bottom: 1px solid rgba(175,132,172,0.14); font-size: 0.95rem; color: #2D2D2D; font-weight: 500; }
+  .pro-table tbody tr:nth-child(even) { background: #FAF7FA; }
+  .pro-table tbody tr:hover { background: rgba(175, 132, 172, 0.1); }
+  .pro-table tr:last-child td { border-bottom: none; }
+  .pro-table .price-cell { font-weight: 700; color: #BB2026; white-space: nowrap; text-align: right; }
 
   .pricing-inbody-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: stretch; }
   .pricing-card-pro { background: #FFFFFF; border-radius: 16px; padding: 2.5rem; border: 1px solid rgba(175,132,172,0.25); box-shadow: 0 12px 32px rgba(51,21,53,0.06); display: flex; flex-direction: column; justify-content: center; }
