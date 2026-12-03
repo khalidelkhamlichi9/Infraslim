@@ -43,7 +43,7 @@ export const PRESTATIONS: PrestationData[] = [
     eyebrow: 'SPORT NOUVELLE GÉNÉRATION · INFRAROUGE & VACUUM',
     h1: 'InfraBike à Rabat, le cardio qui travaille en profondeur',
     leadIntro: "Vous pédalez déjà, mais le bas du corps ne bouge pas. Vous enchaînez les séances de cardio sans voir de différence sur les cuisses et les hanches. C'est exactement ce que l'InfraBike vient changer. L'InfraBike est un vélo semi-allongé installé dans une cabine à infrarouge : pendant que vous pédalez, la chaleur infrarouge agit sur le bas du corps et un système de pression négative stimule la circulation. Une séance dure 30 minutes et permet de brûler jusqu'à 1 300 calories.",
-    heroImage: 'https://lh3.googleusercontent.com/d/1EM6R3amqsgU_f5QP56FCEq5BUqslQH8Z=w1600',
+    heroImage: '/home-centre-inset.jpg',
     priceSingle: '300 DH',
     pricePack: '1 500 DH les 10 séances (150 DH / séance)',
     priceNote: 'Les packs sont valables toute l\'année.',
@@ -115,7 +115,7 @@ export const PRESTATIONS: PrestationData[] = [
     eyebrow: 'SPORT NOUVELLE GÉNÉRATION · MARCHE VACUUM & INFRAROUGE',
     h1: 'Tapis roulant infrarouge à Rabat, marcher pour mincir',
     leadIntro: "Marcher est le geste le plus naturel qui soit. C'est aussi celui qu'on abandonne le plus vite quand il ne donne rien de visible. Le tapis roulant infrarouge est un tapis de marche installé dans une cabine fermée à la taille, qui combine chaleur infrarouge et pression négative. Vous marchez debout pendant 30 minutes, et la technologie fait le reste du travail sur le bas du corps.",
-    heroImage: 'https://lh3.googleusercontent.com/d/1sWlJed-VMmV3yxYh7XW9E8TvU4A9A1pD=w1600',
+    heroImage: '/hero-vacutherm.jpg',
     priceSingle: '300 DH',
     pricePack: '1 500 DH les 10 séances (150 DH / séance)',
     priceNote: 'Le pack reste valable toute l\'année.',
@@ -181,7 +181,7 @@ export const PRESTATIONS: PrestationData[] = [
     eyebrow: 'SPORT NOUVELLE GÉNÉRATION · MASSAGE ROULEAUX INFRAROUGE',
     h1: 'Infra Roller à Rabat, contre la cellulite et les jambes lourdes',
     leadIntro: "La cellulite n'est pas une question de poids. Des femmes très minces en ont, d'autres plus rondes n'en ont pas. C'est une affaire de tissus, de circulation et d'hormones, et c'est pour ça que maigrir ne la fait pas disparaître. L'Infra Roller associe un massage mécanique par rouleaux à la chaleur infrarouge : les rouleaux travaillent les tissus en profondeur pendant que la chaleur améliore la souplesse de la peau. Une séance dure 30 minutes.",
-    heroImage: '/infra-roller-rouge.jpg',
+    heroImage: '/infra-roller-bois.jpg',
     priceSingle: '300 DH',
     pricePack: '1 500 DH les 10 séances (150 DH / séance)',
     priceNote: 'Le pack est valable toute l\'année.',
@@ -527,7 +527,7 @@ export const PRESTATIONS: PrestationData[] = [
     eyebrow: 'SOINS DU VISAGE · ÉCLAT & HYDRATATION',
     h1: 'Hydrafacial à Rabat, le soin éclat sans éviction sociale',
     leadIntro: "Teint terne, pores visibles, peau qui tire ou qui brille selon les zones. Ce n'est pas un problème de peau grave, c'est une peau qui demande un vrai nettoyage. L'Hydrafacial est un soin du visage qui enchaîne nettoyage, exfoliation, extraction des impuretés et hydratation en une seule séance, grâce à un embout qui aspire et diffuse des sérums. Vous ressortez avec un teint net, immédiatement.",
-    heroImage: 'https://lh3.googleusercontent.com/d/15Dmx1JBBD0Ok6u3ZHrgFCnMCkZDA0l_V=w1600',
+    heroImage: '/hydrafacial-1.jpg',
     priceSingle: '400 DH le soin',
     priceNote: 'Les soins du visage se prennent à la séance.',
     sections: [
@@ -597,7 +597,7 @@ export const PRESTATIONS: PrestationData[] = [
     eyebrow: 'SOINS DU VISAGE · RÉGÉNÉRATION & COLLAGÈNE',
     h1: 'Microneedling à Rabat, contre les cicatrices et le relief',
     leadIntro: "L'acné est partie depuis longtemps, mais elle a laissé des marques. Des creux, un relief irrégulier, une peau qui accroche la lumière. Les crèmes n'y changent rien, parce que le problème n'est pas en surface. Le microneedling consiste à créer de micro-perforations contrôlées dans la peau à l'aide de fines aiguilles, déclenchant le processus naturel de réparation et la production de collagène.",
-    heroImage: 'https://lh3.googleusercontent.com/d/1RuW75aGBq00D_XGuXAEgCXniQBzHmkmS=w1600',
+    heroImage: '/microneedling-3.jpg',
     priceSingle: '450 DH le soin',
     priceNote: 'Les soins du visage se prennent à la séance.',
     sections: [
@@ -664,7 +664,7 @@ export const PRESTATIONS: PrestationData[] = [
     eyebrow: 'SOINS DU VISAGE · CHARBON ACTIF & LASER',
     h1: 'Carbon Peel à Rabat, pour un grain de peau affiné',
     leadIntro: "Votre peau brille dès le milieu de la journée. Les pores se voient sur les ailes du nez et les joues. Le maquillage ne tient pas et marque le relief. Le Carbon Peel combine l'application d'une fine couche de charbon actif et un passage au laser : le charbon pénètre dans les pores, le laser le cible, et l'ensemble est éliminé avec les impuretés qu'il a captées.",
-    heroImage: 'https://lh3.googleusercontent.com/d/1XqeQlr7fCWq2ANnvW1Y9ApLM2DInXt24=w1600',
+    heroImage: '/carbon-peel-1.jpg',
     priceSingle: '400 DH le soin',
     priceNote: 'Soin en cabine de 30 minutes.',
     sections: [
@@ -725,7 +725,7 @@ export const PRESTATIONS: PrestationData[] = [
     eyebrow: 'SOINS DU VISAGE · MASSAGE FACIAL JAPONAIS',
     h1: 'Massage Kobido à Rabat, le soin du visage sans appareil',
     leadIntro: "On pense souvent qu'un soin du visage efficace demande une machine. Le Kobido prouve le contraire depuis des siècles. C'est un massage facial japonais traditionnel, réalisé uniquement à la main, qui travaille les muscles du visage, du cou et du décolleté par une succession de mouvements rapides et de pressions précises.",
-    heroImage: 'https://lh3.googleusercontent.com/d/1XOIiKkXGTpEV8tUyUb1nx1qzdaNGuY4q=w1600',
+    heroImage: '/kobido-1.jpg',
     priceSingle: '400 DH le soin',
     priceNote: 'Séance de 45 min à 1 heure.',
     sections: [
@@ -786,7 +786,7 @@ export const PRESTATIONS: PrestationData[] = [
     eyebrow: 'SOINS DU VISAGE · PROTOCOLE CIBLÉ FERMETÉ',
     h1: 'Soin anti-âge à Rabat, un protocole et non un soin unique',
     leadIntro: "Les premières ridules autour des yeux. L'ovale du visage qui se dessine moins nettement. Une peau qui met plus de temps à retrouver son éclat le matin. Notre soin anti-âge n'est pas un soin classique rallongé : c'est un protocole complet, qui combine plusieurs étapes et plusieurs actifs sur une séance longue, construite autour de la fermeté et du grain de peau.",
-    heroImage: 'https://lh3.googleusercontent.com/d/1XAlDwAD6PfBAv8CSG99-3a6LXMbEMTE4=w1600',
+    heroImage: '/soin-anti-age-3.jpg',
     priceSingle: '800 DH le soin',
     priceNote: 'Protocole complet ciblé (environ 1 heure).',
     sections: [
@@ -853,7 +853,7 @@ export const PRESTATIONS: PrestationData[] = [
     eyebrow: 'SOINS DU VISAGE · PROTOCOLE CIBLÉ PURETÉ',
     h1: 'Soin anti-acné à Rabat',
     leadIntro: "L'acné n'est pas réservée à l'adolescence. Beaucoup de femmes en font pour la première fois à 25 ou 35 ans, souvent sur le bas du visage, la mâchoire et le menton. Notre soin anti-acné est un protocole complet qui agit sur trois fronts : l'excès de sébum, les impuretés installées dans les pores, et l'apaisement de la peau.",
-    heroImage: 'https://lh3.googleusercontent.com/d/1CPeXsGZ1VLYLTL7EizkH2msyJ_rgHNe1=w1600',
+    heroImage: '/soin-anti-acne-1.jpg',
     priceSingle: '800 DH le soin',
     priceNote: 'Protocole complet ciblé (environ 1 heure).',
     sections: [
@@ -924,7 +924,7 @@ export const PRESTATIONS: PrestationData[] = [
     eyebrow: 'ÉPILATION & LASER · ÉQUIPE 100 % FÉMININE',
     h1: 'Épilation définitive au laser diode à Rabat',
     leadIntro: "Des années de cire, de rasage, de repousse qui gratte et de rendez-vous à recaler. À un moment, on se demande combien tout cela a coûté. Le laser diode envoie une lumière absorbée par la mélanine du poil, transformée en chaleur, qui agit sur le follicule pileux. Séance après séance, le poil repousse plus fin, plus clair, puis plus du tout.",
-    heroImage: 'https://lh3.googleusercontent.com/d/1CPeXsGZ1VLYLTL7EizkH2msyJ_rgHNe1=w1400',
+    heroImage: '/epilation-laser.jpg',
     priceSingle: '200 DH la zone',
     pricePack: '2 000 DH le corps complet',
     sections: [
@@ -997,7 +997,7 @@ export const PRESTATIONS: PrestationData[] = [
     eyebrow: 'ÉPILATION & LASER · DÉTATOUAGE PROGRESSIF',
     h1: 'Détatouage au laser à Rabat',
     leadIntro: "Un tatouage fait à vingt ans ne raconte pas forcément la même chose à trente-cinq. Un prénom, un symbole, un trait de maquillage permanent qui a mal vieilli. Le détatouage au laser consiste à fragmenter les pigments d'encre en particules suffisamment fines pour que l'organisme les élimine naturellement. Le tatouage s'estompe progressivement, séance après séance.",
-    heroImage: 'https://lh3.googleusercontent.com/d/1tOEh0RP2eZTND9t_cePID6BoFurQLg52=w1600',
+    heroImage: '/detatouage-laser-1.jpg',
     priceSingle: '400 DH la zone',
     priceNote: 'Estimation du nombre de séances lors du 1er rendez-vous.',
     sections: [
@@ -1066,7 +1066,7 @@ export const PRESTATIONS: PrestationData[] = [
     eyebrow: 'SPORT NOUVELLE GÉNÉRATION · COACHING FÉMININ',
     h1: 'Renforcement musculaire avec coach à Rabat',
     leadIntro: "Un espace équipé de machines guidées, exclusivement réservé aux femmes, avec une coach qui vous accompagne. Gagner du muscle fait monter la dépense énergétique au repos et complète idéalement les séances de cardio infrarouge.",
-    heroImage: 'https://lh3.googleusercontent.com/d/164oVR35oi217nNjaIHsFvD9_R16Tq9_b=w1600',
+    heroImage: 'https://lh3.googleusercontent.com/d/1jNX--Yrxmt91CarGULQex9rgQ1jNbrMG=w1600',
     priceSingle: '300 DH',
     pricePack: '1 500 DH les 10 séances (150 DH / séance)',
     priceNote: 'Les packs sont valables toute l\'année.',
@@ -1193,7 +1193,7 @@ export const PRESTATIONS: PrestationData[] = [
     eyebrow: 'SOINS DU VISAGE · ENTRETIEN & PURETÉ',
     h1: 'Soin visage classique à Rabat',
     leadIntro: "Un soin complet d'entretien adapté à toutes les peaux pour nettoyer, hydrater et redonner de la fraîcheur à votre teint, au calme à Agdal.",
-    heroImage: 'https://lh3.googleusercontent.com/d/1ycnNvSy35XRA-lSKovDqiD9vaUI7abJp=w1600',
+    heroImage: '/soin-visage-classique-2.jpg',
     priceSingle: '400 DH',
     sections: [
       {
@@ -1222,7 +1222,7 @@ export const PRESTATIONS: PrestationData[] = [
     eyebrow: 'SOINS DU VISAGE · PROTOCOLE CIBLÉ',
     h1: 'Soin anti-taches à Rabat',
     leadIntro: "Un protocole ciblé et complet construit autour des taches pigmentaires et de l'uniformité du teint, combinant plusieurs étapes et actifs sur une séance approfondie.",
-    heroImage: 'https://lh3.googleusercontent.com/d/1S6B4BwSHNXh82FaRZXFVvVoxT3BwvfXq=w1600',
+    heroImage: '/soin-anti-taches-2.jpg',
     priceSingle: '800 DH',
     sections: [
       {
@@ -1251,31 +1251,48 @@ export const PRESTATIONS: PrestationData[] = [
     eyebrow: 'ÉPILATION & LASER · CIRE DOUCE 100 % FEMMES',
     h1: 'Épilation à la cire à Rabat',
     leadIntro: "Toutes zones, sans engagement, réalisée par notre équipe entièrement féminine dans une cabine privée et calme à Agdal.",
-    heroImage: 'https://lh3.googleusercontent.com/d/1tOEh0RP2eZTND9t_cePID6BoFurQLg52=w1600',
+    heroImage: '/epilation-cire-3.jpg',
     priceSingle: 'De 50 à 100 DH selon la zone',
     sections: [
       {
-        h2: 'Tarifs épilation à la cire',
+        h2: 'Une épilation douce dans un cadre 100 % féminin',
         paragraphs: [
-          "Toutes zones à la cire douce, sans engagement, en cabine privée."
+          "Se faire épiler demande avant tout de se sentir à l'aise. Chez INFRASLIM, chaque séance se déroule en cabine privée, réalisée exclusivement par nos praticiennes femmes, dans un centre strictement réservé aux femmes à Agdal.",
+          "Nous utilisons des cires douces sélectionnées pour respecter les peaux sensibles et limiter les rougeurs, avec une hygiène rigoureuse et des consommables à usage unique."
+        ]
+      },
+      {
+        h2: 'Toutes les zones traitées',
+        paragraphs: [
+          "Sans engagement et à la carte : choisissez une seule zone ou combinez plusieurs zones lors du même rendez-vous."
         ],
-        table: {
-          headers: ['Zone', 'Tarif'],
-          rows: [
-            ['Jambes entières', '100 DH'],
-            ['Demi-jambes', '60 DH'],
-            ['Bras entiers', '70 DH'],
-            ['Aisselles', '50 DH'],
-            ['Maillot intégral', '100 DH'],
-            ['Visage', '100 DH'],
-            ['Duvet ou menton', '50 DH'],
-            ['Sourcils', '50 DH']
-          ]
-        }
+        bullets: [
+          "Jambes entières (100 DH) & Demi-jambes (60 DH) : une peau nette, douce et uniforme pendant plusieurs semaines.",
+          "Aisselles (50 DH), Bras entiers (70 DH) & Maillot intégral (100 DH) : cire basse température adaptée aux zones délicates.",
+          "Visage complet (100 DH), Duvet ou menton (50 DH) & Sourcils (50 DH) : précision soignée et respect des peaux réactives."
+        ]
+      },
+      {
+        h2: 'Cire ou laser diode : que choisir ?',
+        paragraphs: [
+          "La cire est idéale si vous souhaitez un résultat immédiat sans engagement sur plusieurs séances, pour une petite zone ponctuelle ou avant un événement.",
+          "Elle reste également l'alternative privilégiée si vous êtes enceinte, si vous venez de vous exposer au soleil, ou sur les poils très clairs ou blancs que le laser ne cible pas."
+        ]
+      },
+      {
+        h2: 'Comment préparer votre séance ?',
+        paragraphs: [
+          "Pour une accroche optimale, prévoyez une longueur de poil d'environ 3 à 5 mm (deux à trois semaines après le dernier rasage). Évitez d'appliquer une crème ou une huile corporelle juste avant le rendez-vous.",
+          "Un gommage doux 48 heures avant la séance aide à prévenir les poils incarnés, et l'hydratation quotidienne prolonge la douceur de la peau."
+        ]
       }
     ],
     faq: [
-      { q: 'Faut-il prendre rendez-vous ?', a: "Oui, toutes nos prestations se font sur rendez-vous." }
+      { q: 'Faut-il prendre rendez-vous ?', a: "Oui, toutes nos prestations se font sur rendez-vous afin de vous accueillir sans attente en cabine privée." },
+      { q: 'Quelle longueur de poil faut-il avant la séance ?', a: "Environ 3 à 5 mm, soit deux à trois semaines sans rasage ni épilation, pour que la cire retire le poil dès la racine." },
+      { q: 'La cire convient-elle aux peaux sensibles ?', a: "Oui, nous utilisons une cire douce à température maîtrisée qui respecte les zones délicates comme le maillot, les aisselles et le visage." },
+      { q: 'Peut-on faire une épilation à la cire pendant la grossesse ?', a: "Oui, contrairement au laser, l'épilation à la cire reste tout à fait possible pendant la grossesse." },
+      { q: 'Combien de temps la peau reste-t-elle nette ?', a: "En moyenne entre trois et quatre semaines, avec une repousse progressivement plus fine." }
     ],
     related: [
       { label: 'Épilation & Laser', href: '/services/epilation-laser' },
@@ -1293,7 +1310,7 @@ export const PRESTATIONS: PrestationData[] = [
     eyebrow: 'HAMMAM · RITUEL ESSENTIEL',
     h1: 'Hammam Infraslim à Rabat',
     leadIntro: "Le rituel essentiel dans un espace 100 % femmes à Agdal : vapeur chaude, savon noir à l'huile d'olive, gommage au gant kessa et rinçage. Tout est fourni sur place.",
-    heroImage: 'https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=1400&q=85',
+    heroImage: '/hammam-3.jpg',
     priceSingle: '150 DH',
     sections: [
       {
@@ -1322,7 +1339,7 @@ export const PRESTATIONS: PrestationData[] = [
     eyebrow: 'HAMMAM · RITUEL COMPLET',
     h1: 'Hammam Royal à Rabat',
     leadIntro: "La version complète et enveloppante du hammam traditionnel dans notre sanctuaire 100 % féminin à Agdal, pour un moment plus long de purification et de sérénité.",
-    heroImage: 'https://lh3.googleusercontent.com/d/14byXPEM1Mgp6F7WoNv3Z7RPwbR1sRy-Z=w1600',
+    heroImage: '/hammam-4.jpg',
     priceSingle: '250 DH',
     sections: [
       {

@@ -753,11 +753,18 @@ const waBase = 'https://wa.me/212615109898';
     overflow: hidden;
     background: #2D2D2D;
     color: #FFFFFF;
-    padding: 7.5rem 2rem;
-    min-height: 460px;
+    padding: 3rem 2rem;
+    height: 520px;
     display: flex;
     align-items: center;
     justify-content: center;
+  }
+  @media (max-width: 768px) {
+    .wa-big {
+      height: auto;
+      min-height: 420px;
+      padding: 4.5rem 1.25rem;
+    }
   }
   .wa-bg-photo {
     position: absolute;

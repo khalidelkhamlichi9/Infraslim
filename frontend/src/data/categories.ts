@@ -280,7 +280,7 @@ export const CATEGORIES: CategoryData[] = [
     eyebrow: '04 · LASER & ÉPILATION · ÉQUIPE 100 % FÉMININE',
     h1: 'Épilation définitive au laser à Rabat',
     leadIntro: "Se faire épiler demande de la confiance. C'est une zone intime, une position inconfortable, et souvent une gêne qu'on n'exprime pas. Chez INFRASLIM, l'épilation est réalisée par une équipe entièrement féminine, dans un centre où aucun homme n'entre. Nous proposons l'épilation définitive au laser diode, l'épilation à la cire et le détatouage, à Agdal.",
-    heroImage: 'https://lh3.googleusercontent.com/d/1CPeXsGZ1VLYLTL7EizkH2msyJ_rgHNe1=w1400',
+    heroImage: '/epilation-laser.jpg',
     sections: [
       {
         h2: "Comment fonctionne l'épilation au laser diode ?",
@@ -360,7 +360,7 @@ export const CATEGORIES: CategoryData[] = [
     eyebrow: '05 · RITUELS & BIEN-ÊTRE · ESPACE 100 % FÉMININ',
     h1: 'Hammam traditionnel à Rabat',
     leadIntro: "Au Maroc, le hammam n'est pas un soin exotique, c'est un rituel qu'on connaît depuis l'enfance. Ce qu'on cherche en grandissant, c'est de pouvoir le vivre au calme, dans un endroit propre, sans bousculade. Notre hammam propose le rituel complet, savon noir, gommage au kessa et rinçage, dans un espace réservé aux femmes à Agdal. Il se prend seul, ou en prolongement d'une séance de sport ou d'un soin.",
-    heroImage: 'https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=1400&q=85',
+    heroImage: '/hammam-hero.jpg',
     sections: [
       {
         h2: 'Le déroulé du rituel',

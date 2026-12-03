@@ -54,10 +54,11 @@ const categorySectionPhotos: Record<string, string[]> = {
     'https://lh3.googleusercontent.com/d/1jwZefFiFIorkyChCgHt0zc1S-HdoVtOK=w1400',
   ],
   'epilation-laser': [
-    'https://lh3.googleusercontent.com/d/1tOEh0RP2eZTND9t_cePID6BoFurQLg52=w1400',
-    'https://lh3.googleusercontent.com/d/1-Q3pBvkEIB-OK5bJkKBlUzdsSspmkNmR=w1400',
-    'https://lh3.googleusercontent.com/d/1CPeXsGZ1VLYLTL7EizkH2msyJ_rgHNe1=w1400',
-    'https://lh3.googleusercontent.com/d/1HwVXUYRW7sVTK9ZdDyFDk63dr4oxXVdf=w1400',
+    '/epilation-laser.jpg',
+    '/epilation-laser-2.jpg',
+    '/epilation-laser-3.jpg',
+    '/epilation-laser-4.jpg',
+    '/epilation-laser-5.jpg',
   ],
   'hammam': [
     '/hammam-hero.jpg',
@@ -66,9 +67,102 @@ const categorySectionPhotos: Record<string, string[]> = {
     '/hammam-4.jpg',
   ],
 };
+const prestationSectionPhotos: Record<string, string[]> = {
+  'infrabike': [
+    'https://lh3.googleusercontent.com/d/1EM6R3amqsgU_f5QP56FCEq5BUqslQH8Z=w1400',
+    'https://lh3.googleusercontent.com/d/1sPN6leErwnXzswow6L762PILz1f_g1NJ=w1400',
+    'https://lh3.googleusercontent.com/d/1CmB8on2QyGRuyU_pt3FAB9VPW54WMi_9=w1400',
+    'https://lh3.googleusercontent.com/d/1idoBmTI6vzvFpSP5DHZGpMlp_SlGmImR=w1400',
+  ],
+  'tapis-roulant-infrarouge': [
+    '/hero-vacutherm.jpg',
+    '/home-centre-main.jpg',
+    '/infra-roller-rouge.jpg',
+    'https://lh3.googleusercontent.com/d/1nwInNfAm2JKCBkRde4JrfPqdm71c3bis=w1400',
+    'https://lh3.googleusercontent.com/d/1sWlJed-VMmV3yxYh7XW9E8TvU4A9A1pD=w1400',
+  ],
+  'infra-roller': [
+    '/infra-roller-4.jpg',
+    '/infra-roller-2.jpg',
+    '/infra-roller-bois.jpg',
+  ],
+  'renforcement-musculaire': [
+    'https://lh3.googleusercontent.com/d/1jNX--Yrxmt91CarGULQex9rgQ1jNbrMG=w1400',
+    'https://lh3.googleusercontent.com/d/164oVR35oi217nNjaIHsFvD9_R16Tq9_b=w1400',
+    'https://lh3.googleusercontent.com/d/1Vgh_nJ5p70JKFXFG2HLJpRKxOU_diH2L=w1400',
+  ],
+  'hammam-infraslim': [
+    '/hammam-3.jpg',
+    '/hammam-2.jpg',
+  ],
+  'hammam-royal': [
+    '/hammam-4.jpg',
+    '/hammam-hero.jpg',
+  ],
+  'carbon-peel': [
+    '/carbon-peel-1.jpg',
+    '/carbon-peel-2.jpg',
+    '/carbon-peel-3.jpg',
+    '/carbon-peel-4.jpg',
+    '/carbon-peel-5.jpg',
+  ],
+  'epilation-cire': [
+    '/epilation-cire-3.jpg',
+    '/epilation-cire-1.jpg',
+    '/epilation-cire-2.jpg',
+    '/epilation-cire-4.jpg',
+    '/epilation-cire-5.jpg',
+  ],
+  'detatouage-laser': [
+    '/detatouage-laser-1.jpg',
+    '/detatouage-laser-2.jpg',
+    '/detatouage-laser-3.jpg',
+    '/detatouage-laser-4.jpg',
+    '/detatouage-laser-5.jpg',
+  ],
+  'hydrafacial': [
+    '/hydrafacial-1.jpg',
+    '/hydrafacial-2.jpg',
+    '/hydrafacial-3.jpg',
+    '/hydrafacial-4.jpg',
+    '/hydrafacial-5.jpg',
+  ],
+  'microneedling': [
+    '/microneedling-3.jpg',
+    '/microneedling-1.jpg',
+    '/microneedling-2.jpg',
+    '/microneedling-4.jpg',
+    '/microneedling-5.jpg',
+  ],
+  'kobido': [
+    '/kobido-1.jpg',
+    '/kobido-2.jpg',
+    '/kobido-3.jpg',
+  ],
+  'soin-anti-age': [
+    '/soin-anti-age-3.jpg',
+    '/soin-anti-age-1.jpg',
+    '/soin-anti-age-2.jpg',
+  ],
+  'soin-anti-taches': [
+    '/soin-anti-taches-2.jpg',
+    '/soin-anti-taches-1.jpg',
+    '/soin-anti-taches-3.jpg',
+  ],
+  'soin-anti-acne': [
+    '/soin-anti-acne-1.jpg',
+    '/soin-anti-acne-2.jpg',
+  ],
+  'soin-visage-classique': [
+    '/soin-visage-classique-1.jpg',
+    '/soin-visage-classique-2.jpg',
+  ],
+};
 const heroIdMatch = data.heroImage.match(/\/d\/([^/=]+)/);
 const heroId = heroIdMatch ? heroIdMatch[1] : '';
-const pool = (categorySectionPhotos[data.category] || [data.heroImage]).filter((u) => !heroId || !u.includes(heroId));
+const basePool = prestationSectionPhotos[data.slug] || categorySectionPhotos[data.category] || [data.heroImage];
+const filteredPool = basePool.filter((u) => (heroId ? !u.includes(heroId) : u !== data.heroImage));
+const pool = basePool.length > 2 && filteredPool.length > 0 ? filteredPool : basePool;
 const secPhotos = pool.length > 0 ? pool : [data.heroImage];
 
 const faqSchema = {
@@ -495,9 +589,9 @@ const faqSchema = {
   .pci-badge { display: inline-block; background: #BB2026; color: #FFFFFF; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.2rem 0.65rem; border-radius: 4px; margin-bottom: 0.5rem; }
   .price-callout-inline p { margin: 0; font-size: 0.98rem; font-weight: 600; color: #2D2D2D; line-height: 1.65; }
 
-  .split-visual { position: relative; height: 440px; }
-  .sv-frame { width: 100%; height: 100%; border-radius: 16px; overflow: hidden; box-shadow: 0 22px 50px rgba(145, 100, 142, 0.16); position: relative; }
-  .sv-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center 68%; }
+  .split-visual { position: relative; height: auto; }
+  .sv-frame { width: 100%; height: auto; border-radius: 16px; overflow: hidden; box-shadow: 0 22px 50px rgba(145, 100, 142, 0.16); position: relative; }
+  .sv-frame img { width: 100%; height: auto; max-height: 640px; display: block; object-fit: cover; object-position: center 15%; }
   .sv-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(145, 100, 142, 0.45) 100%); pointer-events: none; }
 
   .pro-slider-wrap { position: relative; padding: 0 3.2rem; }
@@ -595,7 +689,7 @@ const faqSchema = {
     .icp-content { padding: 2rem 1.75rem; }
     .split-layout.reversed .split-text { order: 1; }
     .split-layout.reversed .split-visual { order: 2; }
-    .split-visual { height: 320px; }
+    .split-visual { height: auto; }
     .pro-card { flex: 0 0 calc((100% - 1.5rem) / 2); }
     .pro-slider-compact .pro-cards-track { justify-content: flex-start; }
   }
@@ -616,7 +710,7 @@ const faqSchema = {
   @media (max-width: 480px) {
     .stats-card-white { padding: 1.25rem 1rem; gap: 1rem; }
     .sc-num { font-size: 1.4rem; }
-    .split-visual { height: 260px; }
+    .split-visual { height: auto; }
     .floating-chip { font-size: 0.7rem; padding: 0.4rem 0.85rem; bottom: 12px !important; left: 12px !important; }
   }
 </style>
