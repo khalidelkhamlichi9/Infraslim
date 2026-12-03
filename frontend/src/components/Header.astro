@@ -49,6 +49,7 @@ const megaUniverses = [
     tagline: "Protocoles médico-esthétiques et massages liftants pour réveiller votre éclat.",
     href: "/services/soins-visage",
     img: "https://lh3.googleusercontent.com/d/15Dmx1JBBD0Ok6u3ZHrgFCnMCkZDA0l_V=w1000",
+    imgPos: "center 62%",
     countLabel: "8 soins",
     items: [
       { label: "Hydrafacial", price: "400 DH", href: "/services/soins-visage/hydrafacial" },
@@ -140,7 +141,7 @@ const megaUniverses = [
                 {megaUniverses.map((u, idx) => (
                   <div class={`mega-panel ${idx === 0 ? "active" : ""}`} data-mega-panel={u.id}>
                     <div class="mega-panel-banner">
-                      <img src={u.img} alt={u.title} referrerpolicy="no-referrer" />
+                      <img src={u.img} alt={u.title} referrerpolicy="no-referrer" style={(u as any).imgPos ? `object-position: ${(u as any).imgPos};` : undefined} />
                       <div class="mpb-text">
                         <span class="mpb-eyebrow">{u.eyebrow}</span>
                         <h3>{u.title}</h3>
