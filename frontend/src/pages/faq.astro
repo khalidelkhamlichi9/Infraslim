@@ -79,7 +79,7 @@ const faqSchema = {
        HERO FAQ (LUXE ÉDITORIAL + RECHERCHE & COMPTEURS)
   ============================================================ -->
   <section class="faq-hero">
-    <img src="https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=1920&q=85" alt="Questions Fréquentes INFRASLIM Agdal" class="hero-bg-photo" />
+    <img src="https://lh3.googleusercontent.com/d/1HwVXUYRW7sVTK9ZdDyFDk63dr4oxXVdf=w2000" alt="Questions Fréquentes INFRASLIM Agdal" class="hero-bg-photo" />
     <div class="hero-photo-overlay"></div>
     <div class="faq-hero-frame" aria-hidden="true"></div>
     <div class="faq-hero-inner">
@@ -172,7 +172,9 @@ const faqSchema = {
        BANDEAU DE CONTACT
   ============================================================ -->
   <div class="contact-strip">
-    <div class="container" style="text-align:center;">
+    <img src="/home-centre-inset.jpg" alt="" class="cta-bg-photo" aria-hidden="true" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1TP5FHODTgfWFZSjjcg0w6BDMaGcGqICM=w1600';" />
+    <div class="cta-bg-overlay"></div>
+    <div class="container" style="text-align:center; position: relative; z-index: 2;">
       <h2 class="cs-title">Votre question n'est pas ici ?</h2>
       <p class="cs-text">Notre équipe est disponible du lundi au samedi de 08h00 à 20h00 pour répondre à toutes vos interrogations avec bienveillance.</p>
       <div class="cs-buttons">
@@ -183,14 +185,14 @@ const faqSchema = {
           06 15 10 98 98
         </a>
       </div>
-      <div class="faq-internal-links" style="margin-top:2.2rem; padding-top:1.5rem; border-top:1px solid rgba(255,255,255,0.22); display:flex; flex-wrap:wrap; justify-content:center; gap:0.75rem; font-size:0.85rem;">
-        <a href="/contact" style="color:#fff; text-decoration:none;">Contact</a>
+      <div class="faq-internal-links" style="margin-top:2.2rem; padding-top:1.5rem; border-top:1px solid rgba(175,132,172,0.22); display:flex; flex-wrap:wrap; justify-content:center; gap:0.75rem; font-size:0.85rem;">
+        <a href="/contact" style="color:#6B636B; text-decoration:none;">Contact</a>
         <span style="opacity:0.5;">·</span>
-        <a href="/tarifs" style="color:#fff; text-decoration:none;">Tarifs</a>
+        <a href="/tarifs" style="color:#6B636B; text-decoration:none;">Tarifs</a>
         <span style="opacity:0.5;">·</span>
-        <a href="/le-centre" style="color:#fff; text-decoration:none;">Le centre</a>
+        <a href="/le-centre" style="color:#6B636B; text-decoration:none;">Le centre</a>
         <span style="opacity:0.5;">·</span>
-        <a href="/services" style="color:#fff; text-decoration:none;">Services</a>
+        <a href="/services" style="color:#6B636B; text-decoration:none;">Services</a>
       </div>
     </div>
   </div>
@@ -284,7 +286,7 @@ const faqSchema = {
   }
 
   .faq-hero {
-    background: linear-gradient(135deg, #AF84AC 0%, #4A284B 100%);
+    background: linear-gradient(135deg, #AF84AC 0%, #91648e 100%);
     color: #FFFFFF;
     padding: 5.5rem 2rem 5rem;
     text-align: center;
@@ -302,7 +304,7 @@ const faqSchema = {
   .hero-photo-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(135deg, rgba(175, 132, 172, 0.82) 0%, rgba(74, 40, 75, 0.88) 100%);
+    background: linear-gradient(135deg, rgba(175, 132, 172, 0.82) 0%, rgba(145, 100, 142, 0.88) 100%);
   }
   .faq-hero-frame {
     position: absolute;
@@ -399,7 +401,7 @@ const faqSchema = {
   .faq-pill {
     border: 1px solid rgba(175,132,172,0.3);
     background: #FAF7FA;
-    color: #4A284B;
+    color: #91648e;
     font-family: 'Poppins', sans-serif;
     font-size: 0.78rem;
     font-weight: 600;
@@ -420,7 +422,7 @@ const faqSchema = {
   .faq-expand-all {
     background: transparent;
     border: 1px solid rgba(74,40,75,0.28);
-    color: #4A284B;
+    color: #91648e;
     font-family: 'Poppins', sans-serif;
     font-size: 0.78rem;
     font-weight: 600;
@@ -442,7 +444,7 @@ const faqSchema = {
     background: #FFFFFF;
     border-radius: 14px;
     border: 1px solid var(--border);
-    color: #4A284B;
+    color: #91648e;
     font-size: 0.95rem;
     margin-bottom: 2.5rem;
   }
@@ -528,7 +530,7 @@ const faqSchema = {
     display: grid;
     grid-template-columns: 0.9fr 1.2fr;
     margin-bottom: 4rem;
-    box-shadow: 0 12px 35px rgba(51,21,53,0.06);
+    box-shadow: 0 12px 35px rgba(145,100,142,0.06);
   }
   .fvb-photo {
     min-height: 240px;
@@ -695,22 +697,43 @@ const faqSchema = {
     color: #555555;
   }
 
-  /* Contact Strip — même design que CTA Tarifs */
+  /* Contact Strip — fond clair teinté mauve avant le Footer */
   .contact-strip {
-    background: linear-gradient(135deg, #AF84AC 0%, #4A284B 100%);
-    color: #FFFFFF;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #F7F3F7 0%, #EFE3EF 100%);
+    color: #2D2D2D;
     padding: 5.5rem 2rem;
+    border-top: 1px solid rgba(175, 132, 172, 0.26);
+  }
+  .cta-bg-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    opacity: 1;
+    z-index: 0;
+  }
+  .cta-bg-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(247, 243, 247, 0.68) 0%, rgba(232, 214, 232, 0.76) 100%);
+    backdrop-filter: blur(1.5px);
+    z-index: 1;
   }
   .cs-title {
     font-family: 'Josefin Sans', sans-serif;
     font-size: clamp(2rem, 4vw, 3.2rem);
     font-weight: 700;
-    color: #FFFFFF;
+    color: #2D2D2D;
     margin-bottom: 1rem;
   }
   .cs-text {
     font-size: 1rem;
-    color: rgba(255,255,255,0.92);
+    color: #3F383F;
+    font-weight: 500;
     margin: 0 auto 2.5rem;
     max-width: 620px;
     line-height: 1.8;
@@ -732,12 +755,12 @@ const faqSchema = {
     border-radius: 30px;
     text-decoration: none;
     transition: all 0.3s;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    box-shadow: 0 8px 20px rgba(187,32,38,0.22);
   }
   .btn-wa:hover { background: #99181d; transform: translateY(-2px); }
   .btn-tel {
-    border: 2px solid rgba(255,255,255,0.85);
-    color: #FFFFFF !important;
+    border: 2px solid #bb2026;
+    color: #bb2026 !important;
     padding: 0.95rem 2.5rem;
     font-size: 0.82rem;
     letter-spacing: 0.1em;
@@ -746,12 +769,11 @@ const faqSchema = {
     border-radius: 30px;
     text-decoration: none;
     transition: all 0.3s;
-    background: rgba(255,255,255,0.1);
-    backdrop-filter: blur(4px);
+    background: transparent;
   }
   .btn-tel:hover {
-    background: #FFFFFF;
-    color: #AF84AC !important;
+    background: #bb2026;
+    color: #FFFFFF !important;
     transform: translateY(-2px);
   }
 

@@ -13,7 +13,7 @@ const megaUniverses = [
     title: "Sport Nouvelle Génération",
     tagline: "Brûlez jusqu'à 1 300 calories en 30 minutes grâce à l'infrarouge et au vacuum.",
     href: "/services/sport-nouvelle-generation",
-    img: "https://infraslim.ma/wp-content/uploads/2024/10/WhatsApp-Image-2024-09-12-at-12.02.48-1.jpeg",
+    img: "https://lh3.googleusercontent.com/d/1kHnI3pufrkqNgpqTr9y5vT9Fxg4Hllwb=w1000",
     countLabel: "4 soins",
     items: [
       { label: "InfraBike", price: "300 DH", href: "/services/sport-nouvelle-generation/infrabike" },
@@ -29,7 +29,7 @@ const megaUniverses = [
     title: "Soins Amincissants",
     tagline: "Ciblez les zones rebelles, lissez la cellulite et libérez la rétention d'eau.",
     href: "/services/soins-amincissants",
-    img: "https://infraslim.ma/wp-content/uploads/2024/10/879A0428.jpg",
+    img: "https://lh3.googleusercontent.com/d/1tOEh0RP2eZTND9t_cePID6BoFurQLg52=w1000",
     countLabel: "7 soins",
     items: [
       { label: "VelaShape", price: "300 DH", href: "/services/soins-amincissants/velashape" },
@@ -48,7 +48,7 @@ const megaUniverses = [
     title: "Soins du Visage",
     tagline: "Protocoles médico-esthétiques et massages liftants pour réveiller votre éclat.",
     href: "/services/soins-visage",
-    img: "https://infraslim.ma/wp-content/uploads/2024/10/WhatsApp-Image-2024-09-26-at-14.13.21-2-1.jpeg",
+    img: "https://lh3.googleusercontent.com/d/15Dmx1JBBD0Ok6u3ZHrgFCnMCkZDA0l_V=w1000",
     countLabel: "8 soins",
     items: [
       { label: "Hydrafacial", price: "400 DH", href: "/services/soins-visage/hydrafacial" },
@@ -118,7 +118,7 @@ const megaUniverses = [
             <div class="mega-showcase">
               <!-- Colonne gauche : Sélecteur interactif des 5 univers -->
               <div class="mega-rail" role="tablist" aria-label="Catégories de soins">
-                <div class="mega-rail-label">Nos 5 Univers de Soins</div>
+                <div class="mega-rail-label">Nos Services</div>
                 {megaUniverses.map((u, idx) => (
                   <a
                     href={u.href}
@@ -191,22 +191,60 @@ const megaUniverses = [
     </button>
   </nav>
 
-  <!-- Menu Mobile Déroulant -->
-  <div class="mobile-menu" id="mobile-menu">
-    <a href="/le-centre" class="mob-link">Le Centre</a>
-    <a href="/services" class="mob-link">Tous nos Services</a>
-    <div class="mobile-sublinks">
-      <a href="/services/sport-nouvelle-generation" class="mob-sub">· Sport Infrarouge</a>
-      <a href="/services/soins-amincissants" class="mob-sub">· Soins Amincissants</a>
-      <a href="/services/soins-visage" class="mob-sub">· Soins du Visage</a>
-      <a href="/services/epilation-laser" class="mob-sub">· Épilation &amp; Laser</a>
-      <a href="/hammam" class="mob-sub">· Hammam Traditionnel</a>
+  <!-- Menu Mobile Déroulant (Plein écran avec Mega Menu Services interactif) -->
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <div class="mob-drawer-bar">
+      <a href="/" class="mob-drawer-logo" aria-label="INFRASLIM Accueil">
+        <img src="/logo-infraslim-transparent.png" onerror="this.onerror=null;this.src='/logo-infraslim.jpg';" alt="INFRASLIM" />
+      </a>
+      <button type="button" class="mob-drawer-close" id="mobDrawerClose" aria-label="Fermer le menu">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
     </div>
-    <a href="/tarifs" class="mob-link">Tarifs</a>
-    <a href="/blog" class="mob-link">Blog</a>
-    <a href="/faq" class="mob-link">FAQ</a>
-    <a href="/contact" class="mob-link">Contact</a>
-    <a href="https://wa.me/212615109898?text=Bonjour%20INFRASLIM%2C%20je%20souhaite%20prendre%20rendez-vous." target="_blank" rel="noopener" class="mobile-cta mob-link">WhatsApp</a>
+
+    <div class="mob-drawer-scroll">
+      <a href="/le-centre" class="mob-link">Le Centre</a>
+
+      <div class="mob-mega-wrap">
+        <button type="button" class="mob-mega-head" id="mobServicesToggle" aria-expanded="true" aria-label="Afficher les pôles de services">
+          <span class="mob-mega-title">Services</span>
+          <span class="mob-mega-toggle">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg>
+          </span>
+        </button>
+
+        <div class="mob-mega-list open" id="mobServicesList">
+          {megaUniverses.map((u, idx) => (
+            <div class={`mob-uni-card ${idx === 0 ? "open" : ""}`}>
+              <button type="button" class="mob-uni-btn" aria-expanded={idx === 0 ? "true" : "false"}>
+                <span class="mub-num">{u.num}</span>
+                <span class="mub-title">{u.title}</span>
+                <span class="mub-count">{u.countLabel}</span>
+                <svg class="mub-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+              <div class="mob-uni-body">
+                <div class="mob-uni-services">
+                  {u.items.map((item) => (
+                    <a href={item.href} class="mob-srv-chip">
+                      <span>{item.label}</span>
+                      <span class="msc-go">→</span>
+                    </a>
+                  ))}
+                </div>
+                <a href={u.href} class="mob-uni-all">Explorer le pôle {u.title} →</a>
+              </div>
+            </div>
+          ))}
+          <a href="/services" class="mob-all-services-link">Voir tous nos services →</a>
+        </div>
+      </div>
+
+      <a href="/tarifs" class="mob-link">Tarifs</a>
+      <a href="/blog" class="mob-link">Blog</a>
+      <a href="/faq" class="mob-link">FAQ</a>
+      <a href="/contact" class="mob-link">Contact</a>
+      <a href="https://wa.me/212615109898?text=Bonjour%20INFRASLIM%2C%20je%20souhaite%20prendre%20rendez-vous." target="_blank" rel="noopener" class="mobile-cta mob-link">Réserver sur WhatsApp →</a>
+    </div>
   </div>
 </header>
 
@@ -216,6 +254,9 @@ const megaUniverses = [
     top: 0;
     left: 0;
     right: 0;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
     z-index: 1000;
     background: #FFFFFF;
     box-shadow: 0px 28px 24px -33px rgba(0, 0, 0, 0.09);
@@ -348,7 +389,7 @@ const megaUniverses = [
     -webkit-backdrop-filter: blur(22px);
     border-top: 1px solid rgba(175, 132, 172, 0.28);
     border-bottom: 3px solid #AF84AC;
-    box-shadow: 0 28px 65px rgba(74, 40, 75, 0.16);
+    box-shadow: 0 28px 65px rgba(145, 100, 142, 0.18);
     opacity: 0;
     visibility: hidden;
     transform: translateY(10px);
@@ -414,7 +455,7 @@ const megaUniverses = [
   .mega-rail-item.active {
     background: #FFFFFF;
     border-left-color: #BB2026;
-    box-shadow: 0 6px 18px rgba(74, 40, 75, 0.08);
+    box-shadow: 0 6px 18px rgba(145, 100, 142, 0.12);
     transform: translateX(3px);
   }
   .mri-num {
@@ -422,7 +463,7 @@ const megaUniverses = [
     height: 30px;
     border-radius: 50%;
     background: rgba(175, 132, 172, 0.16);
-    color: #4A284B;
+    color: #91648e;
     font-family: 'Josefin Sans', sans-serif;
     font-size: 0.78rem;
     font-weight: 700;
@@ -636,7 +677,7 @@ const megaUniverses = [
   .mbb-link {
     font-size: 0.78rem;
     font-weight: 600;
-    color: #4A284B;
+    color: #91648e;
     text-decoration: none;
   }
   .mbb-link:hover {
@@ -682,47 +723,249 @@ const megaUniverses = [
   .mobile-menu {
     display: none;
     position: fixed;
-    top: 78px; left: 0; right: 0; bottom: 0;
+    inset: 0;
+    width: 100%;
+    height: 100dvh;
     background: #FFFFFF;
-    z-index: 999;
+    z-index: 9999;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 1rem;
-    overflow-y: auto;
-    padding: 2rem 1rem;
+    overflow: hidden;
+    box-sizing: border-box;
   }
   .mobile-menu.open { display: flex; }
+  .mob-drawer-bar {
+    height: 70px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1rem;
+    border-bottom: 1px solid rgba(175, 132, 172, 0.22);
+    background: #FFFFFF;
+  }
+  .mob-drawer-logo {
+    display: inline-flex;
+    align-items: center;
+    height: 54px;
+    width: 185px;
+    overflow: hidden;
+  }
+  .mob-drawer-logo img {
+    width: 185px;
+    height: 185px;
+    object-fit: cover;
+    object-position: center;
+    mix-blend-mode: multiply;
+  }
+  .mob-drawer-close {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #FAF7FA;
+    border: 1px solid rgba(175, 132, 172, 0.3);
+    color: #2D2D2D;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .mob-drawer-scroll {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.65rem;
+    padding: 1.25rem 1rem 2.5rem;
+    box-sizing: border-box;
+  }
   .mobile-menu a.mob-link {
     font-family: 'Josefin Sans', sans-serif;
-    font-size: 1.5rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #2D2D2D;
+    text-decoration: none;
+    text-align: center;
+    padding: 0.4rem 0;
+  }
+  .mob-mega-wrap {
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    background: #FAF7FA;
+    border: 1px solid rgba(175, 132, 172, 0.28);
+    border-radius: 16px;
+    padding: 0.75rem;
+    box-sizing: border-box;
+  }
+  .mob-mega-head {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.15rem 0.35rem;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+  }
+  .mob-mega-title {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #BB2026;
+  }
+  .mob-mega-toggle {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid rgba(175, 132, 172, 0.35);
+    background: #FFFFFF;
+    color: #4A284B;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.25s ease;
+  }
+  .mob-mega-head[aria-expanded="true"] .mob-mega-toggle svg {
+    transform: rotate(180deg);
+  }
+  .mob-mega-list {
+    display: none;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 0.65rem;
+  }
+  .mob-mega-list.open {
+    display: flex;
+  }
+  .mob-all-services-link {
+    display: block;
+    text-align: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #4A284B;
+    padding: 0.45rem 0.5rem 0.15rem;
+    text-decoration: none;
+  }
+  .mob-uni-card {
+    background: #FFFFFF;
+    border: 1px solid rgba(175, 132, 172, 0.22);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .mob-uni-card.open {
+    border-color: #AF84AC;
+    box-shadow: 0 6px 16px rgba(74, 40, 75, 0.08);
+  }
+  .mob-uni-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.72rem 0.85rem;
+    background: transparent;
+    border: none;
+    text-align: left;
+    cursor: pointer;
+  }
+  .mub-num {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: rgba(175, 132, 172, 0.18);
+    color: #4A284B;
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .mob-uni-card.open .mub-num {
+    background: #BB2026;
+    color: #FFFFFF;
+  }
+  .mub-title {
+    flex: 1;
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.94rem;
+    font-weight: 700;
+    color: #2D2D2D;
+  }
+  .mob-uni-card.open .mub-title {
+    color: #BB2026;
+  }
+  .mub-count {
+    font-size: 0.7rem;
+    color: #7D747D;
+    font-weight: 600;
+  }
+  .mub-chevron {
+    color: #AF84AC;
+    transition: transform 0.25s ease;
+    flex-shrink: 0;
+  }
+  .mob-uni-card.open .mub-chevron {
+    transform: rotate(180deg);
+    color: #BB2026;
+  }
+  .mob-uni-body {
+    display: none;
+    padding: 0 0.85rem 0.85rem;
+    border-top: 1px solid rgba(175, 132, 172, 0.15);
+  }
+  .mob-uni-card.open .mob-uni-body {
+    display: block;
+  }
+  .mob-uni-services {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.4rem;
+    margin: 0.65rem 0;
+  }
+  .mob-srv-chip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.52rem 0.75rem;
+    border-radius: 8px;
+    background: #FAF7FA;
+    border: 1px solid rgba(175, 132, 172, 0.18);
+    font-size: 0.82rem;
     font-weight: 600;
     color: #2D2D2D;
     text-decoration: none;
   }
-  .mobile-sublinks {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.45rem;
-    margin: 0.2rem 0 0.5rem;
+  .mob-srv-chip:hover {
+    border-color: #BB2026;
+    color: #BB2026;
   }
-  .mobile-sublinks a.mob-sub {
-    font-family: 'Poppins', sans-serif;
-    font-size: 0.92rem;
-    color: #6B636B;
+  .mob-uni-all {
+    display: block;
+    text-align: center;
+    padding: 0.55rem 0.85rem;
+    border-radius: 50px;
+    background: #AF84AC;
+    color: #FFFFFF !important;
+    font-size: 0.76rem;
+    font-weight: 700;
     text-decoration: none;
   }
   .mobile-menu a:hover { color: #BB2026; }
   .mobile-menu .mobile-cta {
-    margin-top: 0.75rem;
+    align-self: center;
+    width: 100%;
+    max-width: 300px;
+    margin-top: 0.5rem;
     background: #BB2026;
     color: white !important;
-    padding: 0.8rem 2.2rem;
+    padding: 0.85rem 1.5rem;
     border-radius: 50px;
     font-family: 'Poppins', sans-serif;
-    font-size: 0.9rem;
-    font-weight: 600;
+    font-size: 0.88rem;
+    font-weight: 700;
+    box-sizing: border-box;
   }
   @media (max-width: 1180px) {
     .nav-logo { width: 240px; height: 80px; }
@@ -737,19 +980,53 @@ const megaUniverses = [
     .nav { display: flex; justify-content: space-between; }
     .nav-links, .mega-menu, .nav-reserve-btn { display: none !important; }
     .hamburger { display: flex; }
-    .header { padding: 0 1.5rem; height: 70px; }
-    .nav-logo { height: 58px; width: 195px; }
-    .nav-logo img { height: 205px; width: 205px; }
-    .mobile-menu { top: 70px; }
+    .header { padding: 0 1rem; height: 70px; }
+    .nav-logo { height: 56px; width: 185px; }
+    .nav-logo img { height: 185px; width: 185px; }
   }
 </style>
 
 <script>
   const hamburger = document.getElementById('hamburger');
   const mobileMenu = document.getElementById('mobile-menu');
+  const mobDrawerClose = document.getElementById('mobDrawerClose');
+
+  const setMobileMenu = (open: boolean) => {
+    hamburger?.classList.toggle('open', open);
+    mobileMenu?.classList.toggle('open', open);
+    mobileMenu?.setAttribute('aria-hidden', String(!open));
+    document.body.style.overflow = open ? 'hidden' : '';
+  };
+
   hamburger?.addEventListener('click', () => {
-    hamburger.classList.toggle('open');
-    mobileMenu?.classList.toggle('open');
+    setMobileMenu(!mobileMenu?.classList.contains('open'));
+  });
+  mobDrawerClose?.addEventListener('click', () => setMobileMenu(false));
+  mobileMenu?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => setMobileMenu(false));
+  });
+
+  const mobServicesToggle = document.getElementById('mobServicesToggle');
+  const mobServicesList = document.getElementById('mobServicesList');
+  mobServicesToggle?.addEventListener('click', () => {
+    const isOpen = mobServicesList?.classList.toggle('open');
+    mobServicesToggle.setAttribute('aria-expanded', String(Boolean(isOpen)));
+  });
+
+  const mobUniCards = document.querySelectorAll('.mob-uni-card');
+  mobUniCards.forEach((card) => {
+    const btn = card.querySelector('.mob-uni-btn');
+    btn?.addEventListener('click', () => {
+      const wasOpen = card.classList.contains('open');
+      mobUniCards.forEach((c) => {
+        c.classList.remove('open');
+        c.querySelector('.mob-uni-btn')?.setAttribute('aria-expanded', 'false');
+      });
+      if (!wasOpen) {
+        card.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
   });
 
   const railItems = document.querySelectorAll('[data-mega-target]');

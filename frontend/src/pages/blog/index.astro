@@ -33,7 +33,7 @@ const gridArticles = articlesWithCat.slice(1);
        HERO BLOG
   ============================================================ -->
   <section class="blog-hero">
-    <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1920&q=85" alt="Le Journal INFRASLIM Beauté et Bien-Être" class="hero-bg-photo" />
+    <img src="https://lh3.googleusercontent.com/d/1XOIiKkXGTpEV8tUyUb1nx1qzdaNGuY4q=w1600" alt="Le Journal INFRASLIM Beauté et Bien-Être" class="hero-bg-photo" />
     <div class="hero-photo-overlay"></div>
     <div class="blog-hero-inner">
       <div class="hero-eyebrow">CONSEILS · MINCEUR · BEAUTÉ · BIEN-ÊTRE</div>
@@ -45,21 +45,21 @@ const gridArticles = articlesWithCat.slice(1);
   <!-- ============================================================
        SECTION ARTICLES
   ============================================================ -->
-  <section class="blog-section">
+  <section class="blog-section" id="blogSection">
     <div class="blog-container">
       
       <!-- Boutons de filtre (ordre officiel 05-blog) -->
       <div class="blog-filters reveal-on-scroll reveal-fade-up">
-        <button class="filter-btn active" data-cat="all">Tous</button>
-        <button class="filter-btn" data-cat="minceur">Amincissement</button>
-        <button class="filter-btn" data-cat="sport">Sport</button>
-        <button class="filter-btn" data-cat="visage">Visage</button>
-        <button class="filter-btn" data-cat="bien-etre">Bien-être</button>
+        <button type="button" class="filter-btn active" data-cat="all">Tous ({articles.length})</button>
+        <button type="button" class="filter-btn" data-cat="minceur">Amincissement</button>
+        <button type="button" class="filter-btn" data-cat="sport">Sport</button>
+        <button type="button" class="filter-btn" data-cat="visage">Visage</button>
+        <button type="button" class="filter-btn" data-cat="bien-etre">Bien-être</button>
       </div>
 
       <!-- Article à la une (Grande Carte) -->
       {featuredArticle && (
-        <article class="featured-article-card card-fly-up delay-s1" data-cat={featuredArticle.dataCat}>
+        <article class="featured-article-card" data-cat={featuredArticle.dataCat}>
           <a href={`/blog/${featuredArticle.slug}`} class="featured-article-link">
             <div class="featured-article-img" style={`background-image:url('${featuredArticle.image}')`}>
               <span class="featured-badge">À LA UNE</span>
@@ -93,6 +93,9 @@ const gridArticles = articlesWithCat.slice(1);
           </article>
         ))}
       </div>
+
+      <!-- Pagination -->
+      <nav class="blog-pagination" id="blogPagination" aria-label="Pagination du blog"></nav>
     </div>
   </section>
 
@@ -129,29 +132,84 @@ const gridArticles = articlesWithCat.slice(1);
           </a>
         </div>
       </div>
+
+      <!-- Pagination -->
+      <nav class="blog-pagination" id="blogPagination" aria-label="Pagination du blog"></nav>
     </div>
   </section>
 
 </Layout>
 
 <script>
-  // Filtres catégories
+  const PER_PAGE = 9;
+  let currentCat = 'all';
+  let currentPage = 1;
+
+  const featured = document.querySelector('.featured-article-card') as HTMLElement | null;
+  const allCards = Array.from(document.querySelectorAll('#blogGrid .blog-card')) as HTMLElement[];
+  const paginationEl = document.getElementById('blogPagination');
+  const blogSection = document.getElementById('blogSection');
+
+  function renderBlogPage(scroll = false) {
+    const showFeatured = featured && currentPage === 1 && (currentCat === 'all' || featured.getAttribute('data-cat') === currentCat);
+    if (featured) {
+      featured.style.display = showFeatured ? 'block' : 'none';
+    }
+
+    const matching = allCards.filter(card => currentCat === 'all' || card.getAttribute('data-cat') === currentCat);
+    const totalPages = Math.max(1, Math.ceil(matching.length / PER_PAGE));
+    if (currentPage > totalPages) currentPage = totalPages;
+
+    const start = (currentPage - 1) * PER_PAGE;
+    const end = start + PER_PAGE;
+
+    allCards.forEach(card => {
+      card.style.display = 'none';
+    });
+    matching.slice(start, end).forEach(card => {
+      card.style.display = 'flex';
+    });
+
+    if (paginationEl) {
+      if (totalPages <= 1) {
+        paginationEl.innerHTML = '';
+        paginationEl.style.display = 'none';
+      } else {
+        paginationEl.style.display = 'flex';
+        const parts: string[] = [];
+        for (let p = 1; p <= totalPages; p++) {
+          parts.push(`<button type="button" class="bp-btn ${p === currentPage ? 'active' : ''}" data-page="${p}">${p}</button>`);
+        }
+        paginationEl.innerHTML = parts.join('');
+
+        paginationEl.querySelectorAll('.bp-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const targetPage = Number((btn as HTMLElement).dataset.page);
+            if (!targetPage || targetPage === currentPage || targetPage < 1 || targetPage > totalPages) return;
+            currentPage = targetPage;
+            renderBlogPage(true);
+          });
+        });
+      }
+    }
+
+    if (scroll && blogSection) {
+      const top = blogSection.getBoundingClientRect().top + window.scrollY - 90;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    }
+  }
+
   document.querySelectorAll('.filter-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      const cat = btn.getAttribute('data-cat');
-      document.querySelectorAll('.blog-card, .featured-article-card').forEach(card => {
-        const c = card as HTMLElement;
-        const match = (cat === 'all' || card.getAttribute('data-cat') === cat);
-        if (card.classList.contains('featured-article-card')) {
-          c.style.display = match ? 'block' : 'none';
-        } else {
-          c.style.display = match ? 'flex' : 'none';
-        }
-      });
+      currentCat = btn.getAttribute('data-cat') || 'all';
+      currentPage = 1;
+      renderBlogPage(false);
     });
   });
+
+  renderBlogPage(false);
 </script>
 
 <style>
@@ -165,7 +223,7 @@ const gridArticles = articlesWithCat.slice(1);
   }
 
   .blog-hero {
-    background: linear-gradient(135deg, #AF84AC 0%, #4A284B 100%);
+    background: linear-gradient(135deg, #AF84AC 0%, #91648e 100%);
     color: #FFFFFF;
     padding: 6rem 2rem 7rem;
     text-align: center;
@@ -185,7 +243,7 @@ const gridArticles = articlesWithCat.slice(1);
   .hero-photo-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(135deg, rgba(175, 132, 172, 0.82) 0%, rgba(74, 40, 75, 0.88) 100%);
+    background: linear-gradient(135deg, rgba(175, 132, 172, 0.82) 0%, rgba(145, 100, 142, 0.88) 100%);
   }
   .blog-hero-inner { max-width: 820px; margin: 0 auto; position: relative; z-index: 2; }
   .breadcrumb {
@@ -283,7 +341,7 @@ const gridArticles = articlesWithCat.slice(1);
   .blog-card-img {
     height: 220px;
     background-size: cover;
-    background-position: center;
+    background-position: center 20%;
     position: relative;
   }
   .blog-card-cat {
@@ -337,6 +395,51 @@ const gridArticles = articlesWithCat.slice(1);
   }
   .blog-card:hover .blog-read-btn { gap: 0.75rem; }
 
+  /* Pagination */
+  .blog-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 3.5rem;
+  }
+  .blog-pagination :global(.bp-btn) {
+    min-width: 44px;
+    height: 44px;
+    padding: 0 0.95rem;
+    border-radius: 50px;
+    border: 1.5px solid rgba(175, 132, 172, 0.35);
+    background: #FFFFFF;
+    color: #4A284B;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.86rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.25s ease;
+  }
+  .blog-pagination :global(.bp-btn:hover:not(:disabled)) {
+    border-color: var(--red);
+    color: var(--red);
+    transform: translateY(-2px);
+  }
+  .blog-pagination :global(.bp-btn.active) {
+    background: var(--red);
+    border-color: var(--red);
+    color: #FFFFFF;
+    box-shadow: 0 6px 18px rgba(187, 32, 38, 0.25);
+  }
+  .blog-pagination :global(.bp-btn:disabled) {
+    opacity: 0.4;
+    cursor: not-allowed !important;
+  }
+  .blog-pagination :global(.bp-nav) {
+    padding: 0 1.25rem;
+  }
+
   /* Article à la une */
   .featured-article-card {
     background: #FFFFFF;
@@ -361,7 +464,7 @@ const gridArticles = articlesWithCat.slice(1);
   .featured-article-img {
     min-height: 360px;
     background-size: cover;
-    background-position: center;
+    background-position: center 20%;
     position: relative;
   }
   .featured-badge {

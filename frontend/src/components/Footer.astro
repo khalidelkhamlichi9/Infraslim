@@ -14,7 +14,7 @@ const waLink = 'https://wa.me/212615109898?text=Bonjour%20INFRASLIM%2C%20je%20so
     <div class="footer-top">
       <div class="footer-brand">
         <a href="/" class="footer-logo-card" aria-label="INFRASLIM Accueil">
-          <img src="/logo-infraslim.jpg" alt="INFRASLIM – Centre Santé & Beauté 100% Femmes" class="footer-logo-img" />
+          <img src="/logo-infraslim-transparent.png" alt="INFRASLIM – Centre Santé & Beauté 100% Femmes" class="footer-logo-img" />
         </a>
         <div class="ft">
           BIENVENUE À INFRASLIM<br />
@@ -75,7 +75,9 @@ const waLink = 'https://wa.me/212615109898?text=Bonjour%20INFRASLIM%2C%20je%20so
     </div>
 
     <div class="footer-bottom">
-      <span>&copy; {new Date().getFullYear()} INFRASLIM. Tous droits réservés.</span>
+      <span>
+        &copy; {new Date().getFullYear()} INFRASLIM. Tous droits réservés. · Créé par <a href="https://astraldigital.ma/" target="_blank" rel="noopener" class="footer-credit-link">Astral Digital</a>
+      </span>
       <div class="footer-legal-links">
         <a href="/mentions-legales">Mentions Légales</a>
         <span aria-hidden="true">&middot;</span>
@@ -105,33 +107,34 @@ const waLink = 'https://wa.me/212615109898?text=Bonjour%20INFRASLIM%2C%20je%20so
     border-bottom: 1px solid rgba(255, 255, 255, 0.22);
   }
   .footer-logo-card {
-    background: #FFFFFF;
-    padding: 0.35rem 0.75rem;
-    border-radius: 10px;
+    background: transparent;
+    padding: 0;
+    border-radius: 0;
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    height: 70px;
-    width: 230px;
+    justify-content: flex-start;
+    height: 86px;
+    width: 280px;
     overflow: hidden;
     margin-bottom: 1.25rem;
-    box-shadow: 0 6px 20px rgba(0,0,0,0.16);
-    border: 1px solid rgba(255, 255, 255, 0.35);
+    box-shadow: none;
+    border: none;
     text-decoration: none;
   }
   .footer-logo-img {
-    height: 240px;
-    width: 240px;
+    height: 280px;
+    width: 280px;
     max-width: none;
     max-height: none;
     display: block;
     object-fit: cover;
     object-position: center center;
-    transform: translateY(2px);
+    transform: translate(-36px, 2px);
+    filter: brightness(0) invert(1);
     transition: transform 0.25s ease;
   }
   .footer-logo-card:hover .footer-logo-img {
-    transform: translateY(2px) scale(1.04);
+    transform: translate(-36px, 2px) scale(1.04);
   }
   .footer-brand .ft {
     font-size: 0.82rem;
@@ -173,7 +176,7 @@ const waLink = 'https://wa.me/212615109898?text=Bonjour%20INFRASLIM%2C%20je%20so
     border-radius: 12px;
     padding: 1.6rem 1.85rem;
     margin-top: -1.1rem;
-    box-shadow: 0 10px 30px rgba(51, 21, 53, 0.16);
+    box-shadow: 0 10px 30px rgba(145, 100, 142, 0.22);
   }
   .footer-contact-card h4 {
     font-family: 'Josefin Sans', sans-serif;
@@ -257,13 +260,17 @@ const waLink = 'https://wa.me/212615109898?text=Bonjour%20INFRASLIM%2C%20je%20so
     gap: 0.75rem;
     flex-wrap: wrap;
   }
-  .footer-legal-links a {
-    color: rgba(255, 255, 255, 0.85);
+  .footer-legal-links a,
+  .footer-credit-link {
+    color: rgba(255, 255, 255, 0.9);
     text-decoration: none;
+    font-weight: 600;
     transition: color 0.2s;
   }
-  .footer-legal-links a:hover {
+  .footer-legal-links a:hover,
+  .footer-credit-link:hover {
     color: #FFFFFF;
+    text-decoration: underline;
   }
 
   @media (max-width: 1024px) {
@@ -273,8 +280,8 @@ const waLink = 'https://wa.me/212615109898?text=Bonjour%20INFRASLIM%2C%20je%20so
   @media (max-width: 600px) {
     footer { padding: 3rem 1.25rem 1.75rem; }
     .footer-top { grid-template-columns: 1fr; gap: 2rem; }
-    .footer-logo-card { width: 200px; height: 62px; }
-    .footer-logo-img { width: 205px; height: 205px; }
+    .footer-logo-card { width: 220px; height: 70px; }
+    .footer-logo-img { width: 220px; height: 220px; }
     .footer-contact-card { padding: 1.4rem 1.25rem; }
     .footer-bottom {
       flex-direction: column;

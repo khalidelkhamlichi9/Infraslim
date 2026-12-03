@@ -35,7 +35,7 @@ export const CATEGORIES: CategoryData[] = [
     eyebrow: '01 · EFFORT & INFRAROUGE · SALLE 100 % FÉMININE',
     h1: 'Sport nouvelle génération pour femmes à Rabat',
     leadIntro: "Vous n'avez pas deux heures par jour, vous n'aimez pas les salles bondées, et le cardio classique ne donne rien sur le bas du corps. C'est pour ça que nous avons monté cet espace. Le sport nouvelle génération associe l'effort physique à deux technologies : la chaleur infrarouge et la pression négative. Vous pédalez ou vous marchez dans une cabine qui chauffe le bas du corps et stimule la circulation. Une séance dure 30 minutes et permet de brûler jusqu'à 1 300 calories, dans une salle entièrement féminine à Agdal.",
-    heroImage: 'https://infraslim.ma/wp-content/uploads/2024/10/WhatsApp-Image-2024-09-12-at-12.02.48-1.jpeg',
+    heroImage: 'https://lh3.googleusercontent.com/d/1EM6R3amqsgU_f5QP56FCEq5BUqslQH8Z=w1600',
     sections: [
       {
         h2: "Comment l'infrarouge change une séance de sport",
@@ -123,7 +123,7 @@ export const CATEGORIES: CategoryData[] = [
     eyebrow: '02 · MINCEUR & REMODELAGE · SOINS EN CABINE',
     h1: 'Soins amincissants à Rabat',
     leadIntro: "Le sport fait fondre, les soins remodèlent. Les deux ne font pas le même travail, et c'est leur association qui donne les résultats les plus nets. Nos soins amincissants agissent sur ce que l'effort seul ne règle pas : la cellulite, la rétention d'eau, la fermeté de la peau et les zones qui résistent. Ils se pratiquent en cabine, à Agdal, dans un centre entièrement féminin.",
-    heroImage: 'https://infraslim.ma/wp-content/uploads/2024/10/879A0428.jpg',
+    heroImage: 'https://lh3.googleusercontent.com/d/1tOEh0RP2eZTND9t_cePID6BoFurQLg52=w1600',
     sections: [
       {
         h2: 'Quel soin pour quel problème ?',
@@ -196,7 +196,7 @@ export const CATEGORIES: CategoryData[] = [
     eyebrow: '03 · ÉCLAT & ANTI-ÂGE · INSTITUT VISAGE',
     h1: 'Soins du visage et anti-âge à Rabat',
     leadIntro: "Un bon soin du visage ne se choisit pas sur un nom. Il se choisit sur ce que votre peau demande. Nos soins du visage se répartissent en deux familles : les soins d'éclat et de nettoyage, et les soins ciblés sur un problème précis. Le protocole est déterminé après un échange sur votre type de peau, vos habitudes et ce que vous souhaitez corriger, dans notre institut d'Agdal.",
-    heroImage: 'https://infraslim.ma/wp-content/uploads/2024/10/WhatsApp-Image-2024-09-26-at-14.13.21-2-1.jpeg',
+    heroImage: 'https://lh3.googleusercontent.com/d/1S6B4BwSHNXh82FaRZXFVvVoxT3BwvfXq=w1600',
     sections: [
       {
         h2: 'Quel soin pour quelle peau ?',
@@ -298,10 +298,23 @@ export const CATEGORIES: CategoryData[] = [
       },
       {
         h2: 'Nos tarifs',
-        paragraphs: [
-          "Épilation laser diode : 200 DH la zone · Épilation laser, corps complet : 2 000 DH · Détatouage au laser : 400 DH la zone.",
-          "Épilation à la cire, toutes zones : jambes entières 100 DH, demi-jambes 60 DH, bras entiers 70 DH, aisselles 50 DH, maillot intégral 100 DH, visage 100 DH, duvet ou menton 50 DH, sourcils 50 DH."
-        ]
+        paragraphs: [],
+        table: {
+          headers: ['Prestation / Zone', 'Catégorie', 'Tarif'],
+          rows: [
+            ['Épilation laser diode (par zone)', 'Laser Diode', '200 DH'],
+            ['Épilation laser (corps complet)', 'Laser Diode', '2 000 DH'],
+            ['Détatouage au laser (par zone)', 'Détatouage', '400 DH'],
+            ['Jambes entières', 'Épilation à la cire', '100 DH'],
+            ['Demi-jambes', 'Épilation à la cire', '60 DH'],
+            ['Bras entiers', 'Épilation à la cire', '70 DH'],
+            ['Aisselles', 'Épilation à la cire', '50 DH'],
+            ['Maillot intégral', 'Épilation à la cire', '100 DH'],
+            ['Visage', 'Épilation à la cire', '100 DH'],
+            ['Duvet ou menton', 'Épilation à la cire', '50 DH'],
+            ['Sourcils', 'Épilation à la cire', '50 DH']
+          ]
+        }
       },
       {
         h2: 'Laser ou cire, que choisir ?',

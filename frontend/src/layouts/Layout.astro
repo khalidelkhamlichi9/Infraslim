@@ -24,6 +24,7 @@ const {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
   <title>{title}</title>
   <meta name="description" content={description} />
   {noindex && <meta name="robots" content="noindex, follow" />}
@@ -121,7 +122,7 @@ const {
 
           // 4. Grilles de cartes (alternance gauche / haut / droite avec cascade)
           const gridSelectors = [
-            '.univers-grid', '.blog-grid', '.pricing-plans', '.ritual-grid',
+            '.univers-grid', '.pricing-plans', '.ritual-grid',
             '.contact-cards', '.trust-grid', '.practical-grid', '.hammam-gallery-mosaic',
             '.tech-pillars', '.stats-card-white', '.about-stats', '.benefits-grid',
             '.services-grid', '.why-highlights', '.faq-list'
@@ -334,6 +335,8 @@ const {
       display: inline-block;
       overflow: hidden;
       vertical-align: top;
+      padding: 0.14em 0.14em 0.24em 0.04em;
+      margin: -0.14em -0.14em -0.24em -0.04em;
     }
     .split-char-anim .char {
       display: inline-block;
@@ -460,7 +463,7 @@ const {
     }
     .float-wa-bubble {
       background: #FFFFFF;
-      color: #331535;
+      color: #2D2D2D;
       font-size: 0.78rem;
       font-weight: 600;
       padding: 0.45rem 0.9rem;
