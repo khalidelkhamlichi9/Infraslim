@@ -172,7 +172,7 @@ const faqSchema = {
        BANDEAU DE CONTACT
   ============================================================ -->
   <div class="contact-strip">
-    <img src="/home-centre-inset.jpg" alt="" class="cta-bg-photo" aria-hidden="true" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1TP5FHODTgfWFZSjjcg0w6BDMaGcGqICM=w1600';" />
+    <img src="https://lh3.googleusercontent.com/d/1HwVXUYRW7sVTK9ZdDyFDk63dr4oxXVdf=w1600" alt="" class="cta-bg-photo" referrerpolicy="no-referrer" aria-hidden="true" />
     <div class="cta-bg-overlay"></div>
     <div class="container" style="text-align:center; position: relative; z-index: 2;">
       <h2 class="cs-title">Votre question n'est pas ici ?</h2>
@@ -184,15 +184,6 @@ const faqSchema = {
         <a href="tel:+212615109898" class="btn-tel">
           06 15 10 98 98
         </a>
-      </div>
-      <div class="faq-internal-links" style="margin-top:2.2rem; padding-top:1.5rem; border-top:1px solid rgba(175,132,172,0.22); display:flex; flex-wrap:wrap; justify-content:center; gap:0.75rem; font-size:0.85rem;">
-        <a href="/contact" style="color:#6B636B; text-decoration:none;">Contact</a>
-        <span style="opacity:0.5;">·</span>
-        <a href="/tarifs" style="color:#6B636B; text-decoration:none;">Tarifs</a>
-        <span style="opacity:0.5;">·</span>
-        <a href="/le-centre" style="color:#6B636B; text-decoration:none;">Le centre</a>
-        <span style="opacity:0.5;">·</span>
-        <a href="/services" style="color:#6B636B; text-decoration:none;">Services</a>
       </div>
     </div>
   </div>
@@ -697,14 +688,17 @@ const faqSchema = {
     color: #555555;
   }
 
-  /* Contact Strip — fond clair teinté mauve avant le Footer */
+  /* Contact Strip — image Drive naturelle sans cadre autour du texte */
   .contact-strip {
     position: relative;
     overflow: hidden;
-    background: linear-gradient(135deg, #F7F3F7 0%, #EFE3EF 100%);
-    color: #2D2D2D;
-    padding: 5.5rem 2rem;
-    border-top: 1px solid rgba(175, 132, 172, 0.26);
+    background: #2D2D2D;
+    color: #FFFFFF;
+    padding: 7.5rem 2rem;
+    min-height: 460px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
   .cta-bg-photo {
     position: absolute;
@@ -712,28 +706,30 @@ const faqSchema = {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center;
+    object-position: center 10%;
     opacity: 1;
+    filter: none;
     z-index: 0;
   }
   .cta-bg-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(135deg, rgba(247, 243, 247, 0.68) 0%, rgba(232, 214, 232, 0.76) 100%);
-    backdrop-filter: blur(1.5px);
+    background: rgba(0, 0, 0, 0.42);
     z-index: 1;
   }
   .cs-title {
     font-family: 'Josefin Sans', sans-serif;
     font-size: clamp(2rem, 4vw, 3.2rem);
     font-weight: 700;
-    color: #2D2D2D;
+    color: #FFFFFF;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
     margin-bottom: 1rem;
   }
   .cs-text {
     font-size: 1rem;
-    color: #3F383F;
-    font-weight: 500;
+    color: rgba(255, 255, 255, 0.94);
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
+    font-weight: 400;
     margin: 0 auto 2.5rem;
     max-width: 620px;
     line-height: 1.8;
@@ -755,12 +751,12 @@ const faqSchema = {
     border-radius: 30px;
     text-decoration: none;
     transition: all 0.3s;
-    box-shadow: 0 8px 20px rgba(187,32,38,0.22);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
   }
   .btn-wa:hover { background: #99181d; transform: translateY(-2px); }
   .btn-tel {
-    border: 2px solid #bb2026;
-    color: #bb2026 !important;
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    color: #FFFFFF !important;
     padding: 0.95rem 2.5rem;
     font-size: 0.82rem;
     letter-spacing: 0.1em;
@@ -769,11 +765,11 @@ const faqSchema = {
     border-radius: 30px;
     text-decoration: none;
     transition: all 0.3s;
-    background: transparent;
+    background: rgba(0, 0, 0, 0.25);
   }
   .btn-tel:hover {
-    background: #bb2026;
-    color: #FFFFFF !important;
+    background: #FFFFFF;
+    color: #BB2026 !important;
     transform: translateY(-2px);
   }
 

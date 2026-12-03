@@ -357,12 +357,12 @@ const universes = [
        6. SECTION RÉSERVATION & CONVERSION MAUVE LUXE
   ============================================================ -->
   <section id="reserver-bilan" class="srv-cta-band">
-    <img src="/hero-vacutherm.jpg" alt="" class="cta-bg-photo" aria-hidden="true" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1CmB8on2QyGRuyU_pt3FAB9VPW54WMi_9=w1600';" />
+    <img src="https://lh3.googleusercontent.com/d/1HwVXUYRW7sVTK9ZdDyFDk63dr4oxXVdf=w1600" alt="" class="cta-bg-photo" referrerpolicy="no-referrer" aria-hidden="true" />
     <div class="cta-bg-overlay"></div>
-    <div class="srv-container" style="position: relative; z-index: 2;">
+    <div class="srv-container" style="position: relative; z-index: 2; width: 100%;">
       <div class="cta-split reveal">
         <div class="cta-split-text">
-          <span class="section-eyebrow">— DIAGNOSTIC PERSONNALISÉ</span>
+          <span class="section-eyebrow" style="color: #FFFFFF; text-shadow: 0 1px 6px rgba(0,0,0,0.4);">— DIAGNOSTIC PERSONNALISÉ</span>
           <h2 class="cta-title">Vous hésitez entre plusieurs soins ?</h2>
           <p class="cta-desc">
             Nos expertes vous reçoivent dans notre centre d'Agdal pour un diagnostic corporel complet offert (bilan InBody + étude de vos besoins). Nous construirons ensemble la cure adaptée à votre métabolisme et vos disponibilités.
@@ -591,10 +591,13 @@ const universes = [
   .srv-cta-band {
     position: relative;
     overflow: hidden;
-    background: linear-gradient(135deg, #F7F3F7 0%, #EFE3EF 100%);
-    color: #2D2D2D;
-    padding: 5.5rem 2rem;
-    border-top: 1px solid rgba(175, 132, 172, 0.26);
+    background: #2D2D2D;
+    color: #FFFFFF;
+    padding: 7.5rem 2rem;
+    min-height: 460px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
   .cta-bg-photo {
     position: absolute;
@@ -602,21 +605,21 @@ const universes = [
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center;
+    object-position: center 10%;
     opacity: 1;
+    filter: none;
     z-index: 0;
   }
   .cta-bg-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(135deg, rgba(247, 243, 247, 0.68) 0%, rgba(232, 214, 232, 0.76) 100%);
-    backdrop-filter: blur(1.5px);
+    background: rgba(0, 0, 0, 0.42);
     z-index: 1;
   }
   .cta-split { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 3.5rem; align-items: center; }
-  .cta-title { font-family: 'Josefin Sans', sans-serif; font-size: clamp(2rem, 3.8vw, 3rem); font-weight: 700; color: #2D2D2D; margin-bottom: 1rem; line-height: 1.18; }
-  .cta-desc { font-size: 1rem; color: #3F383F; font-weight: 500; line-height: 1.75; margin-bottom: 1.5rem; }
-  .cta-perks { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem; font-size: 0.86rem; font-weight: 600; color: #2D2D2D; }
+  .cta-title { font-family: 'Josefin Sans', sans-serif; font-size: clamp(2rem, 3.8vw, 3rem); font-weight: 700; color: #FFFFFF; text-shadow: 0 2px 12px rgba(0,0,0,0.45); margin-bottom: 1rem; line-height: 1.18; }
+  .cta-desc { font-size: 1rem; color: rgba(255,255,255,0.94); text-shadow: 0 1px 8px rgba(0,0,0,0.45); font-weight: 400; line-height: 1.75; margin-bottom: 1.5rem; }
+  .cta-perks { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem; font-size: 0.86rem; font-weight: 600; color: #FFFFFF; text-shadow: 0 1px 6px rgba(0,0,0,0.4); }
   .btn-wa-direct-lg { display: inline-block; background: #25D366; color: #FFFFFF !important; padding: 1rem 2.2rem; border-radius: 40px; font-size: 0.9rem; font-weight: 700; text-decoration: none; box-shadow: 0 10px 25px rgba(37,211,102,0.22); transition: all 0.25s; }
   .btn-wa-direct-lg:hover { background: #1eb954; transform: translateY(-2px); }
 

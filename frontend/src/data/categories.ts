@@ -280,7 +280,7 @@ export const CATEGORIES: CategoryData[] = [
     eyebrow: '04 · LASER & ÉPILATION · ÉQUIPE 100 % FÉMININE',
     h1: 'Épilation définitive au laser à Rabat',
     leadIntro: "Se faire épiler demande de la confiance. C'est une zone intime, une position inconfortable, et souvent une gêne qu'on n'exprime pas. Chez INFRASLIM, l'épilation est réalisée par une équipe entièrement féminine, dans un centre où aucun homme n'entre. Nous proposons l'épilation définitive au laser diode, l'épilation à la cire et le détatouage, à Agdal.",
-    heroImage: 'https://images.unsplash.com/photo-1560750588-73207b1ef5b8?auto=format&fit=crop&w=1400&q=85',
+    heroImage: 'https://lh3.googleusercontent.com/d/1CPeXsGZ1VLYLTL7EizkH2msyJ_rgHNe1=w1400',
     sections: [
       {
         h2: "Comment fonctionne l'épilation au laser diode ?",

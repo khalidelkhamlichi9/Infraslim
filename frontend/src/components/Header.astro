@@ -68,7 +68,7 @@ const megaUniverses = [
     title: "Épilation & Laser",
     tagline: "Épilation définitive au laser diode réfrigéré, détatouage et cire douce 100 % femmes.",
     href: "/services/epilation-laser",
-    img: "https://images.unsplash.com/photo-1560750588-73207b1ef5b8?auto=format&fit=crop&w=800&q=80",
+    img: "https://lh3.googleusercontent.com/d/1CPeXsGZ1VLYLTL7EizkH2msyJ_rgHNe1=w1000",
     countLabel: "3 soins",
     items: [
       { label: "Épilation Laser Diode", price: "200 DH", href: "/services/epilation-laser/epilation-laser-diode" },
@@ -83,7 +83,7 @@ const megaUniverses = [
     title: "Hammam Traditionnel",
     tagline: "Vapeur chaude, savon noir beldi, gommage au kessa et ghassoul en toute intimité.",
     href: "/hammam",
-    img: "https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=800&q=80",
+    img: "/hammam-hero.jpg",
     countLabel: "2 rituels",
     items: [
       { label: "Hammam Infraslim", price: "150 DH", href: "/services/hammam/hammam-infraslim" },
@@ -140,7 +140,7 @@ const megaUniverses = [
                 {megaUniverses.map((u, idx) => (
                   <div class={`mega-panel ${idx === 0 ? "active" : ""}`} data-mega-panel={u.id}>
                     <div class="mega-panel-banner">
-                      <img src={u.img} alt={u.title} />
+                      <img src={u.img} alt={u.title} referrerpolicy="no-referrer" />
                       <div class="mpb-text">
                         <span class="mpb-eyebrow">{u.eyebrow}</span>
                         <h3>{u.title}</h3>

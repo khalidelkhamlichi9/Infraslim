@@ -924,7 +924,7 @@ export const PRESTATIONS: PrestationData[] = [
     eyebrow: 'ÉPILATION & LASER · ÉQUIPE 100 % FÉMININE',
     h1: 'Épilation définitive au laser diode à Rabat',
     leadIntro: "Des années de cire, de rasage, de repousse qui gratte et de rendez-vous à recaler. À un moment, on se demande combien tout cela a coûté. Le laser diode envoie une lumière absorbée par la mélanine du poil, transformée en chaleur, qui agit sur le follicule pileux. Séance après séance, le poil repousse plus fin, plus clair, puis plus du tout.",
-    heroImage: 'https://images.unsplash.com/photo-1560750588-73207b1ef5b8?auto=format&fit=crop&w=1400&q=85',
+    heroImage: 'https://lh3.googleusercontent.com/d/1CPeXsGZ1VLYLTL7EizkH2msyJ_rgHNe1=w1400',
     priceSingle: '200 DH la zone',
     pricePack: '2 000 DH le corps complet',
     sections: [
