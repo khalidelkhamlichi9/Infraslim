@@ -496,15 +496,16 @@ const faqSchema = {
   .sec-intro-p { font-size: 0.98rem; color: #555; line-height: 1.75; }
 
   /* Split Layout */
-  .split-layout { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 4rem; align-items: center; }
+  .split-layout { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 4rem; align-items: stretch; }
+  .split-text { display: flex; flex-direction: column; justify-content: center; }
   .split-layout.reversed .split-text { order: 2; }
   .split-layout.reversed .split-visual { order: 1; }
   .divider { width: 56px; height: 3px; background: #BB2026; margin: 1.1rem 0 1.5rem; }
   .split-p { font-size: 0.98rem; color: #4A4A4A; line-height: 1.85; margin-bottom: 1.1rem; }
 
-  .split-visual { position: relative; height: auto; }
-  .sv-frame { width: 100%; height: auto; border-radius: 16px; overflow: hidden; box-shadow: 0 22px 50px rgba(145, 100, 142, 0.16); position: relative; }
-  .sv-frame img { width: 100%; height: auto; max-height: 640px; display: block; object-fit: cover; object-position: center 15%; }
+  .split-visual { position: relative; min-height: 440px; height: 100%; }
+  .sv-frame { width: 100%; height: 100%; border-radius: 16px; overflow: hidden; box-shadow: 0 22px 50px rgba(145, 100, 142, 0.16); position: relative; }
+  .sv-frame img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: center 15%; }
   .sv-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(145, 100, 142, 0.45) 100%); pointer-events: none; }
 
   /* Pro Cards Slider */
@@ -604,7 +605,8 @@ const faqSchema = {
     .inbody-card-photo { min-height: 240px; height: 240px; }
     .split-layout.reversed .split-text { order: 1; }
     .split-layout.reversed .split-visual { order: 2; }
-    .split-visual { height: auto; }
+    .split-visual { min-height: 0; height: auto; }
+    .sv-frame, .sv-frame img { height: auto; max-height: 520px; }
     .pro-card { flex: 0 0 calc((100% - 1.5rem) / 2); }
     .pro-slider-compact .pro-cards-track { justify-content: flex-start; }
     .pole-service-card { flex: 0 0 calc(50% - 0.75rem); }

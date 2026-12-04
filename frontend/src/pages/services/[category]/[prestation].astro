@@ -70,7 +70,7 @@ const categorySectionPhotos: Record<string, string[]> = {
 const prestationSectionPhotos: Record<string, string[]> = {
   'infrabike': [
     'https://lh3.googleusercontent.com/d/1EM6R3amqsgU_f5QP56FCEq5BUqslQH8Z=w1400',
-    'https://lh3.googleusercontent.com/d/1sPN6leErwnXzswow6L762PILz1f_g1NJ=w1400',
+    '/infrabike-seance.jpg',
     'https://lh3.googleusercontent.com/d/1CmB8on2QyGRuyU_pt3FAB9VPW54WMi_9=w1400',
     'https://lh3.googleusercontent.com/d/1idoBmTI6vzvFpSP5DHZGpMlp_SlGmImR=w1400',
   ],
@@ -87,9 +87,7 @@ const prestationSectionPhotos: Record<string, string[]> = {
     '/infra-roller-bois.jpg',
   ],
   'renforcement-musculaire': [
-    'https://lh3.googleusercontent.com/d/1jNX--Yrxmt91CarGULQex9rgQ1jNbrMG=w1400',
-    'https://lh3.googleusercontent.com/d/164oVR35oi217nNjaIHsFvD9_R16Tq9_b=w1400',
-    'https://lh3.googleusercontent.com/d/1Vgh_nJ5p70JKFXFG2HLJpRKxOU_diH2L=w1400',
+    '/renforcement-musculaire.jpg',
   ],
   'hammam-infraslim': [
     '/hammam-3.jpg',
@@ -157,13 +155,56 @@ const prestationSectionPhotos: Record<string, string[]> = {
     '/soin-visage-classique-1.jpg',
     '/soin-visage-classique-2.jpg',
   ],
+  'velashape': [
+    '/velashape-1.jpg',
+    '/velashape-2.jpg',
+    '/velashape-3.jpg',
+    '/velashape-4.jpg',
+    '/velashape-5.jpg',
+  ],
+  'sauna-dome': [
+    '/sauna-dome-1.jpg',
+    '/sauna-dome-2.jpg',
+    '/sauna-dome-3.jpg',
+  ],
+  'pressotherapie': [
+    '/pressotherapie-2.jpg',
+    '/pressotherapie-1.jpg',
+    '/pressotherapie-3.jpg',
+    '/pressotherapie-4.jpg',
+    '/pressotherapie-5.jpg',
+  ],
+  'drainage-lymphatique': [
+    '/drainage-1.jpg',
+    '/drainage-2.jpg',
+    '/drainage-3.jpg',
+  ],
+  'couverture-chauffante': [
+    '/couverture-chauffante-1.jpg',
+    '/couverture-chauffante-2.jpg',
+    '/couverture-chauffante-3.jpg',
+    '/couverture-chauffante-4.jpg',
+    '/couverture-chauffante-5.jpg',
+  ],
+  'massages-minceur': [
+    '/massages-minceur-4.jpg',
+    '/massages-minceur-1.jpg',
+    '/massages-minceur-2.jpg',
+    '/massages-minceur-3.jpg',
+    '/massages-minceur-5.jpg',
+  ],
 };
 const heroIdMatch = data.heroImage.match(/\/d\/([^/=]+)/);
 const heroId = heroIdMatch ? heroIdMatch[1] : '';
-const basePool = prestationSectionPhotos[data.slug] || categorySectionPhotos[data.category] || [data.heroImage];
-const filteredPool = basePool.filter((u) => (heroId ? !u.includes(heroId) : u !== data.heroImage));
-const pool = basePool.length > 2 && filteredPool.length > 0 ? filteredPool : basePool;
-const secPhotos = pool.length > 0 ? pool : [data.heroImage];
+const customPool = prestationSectionPhotos[data.slug];
+const categoryPool = (categorySectionPhotos[data.category] || [data.heroImage])
+  .filter((u) => (heroId ? !u.includes(heroId) : u !== data.heroImage));
+const secPhotos = customPool && customPool.length > 0
+  ? [
+      ...customPool.filter((u) => (heroId ? !u.includes(heroId) : u !== data.heroImage)),
+      ...customPool.filter((u) => (heroId ? u.includes(heroId) : u === data.heroImage)),
+    ]
+  : (categoryPool.length > 0 ? categoryPool : [data.heroImage]);
 
 const faqSchema = {
   "@context": "https://schema.org",
@@ -241,115 +282,119 @@ const faqSchema = {
   <!-- ============================================================
        4. SECTIONS ALTERNÉES SECTION PAR SECTION (PRO & ANIMÉ)
   ============================================================ -->
-  {data.sections.filter((sec) => !sec.table).map((sec, idx) => {
-    const isCream = idx % 2 === 1;
-    const isReversed = idx % 2 === 1;
-    const hasBullets = Boolean(sec.bullets && sec.bullets.length > 0);
-    const hasOrdered = Boolean(sec.ordered && sec.ordered.length > 0);
-    const hasTable = Boolean(sec.table);
+  {(() => {
+    let splitCounter = 0;
+    return data.sections.filter((sec) => !sec.table).map((sec, idx) => {
+      const isCream = idx % 2 === 1;
+      const isReversed = idx % 2 === 1;
+      const hasBullets = Boolean(sec.bullets && sec.bullets.length > 0);
+      const hasOrdered = Boolean(sec.ordered && sec.ordered.length > 0);
+      const hasTable = Boolean(sec.table);
+      const photoIdx = !hasBullets && !hasOrdered && !hasTable ? splitCounter++ : 0;
 
-    return (
-      <section class={`srv-sec ${isCream ? 'srv-sec-cream' : 'srv-sec-white'}`}>
-        <div class="srv-container">
-          {hasTable ? (
-            <div class="reveal">
-              <div class="sec-head-center">
-                <span class="section-eyebrow">0{idx + 1} · GRILLE &amp; TARIFS</span>
-                <h2 class="section-title">{sec.h2}</h2>
-                {sec.paragraphs.map((p) => <p class="sec-intro-p">{p}</p>)}
-              </div>
-              <div class="pro-table-card">
-                <table class="pro-table">
-                  <thead>
-                    <tr>
-                      {sec.table!.headers.map((h) => <th>{h}</th>)}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {sec.table!.rows.map((row) => (
+      return (
+        <section class={`srv-sec ${isCream ? 'srv-sec-cream' : 'srv-sec-white'}`}>
+          <div class="srv-container">
+            {hasTable ? (
+              <div class="reveal">
+                <div class="sec-head-center">
+                  <span class="section-eyebrow">0{idx + 1} · GRILLE &amp; TARIFS</span>
+                  <h2 class="section-title">{sec.h2}</h2>
+                  {sec.paragraphs.map((p) => <p class="sec-intro-p">{p}</p>)}
+                </div>
+                <div class="pro-table-card">
+                  <table class="pro-table">
+                    <thead>
                       <tr>
-                        {row.map((cell, cIdx) => (
-                          <td class={cIdx === row.length - 1 ? 'price-cell' : ''}>{cell}</td>
-                        ))}
+                        {sec.table!.headers.map((h) => <th>{h}</th>)}
                       </tr>
+                    </thead>
+                    <tbody>
+                      {sec.table!.rows.map((row) => (
+                        <tr>
+                          {row.map((cell, cIdx) => (
+                            <td class={cIdx === row.length - 1 ? 'price-cell' : ''}>{cell}</td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            ) : hasBullets ? (
+              <div class="reveal">
+                <div class="sec-head-center">
+                  <span class="section-eyebrow">— 0{idx + 1} · BÉNÉFICES CLÉS</span>
+                  <h2 class="section-title">{sec.h2}</h2>
+                  {sec.paragraphs.map((p) => <p class="sec-intro-p">{p}</p>)}
+                </div>
+                <div class={`pro-slider-wrap ${sec.bullets!.length <= 3 ? 'pro-slider-compact' : ''}`}>
+                  <button type="button" class="pro-slider-arrow pro-prev" aria-label="Précédent">‹</button>
+                  <div class="pro-cards-track stagger-cards">
+                    {sec.bullets!.map((b, bIdx) => (
+                      <div class="pro-card">
+                        <span class="pc-num">0{bIdx + 1}</span>
+                        <p>{b}</p>
+                      </div>
                     ))}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          ) : hasBullets ? (
-            <div class="reveal">
-              <div class="sec-head-center">
-                <span class="section-eyebrow">— 0{idx + 1} · BÉNÉFICES CLÉS</span>
-                <h2 class="section-title">{sec.h2}</h2>
-                {sec.paragraphs.map((p) => <p class="sec-intro-p">{p}</p>)}
-              </div>
-              <div class={`pro-slider-wrap ${sec.bullets!.length <= 3 ? 'pro-slider-compact' : ''}`}>
-                <button type="button" class="pro-slider-arrow pro-prev" aria-label="Précédent">‹</button>
-                <div class="pro-cards-track stagger-cards">
-                  {sec.bullets!.map((b, bIdx) => (
-                    <div class="pro-card">
-                      <span class="pc-num">0{bIdx + 1}</span>
-                      <p>{b}</p>
-                    </div>
-                  ))}
-                </div>
-                <button type="button" class="pro-slider-arrow pro-next" aria-label="Suivant">›</button>
-              </div>
-            </div>
-          ) : hasOrdered ? (
-            <div class="reveal">
-              <div class="sec-head-center">
-                <span class="section-eyebrow">— 0{idx + 1} · DÉROULEMENT DU SOIN</span>
-                <h2 class="section-title">{sec.h2}</h2>
-                {sec.paragraphs.map((p) => <p class="sec-intro-p">{p}</p>)}
-              </div>
-              <div class={`pro-slider-wrap ${sec.ordered!.length <= 3 ? 'pro-slider-compact' : ''}`}>
-                <button type="button" class="pro-slider-arrow pro-prev" aria-label="Précédent">‹</button>
-                <div class="pro-cards-track stagger-cards">
-                  {sec.ordered!.map((step, sIdx) => (
-                    <div class="pro-card">
-                      <span class="pc-num">0{sIdx + 1}</span>
-                      <p>{step}</p>
-                    </div>
-                  ))}
-                </div>
-                <button type="button" class="pro-slider-arrow pro-next" aria-label="Suivant">›</button>
-              </div>
-            </div>
-          ) : (
-            <div class={`split-layout reveal ${isReversed ? 'reversed' : ''}`}>
-              <div class="split-text">
-                <span class="section-eyebrow">— 0{idx + 1} · DÉTAILS DU PROTOCOLE</span>
-                <h2 class="section-title">{sec.h2}</h2>
-                <div class="divider"></div>
-                {sec.paragraphs.map((p) => {
-                  const isPriceCallout = /^\d[\d\s]*DH|^La séance coûte \d/i.test(p.trim());
-                  return isPriceCallout ? (
-                    <div class="price-callout-inline">
-                      <span class="pci-badge">Tarif</span>
-                      <p>{p}</p>
-                    </div>
-                  ) : (
-                    <p class="split-p">{p}</p>
-                  );
-                })}
-              </div>
-              <div class="split-visual parallax-img">
-                <div class="sv-frame img-wrap-zoom">
-                  <img src={secPhotos[idx % secPhotos.length]} alt={sec.h2} referrerpolicy="no-referrer" onerror="if(!this.dataset.retry){this.dataset.retry='1';var m=this.src.match(/\/d\/([^/=]+)/);if(m){this.src='https://drive.google.com/thumbnail?id='+m[1]+'&sz=w1400';return;}}this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1HwVXUYRW7sVTK9ZdDyFDk63dr4oxXVdf=w1400';" />
-                  <div class="sv-overlay"></div>
-                </div>
-                <div class="floating-chip luxury-float" style="bottom: 18px; left: 18px;">
-                  {data.categoryName} · 100 % Femmes
+                  </div>
+                  <button type="button" class="pro-slider-arrow pro-next" aria-label="Suivant">›</button>
                 </div>
               </div>
-            </div>
-          )}
-        </div>
-      </section>
-    );
-  })}
+            ) : hasOrdered ? (
+              <div class="reveal">
+                <div class="sec-head-center">
+                  <span class="section-eyebrow">— 0{idx + 1} · DÉROULEMENT DU SOIN</span>
+                  <h2 class="section-title">{sec.h2}</h2>
+                  {sec.paragraphs.map((p) => <p class="sec-intro-p">{p}</p>)}
+                </div>
+                <div class={`pro-slider-wrap ${sec.ordered!.length <= 3 ? 'pro-slider-compact' : ''}`}>
+                  <button type="button" class="pro-slider-arrow pro-prev" aria-label="Précédent">‹</button>
+                  <div class="pro-cards-track stagger-cards">
+                    {sec.ordered!.map((step, sIdx) => (
+                      <div class="pro-card">
+                        <span class="pc-num">0{sIdx + 1}</span>
+                        <p>{step}</p>
+                      </div>
+                    ))}
+                  </div>
+                  <button type="button" class="pro-slider-arrow pro-next" aria-label="Suivant">›</button>
+                </div>
+              </div>
+            ) : (
+              <div class={`split-layout reveal ${isReversed ? 'reversed' : ''}`}>
+                <div class="split-text">
+                  <span class="section-eyebrow">— 0{idx + 1} · DÉTAILS DU PROTOCOLE</span>
+                  <h2 class="section-title">{sec.h2}</h2>
+                  <div class="divider"></div>
+                  {sec.paragraphs.map((p) => {
+                    const isPriceCallout = /^\d[\d\s]*DH|^La séance coûte \d/i.test(p.trim());
+                    return isPriceCallout ? (
+                      <div class="price-callout-inline">
+                        <span class="pci-badge">Tarif</span>
+                        <p>{p}</p>
+                      </div>
+                    ) : (
+                      <p class="split-p">{p}</p>
+                    );
+                  })}
+                </div>
+                <div class="split-visual parallax-img">
+                  <div class="sv-frame img-wrap-zoom">
+                    <img src={secPhotos[photoIdx % secPhotos.length]} alt={sec.h2} referrerpolicy="no-referrer" onerror="if(!this.dataset.retry){this.dataset.retry='1';var m=this.src.match(/\/d\/([^/=]+)/);if(m){this.src='https://drive.google.com/thumbnail?id='+m[1]+'&sz=w1400';return;}}this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1HwVXUYRW7sVTK9ZdDyFDk63dr4oxXVdf=w1400';" />
+                    <div class="sv-overlay"></div>
+                  </div>
+                  <div class="floating-chip luxury-float" style="bottom: 18px; left: 18px;">
+                    {data.categoryName} · 100 % Femmes
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+        </section>
+      );
+    });
+  })()}
 
   <!-- ============================================================
        5. SECTION TARIF & DIAGNOSTIC INBODY
@@ -580,7 +625,8 @@ const faqSchema = {
   .section-title { font-family: 'Josefin Sans', sans-serif; font-size: clamp(1.9rem, 3.5vw, 2.8rem); font-weight: 700; color: #2D2D2D; line-height: 1.2; margin-bottom: 0.9rem; }
   .sec-intro-p { font-size: 0.98rem; color: #555; line-height: 1.75; }
 
-  .split-layout { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 4rem; align-items: center; }
+  .split-layout { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 4rem; align-items: stretch; }
+  .split-text { display: flex; flex-direction: column; justify-content: center; }
   .split-layout.reversed .split-text { order: 2; }
   .split-layout.reversed .split-visual { order: 1; }
   .divider { width: 56px; height: 3px; background: #BB2026; margin: 1.1rem 0 1.5rem; }
@@ -589,9 +635,9 @@ const faqSchema = {
   .pci-badge { display: inline-block; background: #BB2026; color: #FFFFFF; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.2rem 0.65rem; border-radius: 4px; margin-bottom: 0.5rem; }
   .price-callout-inline p { margin: 0; font-size: 0.98rem; font-weight: 600; color: #2D2D2D; line-height: 1.65; }
 
-  .split-visual { position: relative; height: auto; }
-  .sv-frame { width: 100%; height: auto; border-radius: 16px; overflow: hidden; box-shadow: 0 22px 50px rgba(145, 100, 142, 0.16); position: relative; }
-  .sv-frame img { width: 100%; height: auto; max-height: 640px; display: block; object-fit: cover; object-position: center 15%; }
+  .split-visual { position: relative; min-height: 440px; height: 100%; }
+  .sv-frame { width: 100%; height: 100%; border-radius: 16px; overflow: hidden; box-shadow: 0 22px 50px rgba(145, 100, 142, 0.16); position: relative; }
+  .sv-frame img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: center 15%; }
   .sv-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(145, 100, 142, 0.45) 100%); pointer-events: none; }
 
   .pro-slider-wrap { position: relative; padding: 0 3.2rem; }
@@ -689,7 +735,8 @@ const faqSchema = {
     .icp-content { padding: 2rem 1.75rem; }
     .split-layout.reversed .split-text { order: 1; }
     .split-layout.reversed .split-visual { order: 2; }
-    .split-visual { height: auto; }
+    .split-visual { min-height: 0; height: auto; }
+    .sv-frame, .sv-frame img { height: auto; max-height: 520px; }
     .pro-card { flex: 0 0 calc((100% - 1.5rem) / 2); }
     .pro-slider-compact .pro-cards-track { justify-content: flex-start; }
   }
